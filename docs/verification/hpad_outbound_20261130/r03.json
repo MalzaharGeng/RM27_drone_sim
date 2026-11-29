@@ -1,0 +1,44 @@
+{
+  "run": "auto_kf_dual_outbound_20261130_r03",
+  "scope": "single_leg",
+  "checks": {
+    "takeoff_and_initialization": true,
+    "planned_takeover": true,
+    "stopped_after_landing": true,
+    "post_arrival_hold": true,
+    "supervised": true,
+    "cleanup": true,
+    "locked_world": true,
+    "single_flight_log": true,
+    "one_ordered_flight": true,
+    "no_px4_failsafe": true,
+    "vision_fusion": true,
+    "confirmed_ground": true,
+    "truth_hover": true,
+    "truth_landing": true
+  },
+  "metrics": {
+    "post_arrival_hold_wall_s": 2.003,
+    "ulog": "18_15_41.ulg",
+    "offboard_sim_us": [
+      71932000,
+      122488000
+    ],
+    "contact_sim_us": 127312000,
+    "landed_confirmed_sim_us": 128000000,
+    "landed_flag_rechecks": 0,
+    "disarm_sim_us": 130012000,
+    "dwell_sim_s": 3.176,
+    "height_reference": 3,
+    "barometer_enabled": 1,
+    "hold_max_xy_error_m": 0.1977,
+    "hold_max_speed_m_s": 0.1994,
+    "touchdown_truth_enu_m": [
+      23.696687522,
+      7.869765398,
+      0.334443896
+    ],
+    "landing_xy_error_m": 0.1903
+  },
+  "verdict": "PASS"
+}

@@ -14,6 +14,10 @@ RMUC 2027 场地的 PX4 SITL 和 Gazebo 环境。默认场景使用 Drone-Harrie
 
 只看场景可从仓库根目录执行 `bash rm27_sim/run_rm27.sh`。下视 ROS 2 话题见[机库联调说明](docs/HARRIER_HANGAR.md)。
 
+## H 台单程
+
+[单程任务](experiments/hpad_joint_20261123/outbound_sitl/README.md) 在完整双面场景中执行 H 台起飞、VIO 初始化、棋盘格前悬停和计划落地。默认使用 r03 配置；修复配置以已标定的 H 台水平坐标为航线参考。两个配置均有通过的试次，落地解除武装后结束。见[验收结果](docs/verification/hpad_outbound_20261130/README.md)和[冻结输入](experiments/hpad_joint_20261123/outbound_sitl/FROZEN_INPUTS.md)。
+
 ## 仿真功能
 
 | 功能 | 实现 | 文档 |

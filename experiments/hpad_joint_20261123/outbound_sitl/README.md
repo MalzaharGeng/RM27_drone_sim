@@ -34,6 +34,15 @@ bash outbound_sitl/launch.sh auto_kf_dual_outbound_my02 my_outbound.json
 
 `baseline.sha256` 固定了场景 SDF、完整双面场地资产、Tag、飞行模型、关键飞控/VIO 程序与参数。检查失败须核实差异，不能直接更新哈希代替复验。每轮落盘实际配置、源码指纹、依赖清单和原始日志。独立监督的净空门槛保持预警 2.0 m、停止 1.2 m；其真值不输入导航。临时文件、运行目录和旧实验都不需要提交。
 
+
+故障排查分支保留了 r03 的默认 profile。可通过同一个入口试用修复配置：等待 VIO 时限制近台漂移，起飞爬升通过后使用已有 H 台水平参考执行同一条路线，末端速度稳定后再开始悬停计时。Tag 刹停配置仍为 false，默认配置不会启用这些改动。
+
+```bash
+bash outbound_sitl/launch.sh auto_kf_dual_outbound_trial01 outbound_sitl/profile_pad_reference.json
+```
+
+运行结果及复验边界见 [H 台等待与航线参考复核](REPAIR_20261130.md)。
+
 验收依据来自 PX4 原始日志、Gazebo 真值以及飞手和监督日志：首次解锁及离地、视觉惯性初始化、一次受控 Offboard、板前到点及悬停、计划接管降落、接地后解除武装、无监督报警以及进程清理。真值悬停要求离测量目标不超过 0.55 m、高度差不超过 0.30 m、速度不超过 0.20 m/s，具有连续证据；落点也要求进入 0.55 m 半径。用 `--historical-prefix` 检查旧往返日志的前半程时，结果单列为 `PREFIX_PASS`，不会算作新入口的实飞复验。
 
 ```bash
