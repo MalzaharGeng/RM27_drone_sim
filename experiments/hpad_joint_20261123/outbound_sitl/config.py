@@ -51,7 +51,11 @@ def profile(path):
     cfg = json.loads(path.read_text(encoding="utf-8"))
     keys(cfg, "route startup display", "profile")
     route, start, display = (cfg[k] for k in ("route", "startup", "display"))
-    keys(route, "initial_forward_m descend_at_forward_m forward_m right_m down_m hover_enu_m landing_height_enu_m dwell_sim_s completion_hold_s speed_m_s", "route")
+    keys({k: v for k, v in route.items() if k not in {"use_surveyed_pad_xy", "arrival_est_speed_m_s"}} if isinstance(route, dict) else route,
+         "initial_forward_m descend_at_forward_m forward_m right_m down_m hover_enu_m landing_height_enu_m dwell_sim_s completion_hold_s speed_m_s", "route")
+    if type(route.get("use_surveyed_pad_xy", False)) is not bool:
+        raise ValueError("route.use_surveyed_pad_xy: expected true or false")
+    bounded(route.get("arrival_est_speed_m_s", .20), .12, .20, "arrival_est_speed_m_s")
     for key, lo, hi in (
         ("initial_forward_m", 4.5, 5.5), ("descend_at_forward_m", 5.6, 7.0),
         ("forward_m", 10.0, 11.0), ("right_m", -1.5, -.5), ("down_m", 2.3, 2.9),
@@ -72,7 +76,13 @@ def profile(path):
     # Older snapshots used Tag braking unconditionally. Keep their replay semantics.
     if isinstance(start, dict) and start.keys() == ENV.keys():
         start["tag_brake"] = True
-    keys(start, " ".join((*ENV, "tag_brake")), "startup")
+    optional = {"pad_hold_while_waiting_vio"}
+    if not isinstance(start, dict):
+        raise ValueError("startup: expected an object")
+    keys({k: v for k, v in start.items() if k not in optional},
+         " ".join((*ENV, "tag_brake")), "startup")
+    if type(start.get("pad_hold_while_waiting_vio", False)) is not bool:
+        raise ValueError("startup.pad_hold_while_waiting_vio: expected true or false")
     if type(start["tag_brake"]) is not bool:
         raise ValueError("startup.tag_brake: expected true or false")
     for key, lo, hi in (
@@ -93,6 +103,8 @@ def environment(cfg):
     route = cfg["route"]
     vals = {env: cfg["startup"][key] for key, env in ENV.items()}
     vals.update(PAD_TAG_BRAKE=int(cfg["startup"]["tag_brake"]),
+                OUTBOUND_PAD_WAIT_HOLD=int(cfg["startup"].get("pad_hold_while_waiting_vio", False)),
+                OUTBOUND_USE_PAD_ANCHOR=int(route.get("use_surveyed_pad_xy", False)),
                 DISTANCE=f"{route_distance(route):.6f}", SIM_NAV_SPEED=route["speed_m_s"],
                 SIM_COMPLETION_HOLD_SECONDS=route["completion_hold_s"],
                 SUP_MAX_XY=SUPERVISOR_RADIUS_M, DUAL_GUI_HZ=cfg["display"]["fps"],
@@ -122,7 +134,7 @@ def main():
             (run / "outbound_baseline.sha256").write_bytes(lock.read_bytes())
             build = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True).strip()
             package = {p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-                       for p in (HERE / name for name in ("launch.sh", "config.py", "navigation.py", "pilot.py", "audit.py"))}
+                       for p in (HERE / name for name in ("launch.sh", "config.py", "navigation.py", "pilot.py", "audit.py", "pad_wait.py", "pad_route.py"))}
             (run / "outbound_build.json").write_text(json.dumps({"git_head": build, "source_sha256": package}, indent=2) + "\n")
         elif args.command == "env":
             for k, v in environment(cfg).items():
