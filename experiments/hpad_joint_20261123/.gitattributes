@@ -1,0 +1,3 @@
+# 冻结场景按字节校验，保留原文件的空格和行尾。
+hangar_front_tag/rm27_hangar_front_tag.sdf -text -whitespace
+outbound_sitl/frozen_inputs/rm27_sim/models/rmuc_2027/model.config -text -whitespace

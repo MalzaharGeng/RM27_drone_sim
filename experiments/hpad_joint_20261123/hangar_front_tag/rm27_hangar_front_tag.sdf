@@ -1,0 +1,364 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="rm27_world">
+    <plugin name="gz::sim::systems::Sensors" filename="gz-sim-sensors-system">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <physics name="default_physics" type="dart">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <gravity>0 0 -9.8</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.2 0.2 0.2 1</background>
+      <shadows>false</shadows>
+    </scene>
+    <light name="sun" type="directional">
+      <pose>0 0 20 0 0 0</pose>
+      <cast_shadows>false</cast_shadows>
+      <direction>-0.3 0.2 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+    </light>
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>47.397971057728974</latitude_deg>
+      <longitude_deg>8.546163739800146</longitude_deg>
+      <elevation>0</elevation>
+    </spherical_coordinates>
+    <model name="arena_safety_net">
+      <static>true</static>
+      <link name="link">
+        <visual name="net">
+          <geometry>
+            <mesh>
+              <uri>file:///home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/meshes/arena_safety_net.obj</uri>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.06 0.07 0.08 1</ambient>
+            <diffuse>0.06 0.07 0.08 1</diffuse>
+            <specular>0.03 0.03 0.03 1</specular>
+          </material>
+        </visual>
+        <collision name="net_collision">
+          <geometry>
+            <mesh>
+              <uri>file:///home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/meshes/arena_safety_net.obj</uri>
+            </mesh>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="arena_ground">
+      <static>true</static>
+      <pose>0 0 0.019 0 0 0</pose>
+      <link name="link">
+        <collision name="ground">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>100 100</size>
+            </plane>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <model name="arena_walls">
+      <static>true</static>
+      <link name="link">
+        <collision name="west">
+          <pose>0.249 8.065 1.918 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 16.0 3.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="east">
+          <pose>28.049 8.065 1.918 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.2 16.0 3.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="south">
+          <pose>14.149 0.164 1.918 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28.0 0.2 3.8</size>
+            </box>
+          </geometry>
+        </collision>
+        <collision name="north">
+          <pose>14.149 15.967 1.918 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>28.0 0.2 3.8</size>
+            </box>
+          </geometry>
+        </collision>
+      </link>
+    </model>
+    <include>
+      <uri>model://rmuc_2027</uri>
+      <name>rmuc_2027</name>
+      <pose>0 0 0 0 0 0</pose>
+    </include>
+    <include>
+      <uri>model://drone_harrier</uri>
+      <name>Drone-Harrier</name>
+      <pose>13.116631 7.032968 1.9558063 0 0 0</pose>
+    </include>
+    <model name="rm27_hangar_apriltags">
+      <static>true</static>
+      <link name="floor_tag_id0">
+        <pose>0 0 0 0 0 -1.5707963267948966</pose>
+        <visual name="tag36h11_id0_black">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag0_black.obj</uri>
+              <scale>0.17 0.17 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.015 0.015 0.015 1</ambient>
+            <diffuse>0.015 0.015 0.015 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+        <visual name="tag36h11_id0_white">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag0_white.obj</uri>
+              <scale>0.17 0.17 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.98 0.98 0.98 1</ambient>
+            <diffuse>0.98 0.98 0.98 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+      </link>
+      <link name="upright_sign_tag_id1">
+        <pose>0.754000000 -0.530000000 0.329700000 1.570796327 0.000000000 -1.570796327</pose>
+        <visual name="tag36h11_id1_black">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag1_black.obj</uri>
+              <scale>0.18 0.18 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.015 0.015 0.015 1</ambient>
+            <diffuse>0.015 0.015 0.015 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+        <visual name="tag36h11_id1_white">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag1_white.obj</uri>
+              <scale>0.18 0.18 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.98 0.98 0.98 1</ambient>
+            <diffuse>0.98 0.98 0.98 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+        <visual name="sign_backing">
+          <pose>0 0 -0.004 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.187 0.187 0.006</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.11 0.17 0.20 1</ambient>
+            <diffuse>0.16 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <pose>13.142631000 7.032968000 1.920300000 0.000000000 0.000000000 0.000000000</pose>
+      <link name="fixed_to_hangar_deck">
+        <visual name="deck_clamp">
+          <pose>0.064000000 -0.160000000 -0.000643700 0.000000000 0.000000000 0.000000000</pose>
+          <geometry>
+            <box>
+              <size>0.055000000 0.055000000 0.012000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.09 0.17 0.20 1</ambient>
+            <diffuse>0.16 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+        <visual name="outboard_bracket">
+          <pose>0.409000000 -0.345000000 -0.006643700 0.000000000 0.000000000 -0.492211267</pose>
+          <geometry>
+            <box>
+              <size>0.808943165 0.024000000 0.018000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.09 0.17 0.20 1</ambient>
+            <diffuse>0.16 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+        <visual name="outboard_upright">
+          <pose>0.760000000 -0.530000000 0.127028150 0.000000000 0.000000000 0.000000000</pose>
+          <geometry>
+            <box>
+              <size>0.024000000 0.024000000 0.255343700</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.09 0.17 0.20 1</ambient>
+            <diffuse>0.16 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="upright_sign_tag_rear">
+        <!-- Rear hangar sign, standing on the H pad behind the parked vehicle.
+             Same tag36h11 ID 1 pattern as the front outboard sign. -->
+        <pose>-0.366369000 0.000000000 0.154700000 1.570796327 0.000000000 1.570796327</pose>
+        <visual name="tag36h11_rear_black">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag1_black.obj</uri>
+              <scale>0.18 0.18 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.015 0.015 0.015 1</ambient>
+            <diffuse>0.015 0.015 0.015 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+        <visual name="tag36h11_rear_white">
+          <geometry>
+            <mesh>
+              <uri>model://rm27_hangar_apriltags/meshes/tag1_white.obj</uri>
+              <scale>0.18 0.18 1</scale>
+            </mesh>
+          </geometry>
+          <cast_shadows>false</cast_shadows>
+          <material>
+            <ambient>0.98 0.98 0.98 1</ambient>
+            <diffuse>0.98 0.98 0.98 1</diffuse>
+            <lighting>false</lighting>
+          </material>
+        </visual>
+        <visual name="sign_backing_rear">
+          <pose>0 0 -0.004 0 0 0</pose>
+          <geometry>
+            <box><size>0.187 0.187 0.006</size></box>
+          </geometry>
+          <material>
+            <ambient>0.11 0.17 0.20 1</ambient>
+            <diffuse>0.16 0.30 0.34 1</diffuse>
+          </material>
+        </visual>
+      </link>
+      <link name="rear_sign_support">
+        <!-- Unrotated link: these coordinates are model-frame (world-aligned).
+             Vertical post from the H-pad deck up to the rear sign bottom. -->
+        <visual name="rear_sign_foot">
+          <pose>-0.366369000 0.000000000 0.004360000 0 0 0</pose>
+          <geometry>
+            <box><size>0.060 0.060 0.010</size></box>
+          </geometry>
+          <material>
+            <ambient>0.09 0.15 0.18 1</ambient>
+            <diffuse>0.13 0.26 0.30 1</diffuse>
+          </material>
+        </visual>
+        <visual name="rear_sign_post">
+          <pose>-0.366369000 0.000000000 0.030280000 0 0 0</pose>
+          <geometry>
+            <box><size>0.014 0.014 0.061840000</size></box>
+          </geometry>
+          <material>
+            <ambient>0.09 0.15 0.18 1</ambient>
+            <diffuse>0.13 0.26 0.30 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  
+  <!-- High-contrast PnP pattern on the enemy base small square armor plate. -->
+  <model name="enemy_base_small_armor_pnp">
+    <static>true</static>
+    <pose>25.524 8.065 1.392 0 -0.862514 0</pose>
+    <link name="link">
+        <visual name="armor_pnp_white">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry><box><size>0.136000 0.136000 0.006800</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.98 0.98 0.98 1</ambient><diffuse>0.98 0.98 0.98 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r0c0">
+          <pose>-0.051000 0.051000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r0c2">
+          <pose>0.017000 0.051000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r1c1">
+          <pose>-0.017000 0.017000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r1c3">
+          <pose>0.051000 0.017000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r2c0">
+          <pose>-0.051000 -0.017000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r2c2">
+          <pose>0.017000 -0.017000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r3c1">
+          <pose>-0.017000 -0.051000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+        <visual name="armor_pnp_cell_r3c3">
+          <pose>0.051000 -0.051000 0.004250 0 0 0</pose>
+          <geometry><box><size>0.034000 0.034000 0.002550</size></box></geometry>
+          <cast_shadows>false</cast_shadows>
+          <material><ambient>0.02 0.02 0.02 1</ambient><diffuse>0.02 0.02 0.02 1</diffuse><lighting>false</lighting></material>
+        </visual>
+    </link>
+  </model>
+</world>
+</sdf>

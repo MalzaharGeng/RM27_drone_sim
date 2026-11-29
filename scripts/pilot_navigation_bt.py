@@ -104,7 +104,7 @@ class SquareBT(Node):
         self.prestream_since = self.last_prestream = self.selector_since = None
         self.offboard_ready = False
         self.prestream_duration = 0.
-        self.tree = build_tree(args)
+        self.tree = self.make_tree(args)
         self.log_file = self.writer = None
         if args.log:
             path = pathlib.Path(args.log).expanduser()
@@ -436,6 +436,12 @@ class SquareBT(Node):
                                   *(self.pos or empty), *(self.sp or empty), *(self.target or empty), reason])
             self.log_file.flush()
 
+    def make_tree(self, args):
+        return build_tree(args)
+
+    def altitude_reference(self):
+        return self.home[2]
+
     def on_tick(self):
         if self.done:
             return
@@ -478,7 +484,7 @@ class SquareBT(Node):
             self.record("stop:navigation_radius_exceeded")
             self.stop("navigation_radius_exceeded")
             return
-        if abs(self.pos[2] - self.home[2]) > self.args.max_alt_error:
+        if abs(self.pos[2] - self.altitude_reference()) > self.args.max_alt_error:
             self.record("stop:altitude_error")
             self.stop("altitude_error")
             return
@@ -548,10 +554,10 @@ def parse_args(argv=None):
     return args
 
 
-def main():
-    args = parse_args()
+def main(argv=None, node_factory=None):
+    args = parse_args(argv)
     rclpy.init()
-    node = SquareBT(args)
+    node = (node_factory or SquareBT)(args)
     try:
         while rclpy.ok() and not node.done:
             rclpy.spin_once(node, timeout_sec=.05)

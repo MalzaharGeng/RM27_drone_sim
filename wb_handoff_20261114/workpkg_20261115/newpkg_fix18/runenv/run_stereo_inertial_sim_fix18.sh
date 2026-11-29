@@ -47,7 +47,9 @@ source "$WS/install/setup.bash"
 set -u
 
 WITH_BRIDGE=1
-VIEWER=0
+# [OBSERVE-ONLY] NP01_VIEWER=1 opens Pangolin viewer without changing
+# node/algorithm/gate. Default 0 keeps every historical run byte-identical.
+VIEWER=${NP01_VIEWER:-0}
 BRIDGE_TOPICS_FILE=""
 TRUTH_TOPIC_FILE=""
 while [[ $# -gt 0 ]]; do

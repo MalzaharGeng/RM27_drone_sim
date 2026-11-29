@@ -1,0 +1,32 @@
+{
+  "route": {
+    "initial_forward_m": 5.0,
+    "descend_at_forward_m": 6.0,
+    "forward_m": 10.583369,
+    "right_m": -1.027032,
+    "down_m": 2.61,
+    "hover_enu_m": [23.7, 8.06, 1.75],
+    "landing_height_enu_m": [0.25, 0.40],
+    "dwell_sim_s": 3.15,
+    "completion_hold_s": 2.0,
+    "speed_m_s": 0.25
+  },
+  "startup": {
+    "preflight_s": 30,
+    "await_vio_s": 45,
+    "takeoff_alt_m": 0.70,
+    "excite_s": 20,
+    "slow_period_s": 2.5,
+    "slow_angle_deg": 4.0,
+    "fast_period_s": 0.5,
+    "fast_angle_deg": 8.0,
+    "init_settle_s": 3.0,
+    "tag_brake": false,
+    "position_hold_s": 3.0,
+    "duration_s": 300
+  },
+  "display": {
+    "observe": true,
+    "fps": 18
+  }
+}
