@@ -4,6 +4,20 @@
 
 ![Gazebo 中的 Harrier、H 台与 AprilTag](docs/images/harrier_hangar_tags.png)
 
+## 无人机配置
+
+| 部件 | 型号或配置 | 用途 |
+| --- | --- | --- |
+| 机体 | Drone-Harrier 四旋翼 | Gazebo 使用 `drone_harrier` 模型 |
+| 飞控与电调 | 微空 MicoAir 743 V2 AIO 35A | PX4 飞控及电机输出 |
+| 机载计算 | 香橙派 CM5，RK3588S，4 GB 内存、32 GB 存储 | 机载视觉与任务计算 |
+| 动力 | 4 × T-MOTOR 1204 6500 KV，1816 螺旋桨 | 实机动力选型 |
+| 前视双目 | DECXIN 成品双目 | 双目惯性定位；仿真每路 960 × 720、30 Hz，基线 50 mm |
+| 下视相机 | OV9281 灰度全局快门，1280 × 800，目标 120 Hz | 下视 AprilTag 观测；仿真已接入，实物装机待验证 |
+| 下视测距 | ToF，直接接入 PX4 | 提供对地距离；仿真高度辅助单独验证 |
+
+仿真使用 Harrier 的外形与传感器布局，PX4 SITL 采用 `gz_x500_mono_cam` 机型参数。质量、惯量和动力参数沿用 X500 仿真配置，未按实机标定。详见[硬件与模型说明](rm27_sim/models/drone_harrier/README_HARDWARE.md)和[配置清单](rm27_sim/models/drone_harrier/hardware.json)。
+
 ## 验证结果
 
 | 验证对象 | 实测结果 | 证据 |
