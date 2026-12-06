@@ -80,6 +80,23 @@ def audit(d):
     if r.get("scope","").startswith("disarmed"):
         checks.update(controller=r.get("verdict")=="PASS",disarmed=disarmed,all_motors_zero=all_zero(at>=0),
                       mode_acquired_then_released=ack==[("OFFBOARD",0),("RELEASE",0)] and list(cmds)==[176,176])
+        # New ToF runs must prove range delivery while the rest of the
+        # sensor stack is operating, not just an isolated lidar startup.
+        engine=d/"tof_sim_engine.txt"
+        aid=d/"tof_height_aid.txt"
+        if engine.is_file() and aid.is_file() and aid.read_text().strip()=="1":
+            ranges=d/"tof_observations.csv"
+            with ranges.open(newline="") as f:
+                readings=list(csv.DictReader(f))
+            begin=event("stage","PREFLIGHT")
+            end=event("finish")
+            stamps=sorted({int(row["sim_us"]) for row in readings if row["valid"]=="1"
+                and begin and end and begin["sim_s"]<=int(row["sim_us"])/1e6<=end["sim_s"]
+                and .020<float(row["range_m"])<.065})
+            checks["tof_preflight"]=bool(engine.read_text().strip()=="ogre" and len(stamps)>=20
+                and stamps[-1]-stamps[0]>=650_000
+                and max(b-a for a,b in zip(stamps,stamps[1:]))<=120_000)
+            metrics["tof_preflight_fresh_frames"]=len(stamps)
         return {"verdict":"PASS" if all(checks.values()) else "FAIL","checks":checks,"metrics":metrics,"controller":r}
     ck=r.get("scope")
     plan=d/"outbound_route.json"

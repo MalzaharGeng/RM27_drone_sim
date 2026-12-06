@@ -83,6 +83,14 @@ if (proof["verdict"] != "PASS" or
                 ("exactly_one_start", "disarmed", "all_motors_zero", "mode_acquired_then_released"))):
     raise SystemExit("a07 requires its matching independent disarmed flight audit")
 PYPROOF
+        if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+            tof_proof_input="$here/stage2/continuous_tof_observe.py"
+            [[ $(cat "$guarded_proof/tof_sim_engine.txt") == ogre &&
+               $(cat "$guarded_proof/tof_height_aid.txt") == 1 ]]
+            sha256sum "$tof_proof_input" | cmp - "$guarded_proof/tof_sim_source.sha256"
+            python3 -B -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["checks"].get("tof_preflight") is not True)' \
+                "$guarded_proof/flight_audit.json"
+        fi
         sha256sum "$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256" >"$d/continuous_guarded_dry_proof.sha256"
         export RM27_DRY_PROOF="$RM27_GUARDED_DRY_PROOF"
     fi
@@ -109,7 +117,13 @@ if [[ "$RM27_CONTINUOUS_PROFILE" =~ ^(nested_tag|full_nested_tag)$ ]]; then
 fi
 if [[ "${RM27_TOF_OBSERVE:-0}" == 1 || "${RM27_TOF_AID:-0}" == 1 ]]; then
     tof_model="$root/rm27_sim/models/drone_harrier/model.sdf"
-    python3 -B "$here/stage2/continuous_tof_observe.py" world "$world" "$tof_model" "$d/tof_world.sdf"
+    tof_engine=ogre2
+    if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+        tof_engine=ogre
+    fi
+    printf '%s\n' "$tof_engine" >"$d/tof_sim_engine.txt"
+    sha256sum "$here/stage2/continuous_tof_observe.py" >"$d/tof_sim_source.sha256"
+    python3 -B "$here/stage2/continuous_tof_observe.py" world "$world" "$tof_model" "$d/tof_world.sdf" --engine "$tof_engine"
     sha256sum "$world" "$tof_model" "$d/tof_world.sdf" >"$d/tof_scene.sha256"
     world="$d/tof_world.sdf"
 fi
@@ -147,7 +161,7 @@ export GZ_PARTITION="rm27_mission_preflight_$1" PX4_UXRCE_DDS_PORT=9144
 export PX4_PARAM_COM_RC_IN_MODE=4 PX4_PARAM_COM_OBL_RC_ACT=4 PX4_PARAM_SDLOG_MODE=2
 export PX4_GZ_SIM_RENDER_ENGINE=ogre HEADLESS=1
 if [[ "${RM27_TOF_OBSERVE:-0}" == 1 || "${RM27_TOF_AID:-0}" == 1 ]]; then
-    export PX4_GZ_SIM_RENDER_ENGINE=ogre2
+    export PX4_GZ_SIM_RENDER_ENGINE="$tof_engine"
 fi
 if [[ "${2:-observe}" =~ ^(candidate_check|short|outbound|stage1_check|stage1)$ ]]; then
     export PX4_PARAM_MPC_THR_HOVER=0.733 HAR_DISPLAY_CPU=30

@@ -32,7 +32,7 @@ from continuous_corridor import CorridorRecovery, RECOVERY_MARGIN_M, within
 from continuous_tag_guide import FrontGuide, REAR_IDENTITY, FRONT_MAX_AGE_US, STATIONARY_WAIT_S, touchdown_setpoint
 from continuous_feedback import Feedback, ReturnPositionHold, decide, PAIR_SLACK_S, EV_FRAME_LIMIT_US
 from continuous_vio_guard import GUARD_NODE, RAW_BASE, STATUS_TOPIC
-from continuous_tof_observe import TOPIC as TOF_TOPIC
+from continuous_tof_observe import TOPIC as TOF_TOPIC, center_range
 from continuous_tof_height import (HeightAid, SurfaceAnchor, climb_setpoint, landing_step,
                                    project, sim_time_at_wall, SITL_PAD_CONTACT_M)
 from rclpy.qos import qos_profile_sensor_data
@@ -196,8 +196,8 @@ class Continuous(f04.Flight):
     def receive_tof(self,message):
         t=message.header.stamp
         stamp=int(t.sec)*1_000_000+t.nsec//1000
-        if len(message.ranges)==1 and (self.tof_sample is None or stamp>self.tof_sample[0]):
-            self.tof_sample=(stamp,time.monotonic(),message.ranges[0],message.range_min,message.range_max)
+        if self.tof_sample is None or stamp>self.tof_sample[0]:
+            self.tof_sample=(stamp,time.monotonic(),center_range(message),message.range_min,message.range_max)
 
     def tof_ray(self,sim,now,p,att):
         sample=self.tof_sample

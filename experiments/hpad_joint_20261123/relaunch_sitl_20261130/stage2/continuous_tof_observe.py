@@ -13,9 +13,11 @@ TOPIC = "/rm27/tof/down/scan"
 SENSOR = "rm27_down_tof_observer"
 
 
-def lidar(topic):
-    # Single ideal ray. The placeholder lever arm is outside the body shell
-    # and is intentionally not presented as a measured hardware extrinsic.
+def lidar(topic, *, finite_fov=False):
+    # Ogre requires nonzero FOV. Its 3-by-3 render retains one on-axis ray
+    # for the measurement; off-axis pixels never enter the controller.
+    # The lever arm is a simulation fixture, not a measured extrinsic.
+    samples, lo, hi = (3, -.01, .01) if finite_fov else (1, 0., 0.)
     return ET.fromstring(f"""
         <sensor name="{SENSOR}" type="gpu_lidar">
           <pose>0.09 0 -0.009 0 1.5707963267948966 0</pose>
@@ -24,15 +26,15 @@ def lidar(topic):
           <update_rate>30</update_rate>
           <ray>
             <scan>
-              <horizontal><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></horizontal>
-              <vertical><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></vertical>
+              <horizontal><samples>{samples}</samples><resolution>1</resolution><min_angle>{lo}</min_angle><max_angle>{hi}</max_angle></horizontal>
+              <vertical><samples>{samples}</samples><resolution>1</resolution><min_angle>{lo}</min_angle><max_angle>{hi}</max_angle></vertical>
             </scan>
             <range><min>0.02</min><max>3.0</max><resolution>0.001</resolution></range>
           </ray>
         </sensor>
     """)
 
-def make_world(world_path, model_path, output):
+def make_world(world_path, model_path, output, *, engine="ogre2"):
     world = ET.parse(world_path)
     scene = world.getroot().find("world")
     if scene is None or scene.get("name") != "rm27_world":
@@ -51,7 +53,7 @@ def make_world(world_path, model_path, output):
     base = model.find("link[@name='base_link']")
     if base is None or base.find(f"sensor[@name='{SENSOR}']") is not None:
         raise ValueError("unexpected Harrier sensor layout")
-    sensor = lidar(TOPIC)
+    sensor = lidar(TOPIC, finite_fov=engine=="ogre")
     base.append(sensor)
     model.set("name", include.findtext("name"))
     model.insert(0, pose)
@@ -63,7 +65,7 @@ def make_world(world_path, model_path, output):
         world.write(stream, encoding="utf-8", xml_declaration=True)
 
 
-def make_bench(output):
+def make_bench(output, engine="ogre2"):
     scene = ET.fromstring("""
       <sdf version="1.9"><world name="tof_bench">
         <plugin name="gz::sim::systems::Sensors" filename="gz-sim-sensors-system">
@@ -82,6 +84,7 @@ def make_bench(output):
       </world></sdf>
     """)
     world = scene.find("world")
+    world.find("plugin/render_engine").text = engine
     # Same height for every probe. Change only the surface under the ray.
     # The near probe intentionally looks into the 20 mm blind region.
     for label, x, z in (("deck", 0., .509), ("floor", 1., .509), ("near", 0., .219)):
@@ -89,9 +92,18 @@ def make_bench(output):
         ET.SubElement(probe, "static").text = "true"
         ET.SubElement(probe, "pose").text = f"{x} 0 {z} 0 0 0"
         link = ET.SubElement(probe, "link", name="base_link")
-        link.append(lidar(TOPIC + "/" + label))
+        link.append(lidar(TOPIC + "/" + label, finite_fov=engine=="ogre"))
     with output.open("xb") as stream:
         ET.ElementTree(scene).write(stream, encoding="utf-8", xml_declaration=True)
+
+def center_range(scan):
+    rays = len(scan.ranges)
+    if rays == 1:
+        return scan.ranges[0]
+    if rays == 9 and scan.count == scan.vertical_count == 3:
+        return scan.ranges[4]
+    return math.nan
+
 
 def observe(output, topic=TOPIC):
     from gz.msgs.laserscan_pb2 import LaserScan
@@ -104,7 +116,7 @@ def observe(output, topic=TOPIC):
         w.writerow(("sim_us", "host_mono_us", "range_m", "min_m", "max_m", "valid"))
         def receive(msg):
             t = msg.header.stamp
-            value = msg.ranges[0] if len(msg.ranges) == 1 else math.nan
+            value = center_range(msg)
             w.writerow((int(t.sec) * 1_000_000 + t.nsec // 1000, time.monotonic_ns() // 1000,
                         value, msg.range_min, msg.range_max,
                         int(math.isfinite(value) and msg.range_min < value < msg.range_max)))
@@ -123,14 +135,17 @@ if __name__ == "__main__":
     build = sub.add_parser("world")
     for key in ("world", "model", "output"):
         build.add_argument(key, type=Path)
-    sub.add_parser("bench").add_argument("output", type=Path)
+    build.add_argument("--engine", choices=("ogre", "ogre2"), default="ogre2")
+    bench = sub.add_parser("bench")
+    bench.add_argument("output", type=Path)
+    bench.add_argument("--engine", choices=("ogre", "ogre2"), default="ogre2")
     reader = sub.add_parser("observe")
     reader.add_argument("output", type=Path)
     reader.add_argument("--topic", default=TOPIC)
     args = cli.parse_args()
     if args.cmd == "world":
-        make_world(args.world, args.model, args.output)
+        make_world(args.world, args.model, args.output, engine=args.engine)
     elif args.cmd == "bench":
-        make_bench(args.output)
+        make_bench(args.output, args.engine)
     else:
         observe(args.output, args.topic)
