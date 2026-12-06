@@ -752,7 +752,7 @@ class Continuous(f04.Flight):
                 if self.tof_enabled and ground_ok and math.hypot(*f04.vel(p))<=.05:
                     if board_tof.value is None:
                         baseline=board_tof.collect(self.tof_ray(sim,now,p,att),
-                            visual_height=ground.ned[2]-p.z,expected_contact=SITL_PAD_CONTACT_M)
+                            visual_height=ground.ned[2]-float(p.z),expected_contact=SITL_PAD_CONTACT_M)
                         if baseline is not None:
                             self.emit("tof_surface_anchor",surface="board",body_contact_clearance_m=baseline)
                 elif board_tof.value is None:
@@ -808,7 +808,7 @@ class Continuous(f04.Flight):
             if self.phase=="RELAUNCH":
                 height=pressure_height_m(height_raw,pressure0) if height_raw else None
                 target=self.turn_height-ground_e[2]
-                up=ground.ned[2]-p.z
+                up=ground.ned[2]-float(p.z)
                 if math.dist(actual[:2],ground.ned[:2])>.14 or sim-self.entry_sim>24 or height is None:
                     self.emit("vertical_relaunch_guard",horizontal_m=math.dist(actual[:2],ground.ned[:2]),
                               max_horizontal_m=.14,elapsed_sim_s=sim-self.entry_sim,pressure_height=height,

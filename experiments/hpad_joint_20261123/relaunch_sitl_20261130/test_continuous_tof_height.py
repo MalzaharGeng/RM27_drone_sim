@@ -1,4 +1,7 @@
+import json
 import math
+
+import numpy as np
 import unittest
 from dataclasses import replace
 
@@ -117,6 +120,22 @@ class CommandAid(unittest.TestCase):
         aligned=replace(sample,height_m=sample.height_m+.020,sample_shift_m=.020)
         self.assertEqual(self.apply(HeightAid(),height=.016,ray=aligned)[:2],
                          (0.,"near_blind_or_out_of_range"))
+
+    def test_ros_float32_inputs_keep_anchor_and_height_feedback_serializable(self):
+        anchor = SurfaceAnchor()
+        control = HeightAid()
+        for i in range(6):
+            r = ray(BASE+i*40_000, distance=np.float32(.03),
+                    q=np.asarray((1.,0.,0.,0.),dtype=np.float32),
+                    ned=np.asarray((4.,5.,-1.),dtype=np.float32))
+            value = anchor.collect(r,visual_height=np.float32(.003),expected_contact=CONTACT)
+        self.assertAlmostEqual(value,.036)
+        for i in range(6):
+            b, source, measured = control.update(dt=.04,anchor=value,
+                ray=ray(BASE+240_000+i*40_000,distance=.29),height=np.float32(.24),surface_ok=True)
+        self.assertEqual(source,"aided")
+        self.assertGreater(b,0.)
+        json.dumps(dict(baseline=value,measured=measured,bias=b,hit=r.hit_ned),allow_nan=False)
 
 
 if __name__=="__main__":

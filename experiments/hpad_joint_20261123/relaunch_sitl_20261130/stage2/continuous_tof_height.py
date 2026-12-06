@@ -55,6 +55,10 @@ def sim_time_at_wall(clocks, wall_us):
 def project(*, stamp, now_us, attitude_sim_us, q, ned, distance, lower, upper):
     if not 0 <= now_us-stamp <= MAX_AGE_US or abs(stamp-attitude_sim_us)>MAX_ATTITUDE_DELTA_US:
         return None
+    # ROS quaternion fields can be NumPy float32. Keep the geometry,
+    # setpoints and audit records in native Python numeric types.
+    q, ned = tuple(map(float,q)), tuple(map(float,ned))
+    distance, lower, upper = map(float,(distance,lower,upper))
     norm = math.hypot(*q)
     if (not .98<=norm<=1.02 or not all(math.isfinite(x) for x in (*ned,distance,lower,upper))
             or stamp<=0 or attitude_sim_us<=0
@@ -81,7 +85,7 @@ class SurfaceAnchor:
         if ray is None or not math.isfinite(visual_height):
             self.samples.clear()
             return None
-        estimated_contact=ray.height_m-visual_height
+        estimated_contact=float(ray.height_m)-float(visual_height)
         if abs(estimated_contact-expected_contact)>.025:
             self.samples.clear()
             return None
@@ -108,13 +112,14 @@ class HeightAid:
     def update(self, *, dt, anchor, ray, height, surface_ok):
         if anchor is None or ray is None or not surface_ok or not math.isfinite(height):
             return self.fallback(dt)
+        height = float(height)
         # Compare projected and measured beam lengths at exposure. A farther
         # echo can be in range even when the expected surface is in the blind zone.
         expected=(height+anchor-ray.sample_shift_m-ray.offset_down)/ray.beam_down
         actual=(ray.height_m-ray.sample_shift_m-ray.offset_down)/ray.beam_down
         if not all(ray.min_range+BLIND_MARGIN_M < r < ray.max_range-.025 for r in (expected,actual)):
             return self.fallback(dt, "near_blind_or_out_of_range")
-        measured=ray.height_m-anchor
+        measured=float(ray.height_m)-float(anchor)
         residual=measured-height
         if abs(residual)>.095:
             # A single ray cannot establish which surface produced the echo.
