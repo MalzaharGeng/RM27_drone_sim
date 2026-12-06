@@ -1,0 +1,79 @@
+{
+  "failure": {
+    "event": "route_guard",
+    "phase": "OUTBOUND",
+    "mono_s": 25720.06614048,
+    "wall_us": 1796148594604257,
+    "sim_s": 47.924,
+    "leg": "south_turn",
+    "actual_enu": [
+      13.121726436999307,
+      6.6419346546729425,
+      2.999356198285546
+    ],
+    "deviation": [
+      0.0783545984339039,
+      0.0006438017144541064
+    ],
+    "tracking_limit": 0.075,
+    "vertical_limit": 0.09500000000000001
+  },
+  "first_truth_outside_s": 47.816,
+  "target": [
+    13.115,
+    6.72,
+    3.0
+  ],
+  "truth_at_guard_enu": [
+    13.128718983,
+    6.633632867,
+    2.999506478
+  ],
+  "truth_at_guard_distance_from_sweep_m": 0.08636713299999954,
+  "max_truth_south_speed": {
+    "time_s": 47.132,
+    "north_target_m": 6.730530642389346,
+    "north_ekf_m": 6.799296216128348,
+    "north_truth_m": 6.781939545,
+    "north_ekf_speed_m_s": -0.26258161664009094,
+    "north_truth_speed_m_s": -0.256907,
+    "north_feedforward_m_s": -0.09028538662130821,
+    "north_px4_velocity_target_reconstructed_m_s": -0.1555123432255476
+  },
+  "first_zero_feedforward_at_turn": {
+    "time_s": 47.316,
+    "north_target_m": 6.72,
+    "north_ekf_m": 6.7512720561338675,
+    "north_truth_m": 6.735321574,
+    "north_ekf_speed_m_s": -0.2551858723163605,
+    "north_truth_speed_m_s": -0.24635,
+    "north_feedforward_m_s": -0.0,
+    "north_px4_velocity_target_reconstructed_m_s": -0.029600673110560895
+  },
+  "all_three_fusion_flags_through_guard": true,
+  "offboard_position_active_at_guard": true,
+  "take_over_land_flag_transitions": [
+    {
+      "time_s": 51.84,
+      "landed": false,
+      "ground_contact": true
+    },
+    {
+      "time_s": 52.512,
+      "landed": true,
+      "ground_contact": true
+    },
+    {
+      "time_s": 53.408,
+      "landed": false,
+      "ground_contact": true
+    },
+    {
+      "time_s": 54.164,
+      "landed": true,
+      "ground_contact": true
+    }
+  ],
+  "diagnosis": "Setpoint path reached the turn with zero feedforward, but true speed was still southward. PX4 adds feedforward to its proportional position correction. A time-driven setpoint led the airframe during acceleration, which contributed to the overspeed and insufficient stopping distance. No route tolerance change is indicated.",
+  "proposed_next_change": "Brake against remaining distance and observed along-track speed, limit the look-ahead of the position setpoint before stopped bends, and keep the certified sweep unchanged. This is not a tested fix."
+}

@@ -1,0 +1,25 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 508,
+    "vio_health": 90,
+    "estimator_status_flags": 14,
+    "land_detected": 11,
+    "status": 22,
+    "control_mode": 22,
+    "failsafe_flags": 19,
+    "pressure": 482,
+    "stereo_pose": 210,
+    "attitude": 535
+  },
+  "start_count": 1,
+  "first_failure": {
+    "phase": "ACQUIRE",
+    "reason": "px4_feedback_lost_failsafe_or_competing_writer",
+    "sim_s": 13.296
+  },
+  "armed": false,
+  "airborne_feedback": false
+}

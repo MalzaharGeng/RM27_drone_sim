@@ -1,0 +1,325 @@
+{
+  "guard": {
+    "event": "guard",
+    "phase": "SETTLE",
+    "mono_s": 23481.124408975,
+    "wall_us": 1796146355662528,
+    "sim_s": 38.724,
+    "observations": false,
+    "clear": null,
+    "stereo_age": 0.2119999999999962,
+    "stereo_receipt_age": 0.10059761999946204,
+    "pressure_age": 0.003999999999997783,
+    "imu_age": 0.0,
+    "seen_epoch": null,
+    "locked_epoch": [
+      0,
+      1,
+      [
+        0,
+        0,
+        0
+      ],
+      0,
+      0
+    ],
+    "dt_sim": 0.01999999999999602
+  },
+  "px4_first_failsafe": {
+    "event": "status",
+    "phase": "WITHDRAW",
+    "mono_s": 23483.433619311,
+    "wall_us": 1796146357971736,
+    "sim_s": 39.736,
+    "source_us": 1796146357968412,
+    "nav": 12,
+    "armed": 2,
+    "gcs_lost": false,
+    "preflight": true,
+    "failsafe": true
+  },
+  "fusion_flag_samples": [
+    [
+      31.464,
+      false,
+      false,
+      false
+    ],
+    [
+      31.52,
+      false,
+      false,
+      false
+    ],
+    [
+      31.82,
+      false,
+      false,
+      false
+    ],
+    [
+      31.92,
+      false,
+      false,
+      false
+    ],
+    [
+      32.572,
+      true,
+      true,
+      true
+    ],
+    [
+      32.58,
+      true,
+      true,
+      true
+    ],
+    [
+      33.588,
+      true,
+      true,
+      true
+    ],
+    [
+      34.592,
+      true,
+      true,
+      true
+    ],
+    [
+      35.044,
+      false,
+      false,
+      false
+    ],
+    [
+      35.052,
+      false,
+      false,
+      false
+    ],
+    [
+      35.384,
+      true,
+      true,
+      true
+    ],
+    [
+      35.396,
+      true,
+      true,
+      true
+    ],
+    [
+      35.724,
+      false,
+      false,
+      false
+    ],
+    [
+      35.732,
+      false,
+      false,
+      false
+    ],
+    [
+      36.74,
+      false,
+      false,
+      false
+    ],
+    [
+      37.748,
+      false,
+      false,
+      false
+    ],
+    [
+      38.752,
+      false,
+      false,
+      false
+    ],
+    [
+      39.76,
+      false,
+      false,
+      false
+    ],
+    [
+      39.896,
+      false,
+      false,
+      false
+    ],
+    [
+      39.968,
+      false,
+      false,
+      false
+    ]
+  ],
+  "pose_exposures_in_tracker": [
+    38.448,
+    38.48,
+    38.512,
+    38.544,
+    38.58,
+    38.612,
+    38.676,
+    38.712,
+    38.744,
+    38.776,
+    38.808,
+    38.844,
+    38.876
+  ],
+  "native_camera_exposures": {
+    "left": [
+      38.448,
+      38.48,
+      38.512,
+      38.544,
+      38.58,
+      38.612,
+      38.644,
+      38.676,
+      38.712,
+      38.744,
+      38.776,
+      38.808,
+      38.844,
+      38.876
+    ],
+    "right": [
+      38.448,
+      38.48,
+      38.512,
+      38.544,
+      38.58,
+      38.612,
+      38.644,
+      38.676,
+      38.712,
+      38.744,
+      38.776,
+      38.808,
+      38.844,
+      38.876
+    ]
+  },
+  "controller_stereo": [
+    [
+      38.42,
+      38.28
+    ],
+    [
+      38.46,
+      38.316
+    ],
+    [
+      38.496,
+      38.348
+    ],
+    [
+      38.524,
+      38.38
+    ],
+    [
+      38.588,
+      38.412
+    ],
+    [
+      38.62,
+      38.448
+    ],
+    [
+      38.652,
+      38.48
+    ],
+    [
+      38.684,
+      38.512
+    ]
+  ],
+  "ulog_motor_zero_samples": 34,
+  "ulog_zero_start_s": 45.612,
+  "ulog_zero_end_s": 45.752,
+  "final_truth_enu": [
+    13.075273108,
+    6.997521914,
+    1.954921882
+  ],
+  "diagnosis": "While settling after VIBA2, real PX4 visual fusion did not stay continuous. During the loss of fusion, the local estimator reset; bridge latched px4_local_frame_reset. The later withdrawal at sim 38.724 was triggered by stale stereo exposure at the controller. Raw camera and offline tracker timestamps remained continuous around that withdrawal. Source of the estimator reset and precise pose transfer delay are both unresolved.",
+  "first_px4_epoch_change": {
+    "event": "local_position",
+    "phase": "SETTLE",
+    "sim_s": 35.388,
+    "mono_s": 23474.053782074,
+    "wall_us": 1796146348591899,
+    "source_us": 1796146348582688,
+    "ned": [
+      -0.035668715834617615,
+      -0.8368606567382812,
+      -0.5770803689956665
+    ],
+    "velocity": [
+      0.002272219629958272,
+      -0.007909402251243591,
+      0.0547056682407856
+    ],
+    "heading": 1.6040830612182617,
+    "epoch": [
+      4,
+      3,
+      1,
+      4,
+      3
+    ],
+    "valid": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "sample_us": 1796146348578688
+  },
+  "first_vio_airborne_fault": {
+    "event": "vio",
+    "phase": "SETTLE",
+    "sim_s": 35.388,
+    "mono_s": 23474.074322521,
+    "wall_us": 1796146348612439,
+    "health": {
+      "schema_version": 1,
+      "instance_id": "1796146277157354-23402619236",
+      "timestamp_us": 1796146348610945,
+      "steady_us": 23474072828,
+      "navigation_ready": false,
+      "ground_ready": false,
+      "ground_confirmed": false,
+      "armed": true,
+      "landed": false,
+      "airborne_fault": true,
+      "requires_disarm": true,
+      "ground_recoveries": 0,
+      "reset_counter": 0,
+      "map_id": 0,
+      "imu_initialized": true,
+      "inertial_ba2": true,
+      "tracking_valid": true,
+      "sample_wall_us": 1796146348426313,
+      "reference_epoch": 2,
+      "clock_epoch": 2,
+      "px4_xy_reset_counter": 4,
+      "px4_z_reset_counter": 3,
+      "px4_heading_reset_counter": 1,
+      "reason": "airborne_fault_latched",
+      "gate_reason": "airborne_fault_latched",
+      "fault_reason": "px4_local_frame_reset",
+      "diag": ""
+    }
+  }
+}

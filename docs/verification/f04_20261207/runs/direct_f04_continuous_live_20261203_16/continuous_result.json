@@ -1,0 +1,25 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "TURN_HPAD",
+    "reason": "airborne_turn_down_camera_or_position_unqualified",
+    "sim_s": 168.168
+  },
+  "same_map_identity": [
+    "1796247238116637-33509648504",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose",
+    "fresh_position_offboard_and_arm",
+    "vertical_relaunch_and_hover"
+  ],
+  "final_tag": null
+}

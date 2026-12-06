@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "pressure": 5512,
+    "vio_health": 839,
+    "local_position": 5422,
+    "status": 220,
+    "control_mode": 220,
+    "failsafe_flags": 202,
+    "stereo_pose": 3280,
+    "estimator_status_flags": 152,
+    "land_detected": 113,
+    "attitude": 10590,
+    "vision": 2491
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "RECOVER_SAME_MAP",
+    "reason": "no_qualified_fresh_same_map_pose_on_ground:navigation_ready",
+    "sim_s": 114.028
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

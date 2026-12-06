@@ -1,0 +1,97 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": false,
+    "no_px4_failsafe": false,
+    "measured_liftoff": true,
+    "viba2": false,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "truth_liftoff": true,
+    "front_tag_altitude": false,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "physical_excitation": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/04_40_33.ulg",
+    "motor_samples": 7301,
+    "motor_peak": [
+      845.0,
+      843.0,
+      845.0,
+      843.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 13.616
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 14.672
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 39,
+    "arm_sim_s": 14.68,
+    "liftoff_px4_sim_s": 14.736,
+    "disarm_sim_s": 32.656,
+    "viba2": null,
+    "hover": null,
+    "handoff": null,
+    "landing": null,
+    "truth_peak_relative_height_m": 0.774218557
+  },
+  "controller": {
+    "scope": "short",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "local_position": 1464,
+      "estimator_status_flags": 53,
+      "land_detected": 36,
+      "vio_health": 219,
+      "status": 64,
+      "control_mode": 64,
+      "failsafe_flags": 55,
+      "pressure": 1454,
+      "stereo_pose": 798,
+      "attitude": 2469
+    },
+    "start_count": 1,
+    "excitation": "right_low",
+    "first_failure": {
+      "phase": "EXCITE",
+      "reason": "position_or_authority_unhealthy",
+      "sim_s": 23.744
+    },
+    "armed": true,
+    "airborne_feedback": true
+  }
+}

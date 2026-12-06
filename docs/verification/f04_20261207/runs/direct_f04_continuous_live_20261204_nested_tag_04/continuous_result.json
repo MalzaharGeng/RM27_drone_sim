@@ -1,0 +1,34 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "TAG_FLARE",
+    "reason": "terminal_contact_height_or_drift_limit",
+    "sim_s": 66.228
+  },
+  "same_map_identity": [
+    "1796388009599682-7075803779",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "single_tag_staging_reached",
+    "down_tag_centered"
+  ],
+  "final_tag": {
+    "exposure_us": 62964000,
+    "enu": [
+      13.117752638717919,
+      7.0311294043461245,
+      1.9913511394832604
+    ],
+    "error_m": 0.0021537194320490633,
+    "height_above_contact": 0.2404299837578041,
+    "pressure_pa": 101299.57347619747,
+    "contact_down_m": 0.09155984347157697,
+    "window": 7
+  }
+}

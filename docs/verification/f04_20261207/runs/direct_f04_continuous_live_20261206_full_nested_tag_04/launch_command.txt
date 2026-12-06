@@ -1,0 +1,1 @@
+bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/continuous_launch.sh direct_f04_continuous_live_20261206_full_nested_tag_04 stage1 full_nested_tag 

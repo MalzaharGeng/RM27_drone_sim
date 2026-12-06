@@ -1,0 +1,125 @@
+{
+  "mass_kg": 2.0843076923076924,
+  "gravity": 9.8,
+  "motor_constants": [
+    8.54858e-06,
+    8.54858e-06,
+    8.54858e-06,
+    8.54858e-06
+  ],
+  "hover_rad_s": 772.8887176997123,
+  "hover_normalized": 0.7328102561173085,
+  "boxes": {
+    "hpad_lift": [
+      [
+        12.935,
+        6.805,
+        1.965
+      ],
+      [
+        13.285,
+        7.17,
+        3.5
+      ]
+    ],
+    "hpad_exit_climb": [
+      [
+        12.935,
+        6.805,
+        2.42
+      ],
+      [
+        13.285,
+        7.17,
+        4.78
+      ]
+    ],
+    "high_corridor": [
+      [
+        12.55,
+        6.45,
+        4.03
+      ],
+      [
+        19.73,
+        7.8,
+        4.78
+      ]
+    ],
+    "descent_column": [
+      [
+        18.55,
+        6.49,
+        1.43
+      ],
+      [
+        19.73,
+        7.82,
+        4.78
+      ]
+    ],
+    "board_corridor": [
+      [
+        18.56,
+        6.49,
+        1.41
+      ],
+      [
+        24.26,
+        8.63,
+        2.13
+      ]
+    ],
+    "board_descent": [
+      [
+        23.14,
+        7.5,
+        0.365
+      ],
+      [
+        24.26,
+        8.63,
+        2.13
+      ]
+    ]
+  },
+  "intersections": {
+    "hpad_lift": {},
+    "hpad_exit_climb": {},
+    "high_corridor": {},
+    "descent_column": {},
+    "board_corridor": {},
+    "board_descent": {}
+  },
+  "passed": true,
+  "body_collision_bounds_m": [
+    [
+      -0.05400000512599945,
+      -0.05400155857205391,
+      -0.03415000066161156
+    ],
+    [
+      0.05400000512599945,
+      0.05400155857205391,
+      0.03415000066161156
+    ]
+  ],
+  "notes": "H-pad swept box includes 0.075 m per horizontal axis for body collision, tilt and survey error. Below 1.965 m at the H pad the tagged surveyed deck and settled ground contact apply. Virtual Gazebo force joints are not propeller collision geometry. Survey only qualifies this SDF, not real hardware.",
+  "sha256": {
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/rm27_hangar_front_tag.sdf": "6f7f258a9f474308aab0a60c20e7dad8243bb9add46ea1b3ac5dfd15d0270ef7",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/drone_harrier/model.sdf": "2d0614adf458007caf47072f9c93a3f1c124083ed6f50e8f4120052566309612",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/gabel_collision.stl": "cb73c4e318a4b80be1e644cfb581f59182e542f85bcef2687a84510e7be75ac6",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/model.sdf": "770753d79eeb728533bc919706e8e04bf70ae5da8fa84fc40d29f9df9cfb5004",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/meshes/arena_safety_net.obj": "879e31e28533e1c2db5bdb39696309b6d3f150b6413138a35b02d486f594c219",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_black.stl": "2ca6065ad813e4f47cd6599ac7e060fbde566ac5d4196ca5c88605d347380edd",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_darkgrey.stl": "2c27c2d121347947121fcc9f767f4d4d26d271baae92a72814842eb282360366",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_grey.stl": "41575929b140196bec365262d8cea3776eae5d9c7cec50563c3e3bb1e0d7ab9c",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_a.stl": "42d1858fc4ae18cd58dc4520304265b58065b4b51c5c82d509c13809b13a4086",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_b.stl": "4121d9d912994cbdc7ec07672939123d7e53f519c6317eb941033cd9886385f0",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_white.stl": "790b6ef2ef870645167ffbea8dd6ab092fa8a47835555df1b5e43290f3ec9a8f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_red.stl": "a349add5037b2f46a79d63596491991bb7b8c9af5e55bae650a22e56c48178a5",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_blue.stl": "cfe22b9f346a1a4ccc17e9990ef0bc4956b28f05880ab748050b300969407e3f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_deepblue.stl": "5df0e518e099eb1e426e6682c5852b1b7e9ad2658160f34f315864ce91aac6b2",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_cyan.stl": "06e553057f9f26963389d625a7eb5cfc69fbf7b3f74b467ef84ff1ea7f11b73e"
+  }
+}

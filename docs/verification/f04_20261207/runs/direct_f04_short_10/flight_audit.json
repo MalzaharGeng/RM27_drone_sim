@@ -1,0 +1,114 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": false,
+    "no_px4_failsafe": false,
+    "measured_liftoff": true,
+    "viba2": true,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "truth_liftoff": true,
+    "physical_excitation": true,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/04_16_51.ulg",
+    "motor_samples": 11428,
+    "motor_peak": [
+      856.0,
+      854.0,
+      856.0,
+      1000.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 14.296
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 15.336
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 71,
+    "arm_sim_s": 15.344,
+    "liftoff_px4_sim_s": 15.408,
+    "disarm_sim_s": 49.028,
+    "viba2": {
+      "event": "viba2",
+      "phase": "EXCITE",
+      "mono_s": 2253.636190602,
+      "wall_us": 1796098656190671,
+      "sim_s": 32.04,
+      "identity": [
+        "1796098617834561-2215280081",
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "hover": null,
+    "handoff": null,
+    "landing": null,
+    "truth_peak_relative_height_m": 1.0610188770000002,
+    "excitation_truth_peak_to_peak_m": [
+      0.14463943199999996,
+      0.04086517799999978,
+      0.3711206840000001
+    ]
+  },
+  "controller": {
+    "scope": "short",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "local_position": 2078,
+      "attitude": 4151,
+      "land_detected": 51,
+      "vio_health": 320,
+      "pressure": 2066,
+      "status": 88,
+      "control_mode": 88,
+      "failsafe_flags": 78,
+      "estimator_status_flags": 70,
+      "stereo_pose": 1174,
+      "vision": 500
+    },
+    "start_count": 1,
+    "first_failure": {
+      "phase": "SETTLE",
+      "reason": "position_or_authority_unhealthy",
+      "sim_s": 38.916
+    },
+    "armed": true,
+    "airborne_feedback": true
+  }
+}

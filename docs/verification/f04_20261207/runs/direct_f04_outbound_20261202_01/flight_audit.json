@@ -1,0 +1,152 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": true,
+    "no_px4_failsafe": true,
+    "measured_liftoff": true,
+    "viba2": true,
+    "hover_dwell": true,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "first_position_current": true,
+    "continuous_fusion": true,
+    "truth_liftoff": true,
+    "physical_excitation": true,
+    "front_tag_altitude": false,
+    "truth_hover": false,
+    "truth_landing": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/17_01_03.ulg",
+    "motor_samples": 26048,
+    "motor_peak": [
+      843.0,
+      840.0,
+      842.0,
+      841.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 13.316
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 14.368
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 208,
+    "arm_sim_s": 14.372,
+    "liftoff_px4_sim_s": 14.424,
+    "disarm_sim_s": 116.828,
+    "viba2": {
+      "event": "viba2",
+      "phase": "EXCITE",
+      "mono_s": 21656.571796511,
+      "wall_us": 1796144531109913,
+      "sim_s": 31.164,
+      "identity": [
+        "1796144482414296-21607876179",
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    "hover": {
+      "event": "hover_confirmed",
+      "phase": "BOARD_HOVER",
+      "mono_s": 21771.232982468,
+      "wall_us": 1796144645771099,
+      "sim_s": 105.632,
+      "ned": [
+        0.8599275350570679,
+        10.780462265014648,
+        0.12678389251232147
+      ],
+      "vel": [
+        -0.0013772206148132682,
+        -0.013009188696742058,
+        0.0013408048544079065
+      ],
+      "dwell_s": 3.156000000000006,
+      "stage": "BOARD_HOVER"
+    },
+    "handoff": {
+      "event": "stage",
+      "phase": "POSITION_REQUEST",
+      "mono_s": 21661.626468503,
+      "wall_us": 1796144536164585,
+      "sim_s": 34.5,
+      "position": [
+        0.007266291417181492,
+        0.18881148099899292,
+        -0.47811809182167053
+      ],
+      "yaw": 1.604403018951416
+    },
+    "landing": null,
+    "truth_peak_relative_height_m": 2.3710864899999997,
+    "excitation_truth_peak_to_peak_m": [
+      0.15158046800000058,
+      0.015350635999999973,
+      0.3891228160000004
+    ],
+    "truth_excitation_median_relative_height_m": 0.35050815300000004,
+    "truth_excitation_height_range_m": [
+      0.08831674899999986,
+      0.4774395650000003
+    ],
+    "front_tag_audit_median_max_m": 0.415
+  },
+  "controller": {
+    "scope": "outbound",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "vio_health": 885,
+      "local_position": 5760,
+      "status": 234,
+      "control_mode": 234,
+      "failsafe_flags": 215,
+      "pressure": 5734,
+      "estimator_status_flags": 166,
+      "land_detected": 121,
+      "stereo_pose": 3300,
+      "attitude": 10892,
+      "vision": 2568
+    },
+    "start_count": 1,
+    "excitation": "right_low",
+    "first_failure": {
+      "phase": "LAND",
+      "reason": "disarmed_before_confirmed_planned_landing",
+      "sim_s": 116.852
+    },
+    "armed": true,
+    "airborne_feedback": true
+  }
+}

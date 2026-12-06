@@ -1,0 +1,20 @@
+{
+  "scope": "disarmed attitude-Offboard test; no ARM path",
+  "verdict": "FAIL",
+  "phase": "PREFLIGHT",
+  "first_failure": "timed_out_waiting_for_preflight",
+  "start_count": 1,
+  "any_armed": false,
+  "counts": {
+    "vio_health": 15,
+    "pressure": 400,
+    "stereo_pose": 230,
+    "local_position": 142,
+    "status": 6,
+    "control_mode": 6,
+    "failsafe_flags": 6,
+    "estimator_status_flags": 6,
+    "land_detected": 3,
+    "attitude": 179
+  }
+}

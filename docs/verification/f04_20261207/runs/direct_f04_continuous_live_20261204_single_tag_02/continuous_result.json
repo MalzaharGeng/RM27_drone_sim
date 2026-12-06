@@ -1,0 +1,19 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "SINGLE_TAG_STAGE",
+    "reason": "reference_changed",
+    "sim_s": 59.148
+  },
+  "same_map_identity": [
+    "1796383754184007-2820388103",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [],
+  "final_tag": null
+}

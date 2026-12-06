@@ -1,0 +1,96 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": false,
+    "no_px4_failsafe": false,
+    "measured_liftoff": true,
+    "viba2": false,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "truth_liftoff": true,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "physical_excitation": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/04_36_21.ulg",
+    "motor_samples": 6823,
+    "motor_peak": [
+      851.0,
+      846.0,
+      849.0,
+      848.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 13.744
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 14.804
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 36,
+    "arm_sim_s": 14.816,
+    "liftoff_px4_sim_s": 14.872,
+    "disarm_sim_s": 30.892,
+    "viba2": null,
+    "hover": null,
+    "handoff": null,
+    "landing": null,
+    "truth_peak_relative_height_m": 1.011884762
+  },
+  "controller": {
+    "scope": "short",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "land_detected": 38,
+      "vio_health": 218,
+      "failsafe_flags": 58,
+      "status": 67,
+      "control_mode": 67,
+      "local_position": 1494,
+      "estimator_status_flags": 64,
+      "pressure": 1476,
+      "stereo_pose": 828,
+      "attitude": 2297
+    },
+    "start_count": 1,
+    "excitation": "right",
+    "first_failure": {
+      "phase": "EXCITE",
+      "reason": "position_or_authority_unhealthy",
+      "sim_s": 22.984
+    },
+    "armed": true,
+    "airborne_feedback": true
+  }
+}

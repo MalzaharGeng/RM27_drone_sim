@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 865,
+    "pressure": 5616,
+    "attitude": 11151,
+    "local_position": 5591,
+    "failsafe_flags": 210,
+    "land_detected": 122,
+    "status": 232,
+    "control_mode": 232,
+    "estimator_status_flags": 155,
+    "stereo_pose": 3244,
+    "vision": 2555
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "RETURN_ACQUIRE",
+    "reason": "second_ground_offboard_not_safe_or_unconfirmed",
+    "sim_s": 110.18
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

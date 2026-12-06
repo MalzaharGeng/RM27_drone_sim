@@ -1,0 +1,1 @@
+bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/check_direct_preflight.sh direct_f04_candidate_01 candidate_check 

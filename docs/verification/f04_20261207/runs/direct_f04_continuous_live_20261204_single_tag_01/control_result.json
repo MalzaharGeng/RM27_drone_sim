@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 305,
+    "pressure": 2131,
+    "local_position": 2103,
+    "control_mode": 91,
+    "status": 91,
+    "failsafe_flags": 80,
+    "estimator_status_flags": 96,
+    "land_detected": 48,
+    "stereo_pose": 1238,
+    "attitude": 3717,
+    "vision": 367
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "SINGLE_TAG_STAGE",
+    "reason": "TypeError: must be real number, not NoneType",
+    "sim_s": 39.452
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

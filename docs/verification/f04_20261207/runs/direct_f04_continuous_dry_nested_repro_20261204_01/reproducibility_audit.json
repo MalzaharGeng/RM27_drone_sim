@@ -1,0 +1,13 @@
+{
+  "verdict": "PASS",
+  "first_failure": null,
+  "any_armed": false,
+  "commands": [
+    "OFFBOARD",
+    "RELEASE"
+  ],
+  "motor_zero_frames": 3199,
+  "dropouts": 0,
+  "px4_init_unchanged": true,
+  "source_bundle_checked": false
+}

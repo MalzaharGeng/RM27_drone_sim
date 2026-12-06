@@ -1,0 +1,3 @@
+RM27_VIEWER=1 RM27_VIO_BUILD=a06 RM27_DRY_PROOF=direct_f04_candidate_05 RM27_EXCITATION=right_low RM27_OUTBOUND_PLAN='' bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/check_direct_preflight.sh direct_f04_continuous_live_20261203_10 stage1 
+RM27_STAGE1_DRY=direct_f04_stage1_dry05 bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/run_f04_stage1.sh direct_f04_continuous_live_20261203_10 stage1 
+bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/continuous_launch.sh direct_f04_continuous_live_20261203_10 stage1 

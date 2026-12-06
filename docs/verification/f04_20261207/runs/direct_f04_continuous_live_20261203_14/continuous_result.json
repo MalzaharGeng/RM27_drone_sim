@@ -1,0 +1,24 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "RELAUNCH",
+    "reason": "vertical_relaunch_outside_qualified_column",
+    "sim_s": 133.692
+  },
+  "same_map_identity": [
+    "1796246762204342-33033736210",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose",
+    "fresh_position_offboard_and_arm"
+  ],
+  "final_tag": null
+}

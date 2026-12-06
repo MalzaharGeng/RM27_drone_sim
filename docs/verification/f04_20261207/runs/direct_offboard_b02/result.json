@@ -1,0 +1,37 @@
+{
+  "scope": "private loopback SITL, disarmed zero-thrust only",
+  "verdict": "PASS",
+  "events": [
+    {
+      "request": "OFFBOARD",
+      "mono_s": 1257.363655648
+    },
+    {
+      "ack": 0,
+      "mono_s": 1257.377669543
+    },
+    {
+      "actual_offboard": true,
+      "mono_s": 1257.423577115
+    },
+    {
+      "request": "GROUND_RELEASE",
+      "mono_s": 1258.243743322
+    },
+    {
+      "stopped_stream": true,
+      "mono_s": 1258.24348817
+    },
+    {
+      "ack": 0,
+      "mono_s": 1258.253557834
+    },
+    {
+      "release_confirmed": true,
+      "nav_state": 1,
+      "mono_s": 1258.303267652
+    }
+  ],
+  "any_armed_state": false,
+  "lease_reason": null
+}

@@ -1,0 +1,31 @@
+{
+  "verdict": "CONTROLLER_PASS",
+  "start_count": 1,
+  "phase": "COMPLETE",
+  "first_failure": null,
+  "same_map_identity": [
+    "1796405920147915-420331049",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "single_tag_staging_reached",
+    "down_tag_centered",
+    "hpad_normal_disarm_zero"
+  ],
+  "final_tag": {
+    "exposure_us": 58484000,
+    "enu": [
+      13.116569627594261,
+      7.034353350211069,
+      1.9903406539680795
+    ],
+    "error_m": 0.0013867089743327893,
+    "height_above_contact": 0.23957241446902366,
+    "pressure_pa": 101299.3258799735,
+    "contact_down_m": 0.07387466005346854,
+    "window": 7
+  }
+}

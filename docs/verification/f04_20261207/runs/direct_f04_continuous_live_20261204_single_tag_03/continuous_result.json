@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "TAG_DESCEND",
+    "reason": "down_tag_observation_missing_or_stale",
+    "sim_s": 59.456
+  },
+  "same_map_identity": [
+    "1796383904228970-2970433066",
+    0,
+    3,
+    0,
+    0
+  ],
+  "completed": [
+    "single_tag_staging_reached",
+    "down_tag_centered"
+  ],
+  "final_tag": null
+}

@@ -1,0 +1,255 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": false,
+    "no_px4_failsafe": false,
+    "measured_liftoff": true,
+    "viba2": true,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "truth_liftoff": true,
+    "physical_excitation": true,
+    "front_tag_altitude": true,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "viewer_observed": true,
+    "configured_ev_timing": true,
+    "certified_route_waypoints": false,
+    "truth_in_certified_route": false,
+    "terminal_clearance": false,
+    "truth_retreat": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/18_25_16.ulg",
+    "motor_samples": 8766,
+    "motor_peak": [
+      872.0,
+      850.0,
+      1000.0,
+      850.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 13.576
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 14.636
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 52,
+    "arm_sim_s": 14.64,
+    "liftoff_px4_sim_s": 14.716,
+    "disarm_sim_s": 38.676,
+    "viba2": {
+      "event": "viba2",
+      "phase": "EXCITE",
+      "mono_s": 26703.72926857,
+      "wall_us": 1796149578267385,
+      "sim_s": 32.42,
+      "identity": [
+        "1796149534244425-26659706308",
+        0,
+        2,
+        0,
+        0
+      ]
+    },
+    "hover": null,
+    "handoff": null,
+    "landing": null,
+    "truth_peak_relative_height_m": 0.44067557300000026,
+    "excitation_truth_peak_to_peak_m": [
+      0.17622312299999976,
+      0.01279479799999983,
+      0.1653717050000001
+    ],
+    "truth_excitation_median_relative_height_m": 0.36782433450000007,
+    "truth_excitation_height_range_m": [
+      0.2753038680000002,
+      0.44067557300000026
+    ],
+    "front_tag_audit_median_max_m": 0.415,
+    "orb_viba2_trigger_sim_s": 31.912,
+    "orb_viba2_motion_s": 10.095998764038086,
+    "start_sim_s": 3.268,
+    "excitation_start_sim_s": 18.756,
+    "position_active_sim_s": null,
+    "position_settled_sim_s": null,
+    "gate": null,
+    "controller_exit_status": "1",
+    "launcher_exit_status": "1",
+    "fusion_changes": [
+      {
+        "time_s": 33.112,
+        "horizon_s": 32.956,
+        "all_three": true
+      }
+    ],
+    "reference_resets": [
+      {
+        "time_s": 7.956,
+        "counters": {
+          "xy_reset_counter": [
+            1,
+            2
+          ],
+          "vxy_reset_counter": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "time_s": 8.952,
+        "counters": {
+          "heading_reset_counter": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "time_s": 10.34,
+        "counters": {
+          "xy_reset_counter": [
+            2,
+            3
+          ],
+          "vxy_reset_counter": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "time_s": 33.112,
+        "counters": {
+          "xy_reset_counter": [
+            3,
+            4
+          ],
+          "z_reset_counter": [
+            1,
+            2
+          ],
+          "vxy_reset_counter": [
+            3,
+            4
+          ],
+          "vz_reset_counter": [
+            1,
+            2
+          ],
+          "dist_bottom_reset_counter": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "bridge_fault": null,
+    "first_controller_withdrawal": {
+      "event": "stage",
+      "phase": "WITHDRAW",
+      "mono_s": 26704.828214729,
+      "wall_us": 1796149579366333,
+      "sim_s": 33.148,
+      "first_failure": {
+        "phase": "SETTLE",
+        "reason": "px4_position_or_heading_jump",
+        "sim_s": 33.148
+      }
+    },
+    "truth_liftoff_sim_s": 16.136,
+    "bootstrap_truth_peak_enu_m": 2.394481809,
+    "truth_shift_before_excitation_east_north_m": [
+      0.00891494700000095,
+      -0.03652087899999934
+    ],
+    "initialization_s": {
+      "from_start": 29.152,
+      "from_truth_liftoff": 16.284000000000002,
+      "from_excitation": 13.664000000000001
+    },
+    "final_truth_enu": [
+      13.343929856,
+      6.981403663,
+      1.992804405
+    ],
+    "final_truth_speed_m_s": 0.0,
+    "final_motor_outputs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "post_disarm_zero_frames": 61,
+    "protection_landed_sim_s": 36.66,
+    "protection_first_sim_s": 34.208,
+    "protection_mode": 18
+  },
+  "controller": {
+    "scope": "stage1",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "vio_health": 259,
+      "pressure": 1775,
+      "local_position": 1658,
+      "control_mode": 72,
+      "status": 72,
+      "failsafe_flags": 64,
+      "stereo_pose": 994,
+      "estimator_status_flags": 84,
+      "land_detected": 39,
+      "attitude": 3084,
+      "vision": 174
+    },
+    "start_count": 1,
+    "excitation": "right_low",
+    "first_failure": {
+      "phase": "SETTLE",
+      "reason": "px4_position_or_heading_jump",
+      "sim_s": 33.148
+    },
+    "armed": true,
+    "airborne_feedback": true
+  },
+  "stages": {
+    "start": "PASS",
+    "takeoff": "PASS",
+    "viba2": "PASS",
+    "position_handoff": "FAIL",
+    "cruise_descent": "NOT_REACHED",
+    "board_hover": "NOT_REACHED",
+    "retreat_land_stop": "NOT_REACHED"
+  }
+}

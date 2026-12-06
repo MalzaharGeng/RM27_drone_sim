@@ -1,0 +1,37 @@
+{
+  "fixture": {
+    "scope": "board-local camera fixture, no PX4",
+    "source": "auto_kf_dual_outbound_ground60_a01",
+    "stationary_pose_enu_xyz_rpy": [
+      23.586569928,
+      7.784941596,
+      0.31748038,
+      0.2926803013622064,
+      -0.2504059134083511,
+      -0.07664232240129927
+    ],
+    "prefix": "Gazebo stereo following the same analytical excitation for all branches",
+    "ground_imu": "analytical stationary gravity; no contact vibration",
+    "branch_duration_s": 60,
+    "prefix_rate": 2.1,
+    "prefix_retimed_from": "net_fixture_b04",
+    "limitation": "same geometry, analytical retimed IMU, identical for all branches; no contact vibration"
+  },
+  "replays": {
+    "net": {
+      "status": "REPLAY_FAILED",
+      "exit_code": 1
+    },
+    "net_repeat": {
+      "status": "REPLAY_FAILED",
+      "exit_code": 1
+    },
+    "hidden": {
+      "status": "REPLAY_FAILED",
+      "exit_code": 1
+    }
+  },
+  "comparisons": {
+    "all_branches_covered_with_same_epoch": false
+  }
+}

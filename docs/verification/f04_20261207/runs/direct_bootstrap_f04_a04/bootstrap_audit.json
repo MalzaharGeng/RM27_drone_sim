@@ -1,0 +1,10 @@
+{
+  "arming_states": [
+    1
+  ],
+  "motors_max": 0.0,
+  "motor_samples": 3500,
+  "f04_opened_count": 32,
+  "px4_preflight_pass_frames": 0,
+  "external_commands": 0
+}

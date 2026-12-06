@@ -1,0 +1,72 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": false,
+    "no_rc": true,
+    "preflight_pass": false,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": false,
+    "offboard_position_active": false,
+    "no_px4_failsafe": true,
+    "measured_liftoff": false,
+    "viba2": false,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "truth_liftoff": false,
+    "physical_excitation": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/04_00_45.ulg",
+    "motor_samples": 3462,
+    "motor_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_commands": [],
+    "ack": [],
+    "px4_preflight_pass_frames": 0,
+    "arm_sim_s": null,
+    "liftoff_px4_sim_s": null,
+    "disarm_sim_s": null,
+    "viba2": null,
+    "hover": null,
+    "handoff": null,
+    "landing": null
+  },
+  "controller": {
+    "scope": "short",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "local_position": 291,
+      "attitude": 579,
+      "vio_health": 40,
+      "status": 11,
+      "control_mode": 11,
+      "land_detected": 6,
+      "failsafe_flags": 10,
+      "pressure": 265,
+      "estimator_status_flags": 6,
+      "stereo_pose": 90
+    },
+    "start_count": 1,
+    "first_failure": {
+      "phase": "ACQUIRE",
+      "reason": "TypeError: sequence index must be integer, not 'slice'",
+      "sim_s": 14.796
+    },
+    "armed": false,
+    "airborne_feedback": false
+  }
+}

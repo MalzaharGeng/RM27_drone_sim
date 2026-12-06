@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "pressure": 9423,
+    "vio_health": 1474,
+    "attitude": 18766,
+    "local_position": 9389,
+    "failsafe_flags": 350,
+    "land_detected": 207,
+    "control_mode": 382,
+    "status": 382,
+    "estimator_status_flags": 235,
+    "stereo_pose": 5552,
+    "vision": 4777
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "TAG_ACQUIRE",
+    "reason": "pad_tag_outside_qualified_shaft",
+    "sim_s": 188.948
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

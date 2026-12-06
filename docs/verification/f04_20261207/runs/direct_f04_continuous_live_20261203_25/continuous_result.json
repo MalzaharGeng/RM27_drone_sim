@@ -1,0 +1,29 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "TAG_DESCEND",
+    "reason": "down_tag_observation_missing_or_stale",
+    "sim_s": 205.12
+  },
+  "same_map_identity": [
+    "1796304971123318-2772535984",
+    0,
+    1,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose",
+    "fresh_position_offboard_and_arm",
+    "vertical_relaunch_and_hover",
+    "airborne_turn",
+    "front_tag_return_guided",
+    "hpad_approach_reached",
+    "down_tag_centered"
+  ],
+  "final_tag": null
+}

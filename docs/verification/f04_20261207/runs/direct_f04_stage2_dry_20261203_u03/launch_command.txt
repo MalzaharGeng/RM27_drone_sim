@@ -1,0 +1,5 @@
+python3 -B /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/texture_open_trace.py /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027 /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_stage2_dry_20261203_u03 
+gz sim --render-engine ogre -r -s /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_stage2_dry_20261203_u03/fixture.sdf 
+/home/gengyinghao/Micro-XRCE-DDS-Agent/build3/MicroXRCEAgent udp4 -p 9144 
+python3 -B /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/sitl_gcs_heartbeat.py 
+/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/build/px4_flip_transport/build/px4_sitl_default/bin/px4 -d -w /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_stage2_dry_20261203_u03/px4 

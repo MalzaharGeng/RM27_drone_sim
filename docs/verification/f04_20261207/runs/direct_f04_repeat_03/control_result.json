@@ -1,0 +1,27 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 2639,
+    "failsafe_flags": 100,
+    "vio_health": 391,
+    "status": 109,
+    "control_mode": 109,
+    "estimator_status_flags": 110,
+    "pressure": 2599,
+    "land_detected": 59,
+    "stereo_pose": 1482,
+    "attitude": 4637,
+    "vision": 651
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "LAND",
+    "reason": "disarmed_before_confirmed_planned_landing",
+    "sim_s": 54.364
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

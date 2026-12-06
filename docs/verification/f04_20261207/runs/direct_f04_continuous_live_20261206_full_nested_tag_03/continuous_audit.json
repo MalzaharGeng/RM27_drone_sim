@@ -1,0 +1,1985 @@
+{
+  "verdict": "NOT_PASSED",
+  "run": "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_continuous_live_20261206_full_nested_tag_03",
+  "first_failure": {
+    "phase": "RECOVER_SAME_MAP",
+    "reason": "no_qualified_fresh_same_map_pose_on_ground:navigation_ready",
+    "sim_s": 118.188
+  },
+  "profile": "full_nested_tag",
+  "viewer": true,
+  "start_count": 1,
+  "phases": {
+    "PREFLIGHT": {
+      "event": "stage",
+      "phase": "PREFLIGHT",
+      "mono_s": 1370.724722849,
+      "wall_us": 1796557409017925,
+      "sim_s": 13.308
+    },
+    "ACQUIRE": {
+      "event": "stage",
+      "phase": "ACQUIRE",
+      "mono_s": 1374.721363746,
+      "wall_us": 1796557413014566,
+      "sim_s": 16.272,
+      "nav": 4
+    },
+    "ARMING": {
+      "event": "stage",
+      "phase": "ARMING",
+      "mono_s": 1377.623386384,
+      "wall_us": 1796557415916589,
+      "sim_s": 18.428
+    },
+    "CLIMB": {
+      "event": "stage",
+      "phase": "CLIMB",
+      "mono_s": 1377.672553178,
+      "wall_us": 1796557415965756,
+      "sim_s": 18.46,
+      "nav": 14
+    },
+    "SHIFT_RIGHT": {
+      "event": "stage",
+      "phase": "SHIFT_RIGHT",
+      "mono_s": 1380.880138023,
+      "wall_us": 1796557419173340,
+      "sim_s": 20.772
+    },
+    "EXCITE": {
+      "event": "stage",
+      "phase": "EXCITE",
+      "mono_s": 1383.218171907,
+      "wall_us": 1796557421511374,
+      "sim_s": 22.4
+    },
+    "SETTLE": {
+      "event": "stage",
+      "phase": "SETTLE",
+      "mono_s": 1402.952424167,
+      "wall_us": 1796557441245627,
+      "sim_s": 35.892
+    },
+    "POSITION_REQUEST": {
+      "event": "stage",
+      "phase": "POSITION_REQUEST",
+      "mono_s": 1408.049874293,
+      "wall_us": 1796557446343077,
+      "sim_s": 39.396,
+      "position": [
+        -0.37485751509666443,
+        0.30216655135154724,
+        -0.2069997936487198
+      ],
+      "yaw": 1.6031358242034912
+    },
+    "HPAD_HOLD": {
+      "event": "stage",
+      "phase": "HPAD_HOLD",
+      "mono_s": 1408.429481996,
+      "wall_us": 1796557446722684,
+      "sim_s": 39.644,
+      "position": [
+        -0.37485751509666443,
+        0.30216655135154724,
+        -0.2069997936487198
+      ],
+      "yaw": 1.6031358242034912,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ]
+    },
+    "ROUTE_ENTRY": {
+      "event": "stage",
+      "phase": "ROUTE_ENTRY",
+      "mono_s": 1413.038569843,
+      "wall_us": 1796557451331772,
+      "sim_s": 42.836,
+      "actual_enu": [
+        13.129653934767223,
+        6.99991077420984,
+        2.2328635004672197
+      ],
+      "entry": [
+        13.115,
+        6.985,
+        2.39
+      ]
+    },
+    "OUTBOUND": {
+      "event": "stage",
+      "phase": "OUTBOUND",
+      "mono_s": 1471.264894488,
+      "wall_us": 1796557509558097,
+      "sim_s": 83.14,
+      "terminal_release": true
+    },
+    "TERMINAL_HOLD": {
+      "event": "stage",
+      "phase": "TERMINAL_HOLD",
+      "mono_s": 1470.508538141,
+      "wall_us": 1796557508801740,
+      "sim_s": 82.644,
+      "target": [
+        24.18,
+        7.966702317290552,
+        2.1
+      ]
+    },
+    "BOARD_HOVER": {
+      "event": "stage",
+      "phase": "BOARD_HOVER",
+      "mono_s": 1480.824754171,
+      "wall_us": 1796557519117956,
+      "sim_s": 89.748,
+      "target": [
+        0.4822351850295603,
+        12.220519061725991,
+        0.45430950202289955
+      ],
+      "plate_center_enu": [
+        25.524,
+        8.065,
+        1.392
+      ]
+    },
+    "BOARD_RETREAT": {
+      "event": "stage",
+      "phase": "BOARD_RETREAT",
+      "mono_s": 1488.136802436,
+      "wall_us": 1796557526430005,
+      "sim_s": 94.8,
+      "target": [
+        24.52,
+        8.065,
+        1.6
+      ]
+    },
+    "LAND": {
+      "event": "stage",
+      "phase": "LAND",
+      "mono_s": 1494.105828579,
+      "wall_us": 1796557532399031,
+      "sim_s": 98.904,
+      "site": "f04_cruise3_retreat_column",
+      "enu": [
+        24.52,
+        8.065,
+        1.6
+      ],
+      "actual_enu": [
+        24.509953344186535,
+        8.065738396551945,
+        1.6007045634234511
+      ]
+    },
+    "DISARM": {
+      "event": "stage",
+      "phase": "DISARM",
+      "mono_s": 1507.385871504,
+      "wall_us": 1796557545679074,
+      "sim_s": 108.248
+    },
+    "COMPLETE": {
+      "event": "stage",
+      "phase": "COMPLETE",
+      "mono_s": 1508.575921486,
+      "wall_us": 1796557546869124,
+      "sim_s": 109.084,
+      "zero_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BOARD_RELEASE": {
+      "event": "stage",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 1508.576146721,
+      "wall_us": 1796557546869349,
+      "sim_s": 109.084
+    },
+    "RECOVER_SAME_MAP": {
+      "event": "stage",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1508.707829725,
+      "wall_us": 1796557547001034,
+      "sim_s": 109.176,
+      "attitude_deg": 2.3169732116149846,
+      "flip": "not_needed"
+    },
+    "WITHDRAW": {
+      "event": "stage",
+      "phase": "WITHDRAW",
+      "mono_s": 1520.886693975,
+      "wall_us": 1796557559179897,
+      "sim_s": 118.188,
+      "first_failure": {
+        "phase": "RECOVER_SAME_MAP",
+        "reason": "no_qualified_fresh_same_map_pose_on_ground:navigation_ready",
+        "sim_s": 118.188
+      }
+    }
+  },
+  "controller_completion": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released"
+  ],
+  "commands": [
+    {
+      "event": "request",
+      "phase": "ACQUIRE",
+      "mono_s": 1376.204214211,
+      "wall_us": 1796557414497416,
+      "sim_s": 17.388,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 161,
+      "command_wall_us": 1796557414497336,
+      "old_status_us": 1796557413893522,
+      "param1": 1.0,
+      "param2": 6.0
+    },
+    {
+      "event": "ack",
+      "phase": "ACQUIRE",
+      "mono_s": 1376.217503979,
+      "wall_us": 1796557414510706,
+      "sim_s": 17.404,
+      "source_us": 1796557414509621,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 161,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "ACQUIRE",
+      "mono_s": 1377.623343834,
+      "wall_us": 1796557415916546,
+      "sim_s": 18.428,
+      "action": "ARM",
+      "command": 400,
+      "component": 204,
+      "command_wall_us": 1796557415916457,
+      "old_status_us": 1796557415904524,
+      "param1": 1.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "ARMING",
+      "mono_s": 1377.656561076,
+      "wall_us": 1796557415949763,
+      "sim_s": 18.448,
+      "source_us": 1796557415945110,
+      "action": "ARM",
+      "command": 400,
+      "component": 204,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "LAND",
+      "mono_s": 1507.385809958,
+      "wall_us": 1796557545679012,
+      "sim_s": 108.248,
+      "action": "DISARM",
+      "command": 400,
+      "component": 190,
+      "command_wall_us": 1796557545678742,
+      "old_status_us": 1796557545608543,
+      "param1": 0.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "DISARM",
+      "mono_s": 1507.408589758,
+      "wall_us": 1796557545701792,
+      "sim_s": 108.26,
+      "source_us": 1796557545698655,
+      "action": "DISARM",
+      "command": 400,
+      "component": 190,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 1508.583717107,
+      "wall_us": 1796557546876919,
+      "sim_s": 109.092,
+      "action": "RELEASE",
+      "command": 176,
+      "component": 156,
+      "command_wall_us": 1796557546876761,
+      "old_status_us": 1796557546471169,
+      "param1": 1.0,
+      "param2": 2.0
+    },
+    {
+      "event": "ack",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 1508.626480032,
+      "wall_us": 1796557546919682,
+      "sim_s": 109.116,
+      "source_us": 1796557546895738,
+      "action": "RELEASE",
+      "command": 176,
+      "component": 156,
+      "result": 0
+    }
+  ],
+  "board_truth_enu": [
+    24.519518072,
+    8.113994794,
+    0.352421293
+  ],
+  "relaunch_truth_enu": null,
+  "tag_flare_truth_enu": null,
+  "final_truth_enu": [
+    24.519264165,
+    8.112253543,
+    0.352491224
+  ],
+  "pad_error_m": null,
+  "disarm_times_sim_s": [
+    108.26
+  ],
+  "motors_after_each_disarm": [
+    {
+      "frames": 2307,
+      "four_zero": 2307
+    }
+  ],
+  "ulog": {
+    "path": "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_continuous_live_20261206_full_nested_tag_03/px4/log/2026-12-06/11_43_15.ulg",
+    "sha256": "d15842ce26c6a2a35fd4b00adb380c0c999509faad04075348b63f008ba75881",
+    "dropouts": 0,
+    "coverage_s": [
+      0.68,
+      118.58
+    ],
+    "params": {
+      "FLIP_EN": null,
+      "FLIP_ENTRY_ANG": null,
+      "FLIP_THR_HIGH": null,
+      "FLIP_THR_LOW": null,
+      "FLIP_OUT_DIRECT": null,
+      "EKF2_EV_CTRL": 7,
+      "EKF2_EV_DELAY": 0.0,
+      "EKF2_GPS_CTRL": 0,
+      "COM_RC_IN_MODE": 4,
+      "COM_OBL_RC_ACT": 4,
+      "UXRCE_DDS_DOM_ID": 63
+    },
+    "status_states": [
+      1,
+      4,
+      14
+    ],
+    "arming_states": [
+      1,
+      2
+    ],
+    "armed": true,
+    "commands": [
+      {
+        "timestamp": 392000,
+        "command": 211,
+        "source_system": 173,
+        "source_component": 16768,
+        "target_system": 0,
+        "target_component": 236,
+        "from_external": 0,
+        "param1": 2.917735540912813e+33,
+        "param2": 1.0
+      },
+      {
+        "timestamp": 17391715,
+        "command": 176,
+        "source_system": 245,
+        "source_component": 161,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 6.0
+      },
+      {
+        "timestamp": 18435933,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 204,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 0.0
+      },
+      {
+        "timestamp": 108257182,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 190,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 0.0,
+        "param2": 0.0
+      },
+      {
+        "timestamp": 109098553,
+        "command": 176,
+        "source_system": 245,
+        "source_component": 156,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 2.0
+      }
+    ],
+    "ack": [
+      {
+        "timestamp": 396000,
+        "command": 211,
+        "target_system": 173,
+        "target_component": 128,
+        "from_external": 0,
+        "result": 5
+      },
+      {
+        "timestamp": 1492000,
+        "command": 211,
+        "target_system": 173,
+        "target_component": 128,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 17404000,
+        "command": 176,
+        "target_system": 245,
+        "target_component": 161,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 18448000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 204,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 108260000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 190,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 109112000,
+        "command": 176,
+        "target_system": 245,
+        "target_component": 156,
+        "from_external": 0,
+        "result": 0
+      }
+    ],
+    "motor_frames": 27605,
+    "motor_nonzero_frames": 20972,
+    "last_landed": true,
+    "last_contact": true,
+    "flip_status_count": 0,
+    "flip_result": [],
+    "topic_frames": {
+      "vehicle_visual_odometry": 2482,
+      "offboard_control_mode": 2748,
+      "trajectory_setpoint": 3384,
+      "timesync_status": 4799,
+      "input_rc": 0,
+      "manual_control_input": 0,
+      "manual_control_setpoint": 1,
+      "estimator_status_flags": 178
+    },
+    "disarm_s": 108.26,
+    "post_disarm_all_zero_frames": 2307
+  },
+  "truth_coverage_s": [
+    8.86,
+    118.572
+  ],
+  "ground_checks": [
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1508.74872626,
+      "wall_us": 1796557547041929,
+      "sim_s": 109.212,
+      "checks": {
+        "landed": false,
+        "original_fused": true,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.521299154855143,
+        8.067720110874792,
+        1.8265428967917525
+      ],
+      "local_ned": [
+        0.49118566513061523,
+        11.738508224487305,
+        0.2271309196949005
+      ],
+      "vision_sample": 1796557546931883,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1509.202614998,
+      "wall_us": 1796557547495817,
+      "sim_s": 109.54,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.520859454607148,
+        8.066685892759832,
+        2.6447748668635453
+      ],
+      "local_ned": [
+        0.49016016721725464,
+        11.738048553466797,
+        -0.5911010503768921
+      ],
+      "vision_sample": 1796557547383199,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1509.652830694,
+      "wall_us": 1796557547946035,
+      "sim_s": 109.868,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.52182950889064,
+        8.067375234904052,
+        2.4983108766520585
+      ],
+      "local_ned": [
+        0.49083057045936584,
+        11.739031791687012,
+        -0.4446370601654053
+      ],
+      "vision_sample": 1796557547843705,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1510.067643671,
+      "wall_us": 1796557548360847,
+      "sim_s": 110.18,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.522324254362037,
+        8.067440123501186,
+        2.456069362922963
+      ],
+      "local_ned": [
+        0.490885853767395,
+        11.739527702331543,
+        -0.4023955464363098
+      ],
+      "vision_sample": 1796557548280131,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1510.480795714,
+      "wall_us": 1796557548773998,
+      "sim_s": 110.492,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "publishing",
+      "enu": [
+        24.522744242873504,
+        8.067326652249104,
+        2.4318324454272355
+      ],
+      "local_ned": [
+        0.4907642602920532,
+        11.739945411682129,
+        -0.3781586289405823
+      ],
+      "vision_sample": 1796557548671125,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1510.936311047,
+      "wall_us": 1796557549229513,
+      "sim_s": 110.804,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523318916623513,
+        8.067303249852925,
+        2.4130070038283433
+      ],
+      "local_ned": [
+        0.4907297194004059,
+        11.740519523620605,
+        -0.35933318734169006
+      ],
+      "vision_sample": 1796557549142561,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1511.363217848,
+      "wall_us": 1796557549656420,
+      "sim_s": 111.124,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523915160221627,
+        8.067446415155192,
+        2.3968095012152757
+      ],
+      "local_ned": [
+        0.49086129665374756,
+        11.741118431091309,
+        -0.34313568472862244
+      ],
+      "vision_sample": 1796557549553462,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1511.780820109,
+      "wall_us": 1796557550074027,
+      "sim_s": 111.428,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524301572572746,
+        8.067785462645073,
+        2.383713109060582
+      ],
+      "local_ned": [
+        0.4911927878856659,
+        11.741511344909668,
+        -0.33003929257392883
+      ],
+      "vision_sample": 1796557549952622,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1512.20183598,
+      "wall_us": 1796557550495038,
+      "sim_s": 111.748,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524577643024777,
+        8.06815796087283,
+        2.3712253697360124
+      ],
+      "local_ned": [
+        0.49155986309051514,
+        11.74179458618164,
+        -0.31755155324935913
+      ],
+      "vision_sample": 1796557550421659,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1512.612710071,
+      "wall_us": 1796557550905912,
+      "sim_s": 112.076,
+      "checks": {
+        "landed": false,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.52447831440795,
+        8.068558024228663,
+        2.3610434062922563
+      ],
+      "local_ned": [
+        0.4919617772102356,
+        11.741703033447266,
+        -0.307369589805603
+      ],
+      "vision_sample": 1796557550811302,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1513.024910405,
+      "wall_us": 1796557551318113,
+      "sim_s": 112.38,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524379345172818,
+        8.068792004788524,
+        2.35343552903777
+      ],
+      "local_ned": [
+        0.4921976327896118,
+        11.741608619689941,
+        -0.29976171255111694
+      ],
+      "vision_sample": 1796557551248109,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1513.478292866,
+      "wall_us": 1796557551771495,
+      "sim_s": 112.708,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524482331881153,
+        8.068793525144304,
+        2.3463385827982988
+      ],
+      "local_ned": [
+        0.4921971559524536,
+        11.741711616516113,
+        -0.2926647663116455
+      ],
+      "vision_sample": 1796557551696171,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1513.938479504,
+      "wall_us": 1796557552231682,
+      "sim_s": 113.036,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524724244553003,
+        8.068812405273848,
+        2.3410043545210923
+      ],
+      "local_ned": [
+        0.49221134185791016,
+        11.74195384979248,
+        -0.2873305380344391
+      ],
+      "vision_sample": 1796557552119285,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1514.389809792,
+      "wall_us": 1796557552683012,
+      "sim_s": 113.36,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.5248293284367,
+        8.069000891807603,
+        2.33619253115302
+      ],
+      "local_ned": [
+        0.4923977553844452,
+        11.74206256866455,
+        -0.2825187146663666
+      ],
+      "vision_sample": 1796557552583368,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1514.807901927,
+      "wall_us": 1796557553101104,
+      "sim_s": 113.66,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": false,
+        "pressure": true,
+        "ev_agrees": false,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.525070047816214,
+        8.06908130216285,
+        2.3324602075064744
+      ],
+      "local_ned": [
+        0.4924734830856323,
+        11.742304801940918,
+        -0.27878639101982117
+      ],
+      "vision_sample": 1796557552992375,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1515.226524137,
+      "wall_us": 1796557553519727,
+      "sim_s": 113.964,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.52527696949334,
+        8.068986263378942,
+        0.3407101161921584
+      ],
+      "local_ned": [
+        0.492374449968338,
+        11.742509841918945,
+        1.7129637002944946
+      ],
+      "vision_sample": 1796557553404675,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1515.683474421,
+      "wall_us": 1796557553976677,
+      "sim_s": 114.292,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.525138583205567,
+        8.068793524232731,
+        0.338326407238301
+      ],
+      "local_ned": [
+        0.49218443036079407,
+        11.7423677444458,
+        1.715347409248352
+      ],
+      "vision_sample": 1796557553868410,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1516.146966983,
+      "wall_us": 1796557554440170,
+      "sim_s": 114.62,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524862290342863,
+        8.068629230057256,
+        0.3359791763270461
+      ],
+      "local_ned": [
+        0.4920255243778229,
+        11.742088317871094,
+        1.717694640159607
+      ],
+      "vision_sample": 1796557554323896,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1516.558230183,
+      "wall_us": 1796557554851433,
+      "sim_s": 114.944,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524505701067426,
+        8.068473841227755,
+        0.3342505224192702
+      ],
+      "local_ned": [
+        0.49187707901000977,
+        11.741728782653809,
+        1.7194232940673828
+      ],
+      "vision_sample": 1796557554755340,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1516.974822278,
+      "wall_us": 1796557555268025,
+      "sim_s": 115.244,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "publishing",
+      "enu": [
+        24.52442172813904,
+        8.06827884867242,
+        0.33287162856703634
+      ],
+      "local_ned": [
+        0.4916837513446808,
+        11.7416410446167,
+        1.7208021879196167
+      ],
+      "vision_sample": 1796557555157815,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1517.383510854,
+      "wall_us": 1796557555676713,
+      "sim_s": 115.556,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "publishing",
+      "enu": [
+        24.52449901951588,
+        8.068031421637118,
+        0.3320205934489333
+      ],
+      "local_ned": [
+        0.49143487215042114,
+        11.741713523864746,
+        1.7216532230377197
+      ],
+      "vision_sample": 1796557555593623,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1517.808148339,
+      "wall_us": 1796557556101351,
+      "sim_s": 115.876,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524534368141815,
+        8.067930164065933,
+        0.3314122684443557
+      ],
+      "local_ned": [
+        0.4913329482078552,
+        11.74174690246582,
+        1.7222615480422974
+      ],
+      "vision_sample": 1796557555992907,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1518.225969357,
+      "wall_us": 1796557556519172,
+      "sim_s": 116.192,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.524475037079164,
+        8.067989255242454,
+        0.33091945724135274
+      ],
+      "local_ned": [
+        0.49139317870140076,
+        11.74168872833252,
+        1.7227543592453003
+      ],
+      "vision_sample": 1796557556428255,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1518.641861393,
+      "wall_us": 1796557556935064,
+      "sim_s": 116.5,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.52419140588513,
+        8.068154166528696,
+        0.330499840542134
+      ],
+      "local_ned": [
+        0.4915635585784912,
+        11.741408348083496,
+        1.723173975944519
+      ],
+      "vision_sample": 1796557556830911,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1519.052820063,
+      "wall_us": 1796557557346022,
+      "sim_s": 116.808,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523864610825875,
+        8.06828229235319,
+        0.3301460273707473
+      ],
+      "local_ned": [
+        0.4916979968547821,
+        11.741084098815918,
+        1.7235277891159058
+      ],
+      "vision_sample": 1796557557267791,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1519.475522856,
+      "wall_us": 1796557557768725,
+      "sim_s": 117.132,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "publishing",
+      "enu": [
+        24.52361203232094,
+        8.068321539486677,
+        0.3298451431239211
+      ],
+      "local_ned": [
+        0.4917421340942383,
+        11.740832328796387,
+        1.723828673362732
+      ],
+      "vision_sample": 1796557557661164,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1519.889857529,
+      "wall_us": 1796557558183062,
+      "sim_s": 117.436,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523505340237456,
+        8.068215977223204,
+        0.32959480361586446
+      ],
+      "local_ned": [
+        0.4916386604309082,
+        11.740723609924316,
+        1.7240790128707886
+      ],
+      "vision_sample": 1796557558101317,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1520.301726606,
+      "wall_us": 1796557558594929,
+      "sim_s": 117.756,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523528015440995,
+        8.068030445324379,
+        0.3296995885813796
+      ],
+      "local_ned": [
+        0.49145272374153137,
+        11.740742683410645,
+        1.7239742279052734
+      ],
+      "vision_sample": 1796557558487252,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 1520.761002786,
+      "wall_us": 1796557559054205,
+      "sim_s": 118.092,
+      "checks": {
+        "landed": true,
+        "original_fused": false,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": false,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.523487061333583,
+        8.067879717207381,
+        0.32993073539381856
+      ],
+      "local_ned": [
+        0.49130281805992126,
+        11.74069881439209,
+        1.7237430810928345
+      ],
+      "vision_sample": 1796557558980090,
+      "epoch": [
+        [
+          3,
+          3,
+          1,
+          4,
+          3
+        ],
+        [
+          "1796557403493137-1365199931",
+          0,
+          2,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    }
+  ]
+}

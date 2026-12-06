@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 1107,
+    "pressure": 7397,
+    "stereo_pose": 4382,
+    "local_position": 7315,
+    "control_mode": 301,
+    "status": 301,
+    "failsafe_flags": 275,
+    "estimator_status_flags": 202,
+    "land_detected": 164,
+    "attitude": 14349,
+    "vision": 3461
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "RETURN_ROUTE",
+    "reason": "return_outside_surveyed_corridor",
+    "sim_s": 144.584
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

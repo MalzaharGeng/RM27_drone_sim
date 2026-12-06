@@ -1,0 +1,28 @@
+{
+  "scope": "reconstructed camera poses; offline ORB, not ORB-SLAM3 track logs",
+  "fixed_ground": {
+    "status": "OBSERVED",
+    "pose_enu_xyz_rpy": [
+      23.505309083224038,
+      7.957092256086281,
+      0.3499825345811605,
+      0.00916189428051836,
+      -0.024530699933922047,
+      1.2086908857369085
+    ],
+    "image_stamp_sim_us": 100000,
+    "left_keypoints": 475,
+    "right_keypoints": 464,
+    "stereo_matches": 159,
+    "disparity_p10_med_p90_px": [
+      2.87999267578125,
+      4.0,
+      21.35999755859378
+    ],
+    "stereo_depth_p10_med_p90_m": [
+      1.1034163988870813,
+      5.885870307996165,
+      8.174840662499241
+    ]
+  }
+}

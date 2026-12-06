@@ -1,0 +1,71 @@
+{
+  "verdict": "PASS",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": true,
+    "disarmed": true,
+    "all_motors_zero": true,
+    "mode_acquired_then_released": true
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/18_03_23.ulg",
+    "motor_samples": 3223,
+    "motor_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 13.601842
+      },
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 2.0,
+        "sim_s": 14.648
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "RELEASE",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 4
+  },
+  "controller": {
+    "scope": "disarmed attitude-Offboard test; no ARM path",
+    "verdict": "PASS",
+    "phase": "COMPLETE",
+    "first_failure": null,
+    "start_count": 1,
+    "any_armed": false,
+    "counts": {
+      "vio_health": 85,
+      "pressure": 653,
+      "local_position": 572,
+      "land_detected": 14,
+      "estimator_status_flags": 16,
+      "control_mode": 27,
+      "status": 27,
+      "failsafe_flags": 22,
+      "stereo_pose": 330,
+      "attitude": 682
+    }
+  }
+}

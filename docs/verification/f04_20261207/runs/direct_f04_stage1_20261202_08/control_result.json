@@ -1,0 +1,23 @@
+{
+  "scope": "stage1",
+  "phase": "COMPLETE",
+  "verdict": "CONTROLLER_PASS",
+  "counts": {
+    "vio_health": 672,
+    "pressure": 4674,
+    "attitude": 9182,
+    "local_position": 4594,
+    "failsafe_flags": 172,
+    "land_detected": 96,
+    "status": 185,
+    "control_mode": 185,
+    "estimator_status_flags": 135,
+    "stereo_pose": 2666,
+    "vision": 2049
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": null,
+  "armed": true,
+  "airborne_feedback": true
+}

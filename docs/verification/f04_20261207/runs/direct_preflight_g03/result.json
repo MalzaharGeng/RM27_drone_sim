@@ -1,0 +1,204 @@
+{
+  "scope": "live PX4/VIO observation; no control publishers",
+  "verdict": "FAIL",
+  "any_armed": false,
+  "message_counts": {
+    "local_position": 1558,
+    "status": 62,
+    "estimator_status_flags": 35,
+    "land_detected": 31,
+    "attitude": 2915
+  },
+  "events": [
+    {
+      "at_s": 0.0,
+      "phase": "WAIT_START",
+      "blockers": [
+        "current_px4_feedback",
+        "on_ground",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 0.0,
+      "phase": "WAIT_START",
+      "blockers": [
+        "current_px4_feedback",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 0.0,
+      "phase": "WAIT_START",
+      "blockers": [
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 0.808,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 17.012,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "current_px4_feedback",
+        "on_ground",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 17.907,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "current_px4_feedback",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 18.144,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 24.555,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "current_px4_feedback",
+        "on_ground",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 25.42,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "current_px4_feedback",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 25.42,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 25.514,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "current_px4_feedback",
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    },
+    {
+      "at_s": 25.953,
+      "phase": "PREFLIGHT",
+      "blockers": [
+        "px4_preflight_clear",
+        "valid_local_position",
+        "visual_fusion_flags",
+        "vio_bridge_ready",
+        "verified_hpad_reference",
+        "verified_motor_stop",
+        "independent_height_and_clearance"
+      ],
+      "vio_reason": null,
+      "intent": "NONE"
+    }
+  ]
+}

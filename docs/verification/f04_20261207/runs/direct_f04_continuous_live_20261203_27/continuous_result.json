@@ -1,0 +1,26 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "RETURN_ROUTE",
+    "reason": "return_front_tag_unqualified_in_view",
+    "sim_s": 189.836
+  },
+  "same_map_identity": [
+    "1796306277686198-4079098864",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose",
+    "fresh_position_offboard_and_arm",
+    "vertical_relaunch_and_hover",
+    "airborne_turn"
+  ],
+  "final_tag": null
+}

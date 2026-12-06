@@ -1,0 +1,20 @@
+{
+  "scope": "disarmed attitude-Offboard test; no ARM path",
+  "verdict": "PASS",
+  "phase": "COMPLETE",
+  "first_failure": null,
+  "start_count": 1,
+  "any_armed": false,
+  "counts": {
+    "vio_health": 49,
+    "pressure": 364,
+    "attitude": 688,
+    "local_position": 345,
+    "land_detected": 10,
+    "status": 17,
+    "control_mode": 17,
+    "failsafe_flags": 12,
+    "estimator_status_flags": 7,
+    "stereo_pose": 157
+  }
+}

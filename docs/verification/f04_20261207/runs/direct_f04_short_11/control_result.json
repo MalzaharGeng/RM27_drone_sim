@@ -1,0 +1,27 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 1803,
+    "vio_health": 267,
+    "status": 77,
+    "control_mode": 77,
+    "pressure": 1789,
+    "failsafe_flags": 67,
+    "land_detected": 43,
+    "estimator_status_flags": 83,
+    "stereo_pose": 997,
+    "attitude": 3092,
+    "vision": 268
+  },
+  "start_count": 1,
+  "excitation": "baseline",
+  "first_failure": {
+    "phase": "POSITION_REQUEST",
+    "reason": "position_handoff_feedback_lost",
+    "sim_s": 33.044
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

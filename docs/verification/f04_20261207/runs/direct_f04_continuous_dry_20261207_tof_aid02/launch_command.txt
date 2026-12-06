@@ -1,0 +1,1 @@
+RM27_TOF_AID=1 RM27_TOF_OBSERVE=0 bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/continuous_launch.sh direct_f04_continuous_dry_20261207_tof_aid02 stage1_check full_nested_tag 

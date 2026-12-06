@@ -1,0 +1,1 @@
+RM27_VIEWER=1 RM27_VIO_BUILD=a04 bash /home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/check_direct_preflight.sh direct_f04_short_08 short 

@@ -1,0 +1,21 @@
+{
+  "verdict": "PASS",
+  "scope": "direct authorization and release, disarmed SITL only",
+  "checks": {
+    "manual_input_disabled": true,
+    "native_offboard_loss_action_land": true,
+    "entered_and_released": true,
+    "remained_disarmed": true,
+    "no_manual_samples_logged": true,
+    "zero_gazebo_outputs": true,
+    "fresh_attitude_offboard_stream": true
+  },
+  "ulog": "px4/log/2026-11-30/05_20_41.ulg",
+  "mode_transitions": [
+    1,
+    4,
+    14
+  ],
+  "max_motor_output": 0.0,
+  "offboard_messages": 44
+}

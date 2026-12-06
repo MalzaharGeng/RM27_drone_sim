@@ -1,0 +1,25 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 40,
+    "local_position": 333,
+    "estimator_status_flags": 11,
+    "status": 14,
+    "control_mode": 14,
+    "land_detected": 8,
+    "failsafe_flags": 12,
+    "pressure": 289,
+    "stereo_pose": 118,
+    "attitude": 1
+  },
+  "start_count": 1,
+  "first_failure": {
+    "phase": "PREFLIGHT",
+    "reason": "TypeError: Object of type float32 is not JSON serializable",
+    "sim_s": 7.848
+  },
+  "armed": false,
+  "airborne_feedback": false
+}

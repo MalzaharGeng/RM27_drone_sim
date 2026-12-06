@@ -1,0 +1,24 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 260,
+    "pressure": 1901,
+    "local_position": 1837,
+    "estimator_status_flags": 44,
+    "land_detected": 38,
+    "status": 75,
+    "control_mode": 75,
+    "failsafe_flags": 69,
+    "attitude": 3126
+  },
+  "start_count": 1,
+  "first_failure": {
+    "phase": "PREFLIGHT",
+    "reason": "preflight_dependencies_not_current",
+    "sim_s": 39.12
+  },
+  "armed": false,
+  "airborne_feedback": false
+}

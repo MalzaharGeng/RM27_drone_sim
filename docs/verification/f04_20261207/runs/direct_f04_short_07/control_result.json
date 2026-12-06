@@ -1,0 +1,25 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 895,
+    "attitude": 1787,
+    "failsafe_flags": 35,
+    "vio_health": 125,
+    "status": 40,
+    "control_mode": 40,
+    "land_detected": 23,
+    "pressure": 856,
+    "estimator_status_flags": 22,
+    "stereo_pose": 423
+  },
+  "start_count": 1,
+  "first_failure": {
+    "phase": "CLIMB",
+    "reason": "position_or_authority_unhealthy",
+    "sim_s": 19.548000000000002
+  },
+  "armed": true,
+  "airborne_feedback": false
+}

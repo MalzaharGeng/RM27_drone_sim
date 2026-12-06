@@ -1,0 +1,25 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 291,
+    "attitude": 579,
+    "vio_health": 40,
+    "status": 11,
+    "control_mode": 11,
+    "land_detected": 6,
+    "failsafe_flags": 10,
+    "pressure": 265,
+    "estimator_status_flags": 6,
+    "stereo_pose": 90
+  },
+  "start_count": 1,
+  "first_failure": {
+    "phase": "ACQUIRE",
+    "reason": "TypeError: sequence index must be integer, not 'slice'",
+    "sim_s": 14.796
+  },
+  "armed": false,
+  "airborne_feedback": false
+}

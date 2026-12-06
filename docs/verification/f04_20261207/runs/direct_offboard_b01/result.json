@@ -1,0 +1,7 @@
+{
+  "scope": "private loopback SITL, disarmed zero-thrust only",
+  "verdict": "NO_AUTHORITY",
+  "events": [],
+  "any_armed_state": false,
+  "lease_reason": "position_or_authority_unhealthy"
+}

@@ -1,0 +1,11 @@
+{
+  "verdict": "FAIL",
+  "first_failure": "ground_feedback_or_writer_lost",
+  "any_armed": false,
+  "commands": [],
+  "motor_zero_frames": 2788,
+  "dropouts": 0,
+  "px4_init_unchanged": true,
+  "source_bundle_checked": true,
+  "source_bundle_file_count": 134
+}

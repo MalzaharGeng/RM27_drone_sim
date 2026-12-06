@@ -1,0 +1,27 @@
+{
+  "scope": "outbound",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 3054,
+    "vio_health": 574,
+    "control_mode": 128,
+    "status": 129,
+    "failsafe_flags": 115,
+    "estimator_status_flags": 112,
+    "land_detected": 67,
+    "pressure": 3016,
+    "stereo_pose": 1751,
+    "attitude": 5597,
+    "vision": 806
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "OUTBOUND",
+    "reason": "px4_feedback_lost_failsafe_or_competing_writer",
+    "sim_s": 54.628
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

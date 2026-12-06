@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 6940,
+    "land_detected": 153,
+    "estimator_status_flags": 197,
+    "pressure": 6934,
+    "status": 287,
+    "vio_health": 1295,
+    "control_mode": 287,
+    "failsafe_flags": 260,
+    "stereo_pose": 4130,
+    "attitude": 13491,
+    "vision": 3235
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "TURN_HPAD",
+    "reason": "same_map_reference_or_px4_fusion_lost",
+    "sim_s": 136.1
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

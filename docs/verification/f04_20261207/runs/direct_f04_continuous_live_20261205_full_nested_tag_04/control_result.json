@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "pressure": 6820,
+    "vio_health": 1063,
+    "local_position": 6752,
+    "attitude": 13477,
+    "land_detected": 151,
+    "status": 279,
+    "control_mode": 279,
+    "stereo_pose": 3983,
+    "estimator_status_flags": 178,
+    "failsafe_flags": 252,
+    "vision": 3091
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "RELAUNCH",
+    "reason": "vertical_relaunch_outside_qualified_column",
+    "sim_s": 142.064
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

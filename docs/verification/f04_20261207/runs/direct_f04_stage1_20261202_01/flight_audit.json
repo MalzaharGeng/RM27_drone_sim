@@ -1,0 +1,239 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": true,
+    "no_rc": true,
+    "preflight_pass": true,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": true,
+    "offboard_position_active": false,
+    "no_px4_failsafe": false,
+    "measured_liftoff": true,
+    "viba2": true,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "truth_liftoff": true,
+    "physical_excitation": true,
+    "front_tag_altitude": true,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "viewer_observed": true,
+    "configured_ev_timing": true,
+    "certified_route_waypoints": false,
+    "truth_in_certified_route": false,
+    "terminal_clearance": false,
+    "truth_retreat": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/18_05_14.ulg",
+    "motor_samples": 10245,
+    "motor_peak": [
+      849.0,
+      846.0,
+      849.0,
+      846.0
+    ],
+    "external_commands": [
+      {
+        "command": 176,
+        "param1": 1.0,
+        "param2": 6.0,
+        "sim_s": 16.356
+      },
+      {
+        "command": 400,
+        "param1": 1.0,
+        "param2": 0.0,
+        "sim_s": 17.404
+      }
+    ],
+    "ack": [
+      [
+        "OFFBOARD",
+        0
+      ],
+      [
+        "ARM",
+        0
+      ]
+    ],
+    "px4_preflight_pass_frames": 56,
+    "arm_sim_s": 17.404,
+    "liftoff_px4_sim_s": 17.48,
+    "disarm_sim_s": 43.236,
+    "viba2": {
+      "event": "viba2",
+      "phase": "EXCITE",
+      "mono_s": 25485.397784913,
+      "wall_us": 1796148359935902,
+      "sim_s": 35.688,
+      "identity": [
+        "1796148323043072-25448504955",
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "hover": null,
+    "handoff": null,
+    "landing": null,
+    "truth_peak_relative_height_m": 0.4271962090000001,
+    "excitation_truth_peak_to_peak_m": [
+      0.14880017499999987,
+      0.014110236000000498,
+      0.20006482400000003
+    ],
+    "truth_excitation_median_relative_height_m": 0.3082788000000001,
+    "truth_excitation_height_range_m": [
+      0.22713138500000007,
+      0.4271962090000001
+    ],
+    "front_tag_audit_median_max_m": 0.415,
+    "start_sim_s": 9.876,
+    "excitation_start_sim_s": 21.208,
+    "position_active_sim_s": null,
+    "position_settled_sim_s": null,
+    "gate": null,
+    "controller_exit_status": "1",
+    "launcher_exit_status": "1",
+    "fusion_changes": [
+      {
+        "time_s": 36.428,
+        "horizon_s": 36.276,
+        "all_three": true
+      }
+    ],
+    "reference_resets": [
+      {
+        "time_s": 7.784,
+        "counters": {
+          "xy_reset_counter": [
+            1,
+            2
+          ],
+          "vxy_reset_counter": [
+            1,
+            2
+          ]
+        }
+      },
+      {
+        "time_s": 8.248,
+        "counters": {
+          "heading_reset_counter": [
+            0,
+            1
+          ]
+        }
+      },
+      {
+        "time_s": 10.284,
+        "counters": {
+          "xy_reset_counter": [
+            2,
+            3
+          ],
+          "vxy_reset_counter": [
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "time_s": 36.428,
+        "counters": {
+          "xy_reset_counter": [
+            3,
+            4
+          ],
+          "z_reset_counter": [
+            1,
+            2
+          ],
+          "vxy_reset_counter": [
+            3,
+            4
+          ],
+          "vz_reset_counter": [
+            1,
+            2
+          ],
+          "dist_bottom_reset_counter": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "bridge_fault": null,
+    "first_controller_withdrawal": {
+      "event": "stage",
+      "phase": "WITHDRAW",
+      "mono_s": 25488.332520169,
+      "wall_us": 1796148362870637,
+      "sim_s": 37.732,
+      "first_failure": {
+        "phase": "SETTLE",
+        "reason": "TypeError: Object of type bool is not JSON serializable",
+        "sim_s": 37.732
+      }
+    },
+    "truth_liftoff_sim_s": 18.56,
+    "bootstrap_truth_peak_enu_m": 2.381002445,
+    "initialization_s": {
+      "from_start": 25.812000000000005,
+      "from_truth_liftoff": 17.128000000000004,
+      "from_excitation": 14.480000000000004
+    },
+    "final_truth_enu": [
+      13.152929331,
+      6.994797825,
+      1.953804058
+    ],
+    "final_truth_speed_m_s": 0.0008780740287697843,
+    "final_motor_outputs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "post_disarm_zero_frames": 64,
+    "protection_first_sim_s": 38.732,
+    "protection_mode": 18
+  },
+  "controller": {
+    "scope": "stage1",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "vio_health": 231,
+      "pressure": 1678,
+      "stereo_pose": 951,
+      "attitude": 3104,
+      "local_position": 1554,
+      "status": 68,
+      "control_mode": 69,
+      "estimator_status_flags": 81,
+      "failsafe_flags": 59,
+      "land_detected": 35,
+      "vision": 210
+    },
+    "start_count": 1,
+    "excitation": "right_low",
+    "first_failure": {
+      "phase": "SETTLE",
+      "reason": "TypeError: Object of type bool is not JSON serializable",
+      "sim_s": 37.732
+    },
+    "armed": true,
+    "airborne_feedback": true
+  }
+}

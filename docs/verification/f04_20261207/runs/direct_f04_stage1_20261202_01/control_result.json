@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 231,
+    "pressure": 1678,
+    "stereo_pose": 951,
+    "attitude": 3104,
+    "local_position": 1554,
+    "status": 68,
+    "control_mode": 69,
+    "estimator_status_flags": 81,
+    "failsafe_flags": 59,
+    "land_detected": 35,
+    "vision": 210
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "SETTLE",
+    "reason": "TypeError: Object of type bool is not JSON serializable",
+    "sim_s": 37.732
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

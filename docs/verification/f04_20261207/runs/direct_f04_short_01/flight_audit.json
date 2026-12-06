@@ -1,0 +1,72 @@
+{
+  "verdict": "FAIL",
+  "checks": {
+    "single_ulog": true,
+    "f04_loaded": true,
+    "exactly_one_start": true,
+    "one_external_writer": false,
+    "no_rc": true,
+    "preflight_pass": false,
+    "configured_px4_protection": true,
+    "controller": false,
+    "normal_arm": false,
+    "offboard_position_active": false,
+    "no_px4_failsafe": true,
+    "measured_liftoff": false,
+    "viba2": false,
+    "hover_dwell": false,
+    "planned_contact": false,
+    "normal_disarm_and_stop": false,
+    "continuous_fusion": false,
+    "first_position_current": false,
+    "truth_hover": false,
+    "truth_landing": false,
+    "truth_liftoff": false,
+    "physical_excitation": false
+  },
+  "metrics": {
+    "ulog": "px4/log/2026-12-01/03_59_13.ulg",
+    "motor_samples": 1691,
+    "motor_peak": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "external_commands": [],
+    "ack": [],
+    "px4_preflight_pass_frames": 0,
+    "arm_sim_s": null,
+    "liftoff_px4_sim_s": null,
+    "disarm_sim_s": null,
+    "viba2": null,
+    "hover": null,
+    "handoff": null,
+    "landing": null
+  },
+  "controller": {
+    "scope": "short",
+    "phase": "WITHDRAW",
+    "verdict": "FAIL",
+    "counts": {
+      "vio_health": 40,
+      "local_position": 333,
+      "estimator_status_flags": 11,
+      "status": 14,
+      "control_mode": 14,
+      "land_detected": 8,
+      "failsafe_flags": 12,
+      "pressure": 289,
+      "stereo_pose": 118,
+      "attitude": 1
+    },
+    "start_count": 1,
+    "first_failure": {
+      "phase": "PREFLIGHT",
+      "reason": "TypeError: Object of type float32 is not JSON serializable",
+      "sim_s": 7.848
+    },
+    "armed": false,
+    "airborne_feedback": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "profile": "nested_tag",
+  "run": "direct_f04_continuous_live_20261204_nested_tag_02",
+  "outcome": "NOT_PASSED",
+  "first_failure": {
+    "phase": "TAG_ACQUIRE",
+    "reason": "down_tag_observation_missing_or_stale",
+    "sim_s": 60.288
+  },
+  "entered_precision_descent": false,
+  "camera_handoff": {
+    "exposure_s": 44.484,
+    "agreeing_frames": 4,
+    "height_above_contact_m": 0.87277881,
+    "overlap_frames": 166,
+    "median_3d_disagreement_m": 0.0035599692724480095
+  },
+  "lowest_qualified_camera_pose_during_protection": {
+    "outer": {
+      "sim_s": 62.724,
+      "height_above_contact_m": 0.1661595859999998
+    },
+    "inner": {
+      "sim_s": 62.884,
+      "height_above_contact_m": 0.06982640499999992
+    }
+  },
+  "total_published_frames": {
+    "outer": 3,
+    "inner": 179,
+    "after_exit": 25
+  },
+  "pad_error_m": 0.006555393874335722,
+  "motor_windows": [
+    {
+      "frames": 58,
+      "four_zero": 58
+    }
+  ]
+}

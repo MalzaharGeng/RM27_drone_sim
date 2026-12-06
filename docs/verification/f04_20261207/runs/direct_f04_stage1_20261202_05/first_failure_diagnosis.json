@@ -1,0 +1,309 @@
+{
+  "first_controller_withdrawal": {
+    "event": "stage",
+    "phase": "WITHDRAW",
+    "mono_s": 26704.828214729,
+    "wall_us": 1796149579366333,
+    "sim_s": 33.148,
+    "first_failure": {
+      "phase": "SETTLE",
+      "reason": "px4_position_or_heading_jump",
+      "sim_s": 33.148
+    }
+  },
+  "first_full_fusion_sim_s": 33.112,
+  "reset_sim_s": 33.112,
+  "px4_reset_delta_ned_m": [
+    -0.0399399995803833,
+    0.19419467449188232,
+    0.0015219449996948242
+  ],
+  "reset_delta_horizontal_m": 0.1982593633791079,
+  "reset_counters_changed": [
+    {
+      "time_s": 33.112,
+      "counters": {
+        "xy_reset_counter": [
+          3,
+          4
+        ],
+        "z_reset_counter": [
+          1,
+          2
+        ],
+        "vxy_reset_counter": [
+          3,
+          4
+        ],
+        "vz_reset_counter": [
+          1,
+          2
+        ],
+        "dist_bottom_reset_counter": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "ulog_position_before_after_ned_m": [
+    [
+      -0.16592596471309662,
+      0.16078105568885803,
+      -0.3896391987800598
+    ],
+    [
+      -0.20275337994098663,
+      0.33608537912368774,
+      -0.3881171643733978
+    ]
+  ],
+  "ulog_position_sample_delta_m": 0.17913732418467648,
+  "truth_xyz_at_same_sim_times": [
+    [
+      13.072030258,
+      6.985694118,
+      2.282395533
+    ],
+    [
+      13.071236743,
+      6.985668082,
+      2.282471731
+    ]
+  ],
+  "truth_sample_sim_s": [
+    33.1,
+    33.112
+  ],
+  "truth_displacement_m": 0.0007975901602481345,
+  "controller_callback_order": [
+    {
+      "event": "local_position",
+      "sim_s": 33.076,
+      "wall_us": 1796149579246820,
+      "source_us": 1796149579243358,
+      "sample_us": 1796149579235358,
+      "ned": [
+        -0.16747668385505676,
+        0.17131297290325165,
+        -0.38945773243904114
+      ],
+      "epoch": [
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "fusion": null,
+      "valid": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "event": "vision",
+      "sim_s": 33.076,
+      "wall_us": 1796149579263602,
+      "source_us": 1796149579263032,
+      "sample_us": 1796149579189301,
+      "ned": [
+        -0.1690988391637802,
+        0.18036794662475586,
+        -0.3898342251777649
+      ],
+      "epoch": 0,
+      "fusion": null,
+      "valid": null
+    },
+    {
+      "event": "local_position",
+      "sim_s": 33.096,
+      "wall_us": 1796149579286999,
+      "source_us": 1796149579276748,
+      "sample_us": 1796149579272748,
+      "ned": [
+        -0.16648432612419128,
+        0.16452793776988983,
+        -0.38966313004493713
+      ],
+      "epoch": [
+        3,
+        1,
+        1,
+        3,
+        1
+      ],
+      "fusion": null,
+      "valid": [
+        false,
+        true,
+        false,
+        true,
+        true
+      ]
+    },
+    {
+      "event": "vision",
+      "sim_s": 33.108,
+      "wall_us": 1796149579309467,
+      "source_us": 1796149579308824,
+      "sample_us": 1796149579235358,
+      "ned": [
+        -0.169138103723526,
+        0.17759934067726135,
+        -0.3900843560695648
+      ],
+      "epoch": 0,
+      "fusion": null,
+      "valid": null
+    },
+    {
+      "event": "estimator_status_flags",
+      "sim_s": 33.112,
+      "wall_us": 1796149579314628,
+      "source_us": 1796149579300748,
+      "sample_us": null,
+      "ned": null,
+      "epoch": null,
+      "fusion": [
+        true,
+        true,
+        true
+      ],
+      "valid": null
+    },
+    {
+      "event": "local_position",
+      "sim_s": 33.116,
+      "wall_us": 1796149579318754,
+      "source_us": 1796149579310170,
+      "sample_us": 1796149579306170,
+      "ned": [
+        -0.20275337994098663,
+        0.33608537912368774,
+        -0.3881171643733978
+      ],
+      "epoch": [
+        4,
+        2,
+        1,
+        4,
+        2
+      ],
+      "fusion": null,
+      "valid": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "event": "estimator_status_flags",
+      "sim_s": 33.12,
+      "wall_us": 1796149579321903,
+      "source_us": 1796149579318170,
+      "sample_us": null,
+      "ned": null,
+      "epoch": null,
+      "fusion": [
+        true,
+        true,
+        true
+      ],
+      "valid": null
+    },
+    {
+      "event": "local_position",
+      "sim_s": 33.136,
+      "wall_us": 1796149579336460,
+      "source_us": 1796149579334170,
+      "sample_us": 1796149579330170,
+      "ned": [
+        -0.20075437426567078,
+        0.32524949312210083,
+        -0.38817524909973145
+      ],
+      "epoch": [
+        4,
+        2,
+        1,
+        4,
+        2
+      ],
+      "fusion": null,
+      "valid": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "event": "vision",
+      "sim_s": 33.14,
+      "wall_us": 1796149579354770,
+      "source_us": 1796149579354269,
+      "sample_us": 1796149579288742,
+      "ned": [
+        -0.16942889988422394,
+        0.17478549480438232,
+        -0.39038771390914917
+      ],
+      "epoch": 0,
+      "fusion": null,
+      "valid": null
+    },
+    {
+      "event": "local_position",
+      "sim_s": 33.156,
+      "wall_us": 1796149579373244,
+      "source_us": 1796149579366906,
+      "sample_us": 1796149579362906,
+      "ned": [
+        -0.19949261844158173,
+        0.31851670145988464,
+        -0.388210654258728
+      ],
+      "epoch": [
+        4,
+        2,
+        1,
+        4,
+        2
+      ],
+      "fusion": null,
+      "valid": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "bridge_fault": null,
+  "hpad_position_reference_registered": false,
+  "protection_first_sim_s": 34.208,
+  "protection_landed_sim_s": 36.66,
+  "protection_disarm_sim_s": 38.676,
+  "final_truth_enu": [
+    13.343929856,
+    6.981403663,
+    1.992804405
+  ],
+  "final_motors": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "post_disarm_zero_frames": 61,
+  "diagnosis": "First activation of all three fusion flags coincided with an actual EKF state/reset-counter step before the H-pad reference was registered. Controller received flags before local-position update and withdrew on the observed counter/position change. No corresponding Gazebo displacement, bridge airborne fault, or prior fusion dropout in the recorded window."
+}

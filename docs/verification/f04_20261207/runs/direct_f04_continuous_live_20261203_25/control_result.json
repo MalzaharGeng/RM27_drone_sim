@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "pressure": 10322,
+    "vio_health": 1662,
+    "local_position": 10277,
+    "failsafe_flags": 385,
+    "status": 419,
+    "control_mode": 419,
+    "estimator_status_flags": 256,
+    "land_detected": 221,
+    "stereo_pose": 6192,
+    "attitude": 20211,
+    "vision": 5206
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "TAG_DESCEND",
+    "reason": "down_tag_observation_missing_or_stale",
+    "sim_s": 205.12
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

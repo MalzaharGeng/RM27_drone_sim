@@ -1,0 +1,26 @@
+{
+  "scope": "stage1",
+  "phase": "HUMAN_STOP",
+  "verdict": "FAIL",
+  "counts": {
+    "vio_health": 217,
+    "pressure": 1105,
+    "local_position": 1064,
+    "control_mode": 50,
+    "status": 50,
+    "failsafe_flags": 40,
+    "land_detected": 27,
+    "estimator_status_flags": 30,
+    "stereo_pose": 594,
+    "attitude": 1713
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "EXCITE",
+    "reason": "human_stop",
+    "sim_s": 18.46
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

@@ -1,0 +1,23 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "RETURN_ACQUIRE",
+    "reason": "second_ground_offboard_not_safe_or_unconfirmed",
+    "sim_s": 110.18
+  },
+  "same_map_identity": [
+    "1796243991539628-30263071495",
+    0,
+    1,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose"
+  ],
+  "final_tag": null
+}

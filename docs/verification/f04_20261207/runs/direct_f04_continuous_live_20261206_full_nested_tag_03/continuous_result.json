@@ -1,0 +1,22 @@
+{
+  "verdict": "FAIL",
+  "start_count": 1,
+  "phase": "WITHDRAW",
+  "first_failure": {
+    "phase": "RECOVER_SAME_MAP",
+    "reason": "no_qualified_fresh_same_map_pose_on_ground:navigation_ready",
+    "sim_s": 118.188
+  },
+  "same_map_identity": [
+    "1796557403493137-1365199931",
+    0,
+    2,
+    0,
+    0
+  ],
+  "completed": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released"
+  ],
+  "final_tag": null
+}

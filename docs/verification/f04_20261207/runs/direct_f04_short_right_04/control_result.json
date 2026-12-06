@@ -1,0 +1,27 @@
+{
+  "scope": "short",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "local_position": 3032,
+    "failsafe_flags": 114,
+    "control_mode": 128,
+    "status": 128,
+    "vio_health": 473,
+    "pressure": 2990,
+    "land_detected": 65,
+    "estimator_status_flags": 107,
+    "stereo_pose": 1722,
+    "attitude": 5504,
+    "vision": 954
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "LAND",
+    "reason": "planned_landing_timeout",
+    "sim_s": 58.72
+  },
+  "armed": true,
+  "airborne_feedback": true
+}

@@ -1,0 +1,125 @@
+{
+  "scope": "stationary SITL observation and task-layer simulated human stop",
+  "flight_control_outputs_tested": false,
+  "arming_states": [
+    1
+  ],
+  "actuator_output_samples": 3686,
+  "peak_four_motor_output": 0.0,
+  "observed_rc_frames": 0,
+  "external_command_ids": [],
+  "visual_fusion_true_samples": {
+    "cs_ev_pos": 0,
+    "cs_ev_vel": 0,
+    "cs_ev_hgt": 0
+  },
+  "result": {
+    "scope": "live PX4/VIO observation; no control publishers",
+    "verdict": "PASS",
+    "any_armed": false,
+    "message_counts": {
+      "local_position": 700,
+      "status": 29,
+      "estimator_status_flags": 21,
+      "land_detected": 15,
+      "vio_health": 99,
+      "attitude": 788
+    },
+    "events": [
+      {
+        "at_s": 0.0,
+        "phase": "WAIT_START",
+        "blockers": [
+          "current_px4_feedback",
+          "on_ground",
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": null,
+        "intent": "NONE"
+      },
+      {
+        "at_s": 0.0,
+        "phase": "WAIT_START",
+        "blockers": [
+          "current_px4_feedback",
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": null,
+        "intent": "NONE"
+      },
+      {
+        "at_s": 0.0,
+        "phase": "WAIT_START",
+        "blockers": [
+          "current_px4_feedback",
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": "vio_unready",
+        "intent": "NONE"
+      },
+      {
+        "at_s": 0.0,
+        "phase": "WAIT_START",
+        "blockers": [
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": "vio_unready",
+        "intent": "NONE"
+      },
+      {
+        "at_s": 0.802,
+        "phase": "PREFLIGHT",
+        "blockers": [
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": "vio_unready",
+        "intent": "NONE"
+      },
+      {
+        "at_s": 12.007,
+        "phase": "HUMAN_STOP",
+        "blockers": [
+          "px4_preflight_clear",
+          "valid_local_position",
+          "visual_fusion_flags",
+          "vio_bridge_ready",
+          "verified_hpad_reference",
+          "verified_motor_stop",
+          "independent_height_and_clearance"
+        ],
+        "vio_reason": "vio_unready",
+        "intent": "RELINQUISH"
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "stage1",
+  "phase": "WITHDRAW",
+  "verdict": "FAIL",
+  "counts": {
+    "pressure": 6690,
+    "vio_health": 1028,
+    "stereo_pose": 3908,
+    "local_position": 6573,
+    "attitude": 13132,
+    "failsafe_flags": 245,
+    "land_detected": 150,
+    "status": 270,
+    "control_mode": 270,
+    "estimator_status_flags": 179,
+    "vision": 3266
+  },
+  "start_count": 1,
+  "excitation": "right_low",
+  "first_failure": {
+    "phase": "TURN_HPAD",
+    "reason": "airborne_turn_down_camera_or_position_unqualified",
+    "sim_s": 134.6
+  },
+  "armed": true,
+  "airborne_feedback": true
+}
