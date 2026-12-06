@@ -49,3 +49,13 @@ cmp /tmp/rm27_turn_geometry.json stage2/continuous_turn_geometry.json
 ~~~
 
 每轮运行包含实际命令、场景哈希和源码归档。外部 VIO/PX4 构建和生成素材需单独保留。[原始记录与独立回放](../../../../docs/verification/f04_20261207/README.md)说明如何解包和复审。
+
+### 板前接触台架
+
+使用失败轮次中静止的真值位姿，从相同高度和姿态在场地中沉降。台架不启动飞控和相机，对原网格和圆柱施加相同垂向载荷。真值用于生成台架和评分，完整飞行不读取台架输入。
+
+~~~bash
+bash stage2/continuous_contact_release_bench.sh contact_release_example01 /path/to/truth.csv STATIONARY_SIM_US
+~~~
+
+读 `contact_release.json`：原网格没有脱离、圆柱升高至少 10 cm 时，通过对照试验。
