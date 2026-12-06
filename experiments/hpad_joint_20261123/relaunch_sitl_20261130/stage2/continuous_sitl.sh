@@ -7,6 +7,7 @@ root=$(realpath "$exp/../..")
 [[ $# == 2 && "$1" =~ ^direct_f04_continuous_[a-z0-9_]+$ && "$2" =~ ^(stage1|stage1_check)$ ]] || exit 2
 [[ "${RM27_CONTINUOUS_PROFILE:-}" =~ ^(full|single_tag|nested_tag|full_nested_tag)$ ]] || exit 2
 operation=$2
+body_collision_mesh="$root/rm27_sim/models/gabel_airframe/meshes/gabel_collision.stl"
 [[ "${RM27_TOF_AID:-0}" =~ ^[01]$ ]] || exit 2
 if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
     [[ "$RM27_CONTINUOUS_PROFILE" == full_nested_tag &&
@@ -87,7 +88,7 @@ PYPROOF
             tof_proof_input="$here/stage2/continuous_tof_observe.py"
             [[ $(cat "$guarded_proof/tof_sim_engine.txt") == ogre &&
                $(cat "$guarded_proof/tof_height_aid.txt") == 1 ]]
-            sha256sum "$tof_proof_input" | cmp - "$guarded_proof/tof_sim_source.sha256"
+            sha256sum "$tof_proof_input" "$body_collision_mesh" | cmp - "$guarded_proof/tof_sim_source.sha256"
             python3 -B -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["checks"].get("tof_preflight") is not True)' \
                 "$guarded_proof/flight_audit.json"
         fi
@@ -118,12 +119,17 @@ fi
 if [[ "${RM27_TOF_OBSERVE:-0}" == 1 || "${RM27_TOF_AID:-0}" == 1 ]]; then
     tof_model="$root/rm27_sim/models/drone_harrier/model.sdf"
     tof_engine=ogre2
+    tof_inputs=("$here/stage2/continuous_tof_observe.py")
+    contact_args=()
     if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
         tof_engine=ogre
+        tof_inputs+=("$body_collision_mesh")
+        contact_args+=(--body-collision-mesh "$body_collision_mesh")
     fi
     printf '%s\n' "$tof_engine" >"$d/tof_sim_engine.txt"
-    sha256sum "$here/stage2/continuous_tof_observe.py" >"$d/tof_sim_source.sha256"
-    python3 -B "$here/stage2/continuous_tof_observe.py" world "$world" "$tof_model" "$d/tof_world.sdf" --engine "$tof_engine"
+    sha256sum "${tof_inputs[@]}" >"$d/tof_sim_source.sha256"
+    python3 -B "$here/stage2/continuous_tof_observe.py" world "$world" "$tof_model" "$d/tof_world.sdf" \
+        --engine "$tof_engine" "${contact_args[@]}"
     sha256sum "$world" "$tof_model" "$d/tof_world.sdf" >"$d/tof_scene.sha256"
     world="$d/tof_world.sdf"
 fi

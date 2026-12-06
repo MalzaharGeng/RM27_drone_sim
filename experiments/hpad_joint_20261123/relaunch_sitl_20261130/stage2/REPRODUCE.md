@@ -34,7 +34,7 @@ RM27_TOF_AID=1 bash stage2/run_continuous_once.sh direct_f04_continuous_dry_tof_
 python3 -B audit_f04_run.py evidence/direct_f04_continuous_dry_tof_example01
 ~~~
 
-带 ToF 的旧 Ogre 2 路径在 WSL 上出现相机帧延迟。更新后的控制模式沿用 Ogre，相机配置不变；测距使用窄视场 3 × 3 光束，只取中央光束。用 `bash stage2/continuous_tof_bench.sh tof_bench_ogre_example01 ogre` 校验测距。整机预检通过后，将同一轮无动力证据显式传给 `RM27_GUARDED_DRY_PROOF`，再用 `RM27_TOF_AID=1` 跑有动力整轮。除整轮通过外，核对 `tof_height_aid.verified_both_stages` 证明复飞与 H 台都有 ToF 实际改变指令。真机通过 PX4 已有下视测距接收链路，安装方向、接触基准与量程另行标定。
+带 ToF 的旧 Ogre 2 路径在 WSL 上出现相机帧延迟。更新后的控制模式沿用 Ogre，相机配置不变；测距使用窄视场 3 × 3 光束，只取中央光束。用 `bash stage2/continuous_tof_bench.sh tof_bench_ogre_example01 ogre` 校验测距。该仿真配置按原 STL 径向和垂向包络生成机身圆柱碰撞体，隔离 DART 的三角网格粘滞；传感器、机体质量和动力参数不变。整机预检通过后，将同一轮无动力证据显式传给 `RM27_GUARDED_DRY_PROOF`，再用 `RM27_TOF_AID=1` 跑有动力整轮。除整轮通过外，核对 `tof_height_aid.verified_both_stages` 证明复飞与 H 台都有 ToF 实际改变指令。真机通过 PX4 已有下视测距接收链路，安装方向、接触基准与量程另行标定。
 
 ## 已记录的复验
 

@@ -60,3 +60,25 @@ class TofWorldTest(unittest.TestCase):
         self.assertTrue(math.isinf(center_range(rays)))
         rays.count=9
         self.assertTrue(math.isnan(center_range(rays)))
+
+    def test_contact_primitive_keeps_original_body_envelope_and_inertia(self):
+        from struct import unpack_from
+
+        stl=MODEL.parents[1]/"gabel_airframe/meshes/gabel_collision.stl"
+        with TemporaryDirectory() as temp:
+            baseline, fixed=(Path(temp)/f"{key}.sdf" for key in ("base","fixed"))
+            make_world(WORLD,MODEL,baseline,engine="ogre")
+            make_world(WORLD,MODEL,fixed,engine="ogre",body_collision_mesh=stl)
+            def load(path):
+                world=ET.parse(path).find("world")
+                link=world.find("model[@name='Drone-Harrier']/link[@name='base_link']")
+                return world,link.find("collision[@name='gabel_body_collision']/geometry")
+            before,old=load(baseline)
+            after,new=load(fixed)
+            raw=stl.read_bytes()
+            xyz=[unpack_from("<fff",raw,i+j) for i in range(84,len(raw),50) for j in (12,24,36)]
+            self.assertEqual(float(new.findtext("cylinder/radius")),max(math.hypot(x,y) for x,y,z in xyz))
+            self.assertEqual(float(new.findtext("cylinder/length")),2*max(abs(z) for x,y,z in xyz))
+            new.remove(new.find("cylinder"))
+            new.append(old.find("mesh"))
+            self.assertEqual(ET.tostring(after),ET.tostring(before))

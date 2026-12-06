@@ -5,6 +5,7 @@ import csv
 import math
 from pathlib import Path
 import signal
+import struct
 import threading
 import time
 from xml.etree import ElementTree as ET
@@ -34,7 +35,35 @@ def lidar(topic, *, finite_fov=False):
         </sensor>
     """)
 
-def make_world(world_path, model_path, output, *, engine="ogre2"):
+def use_body_contact_primitive(base, stl):
+    """Keep the CAD bounds; avoid DART's sticking mesh contact in SITL."""
+    collision = base.find("collision[@name='gabel_body_collision']")
+    if collision is None or collision.find("pose") is not None:
+        raise ValueError("unexpected Harrier collision pose")
+    geometry = collision.find("geometry")
+    if (geometry is None or len(geometry)!=1
+            or geometry.findtext("mesh/uri")!="model://gabel_airframe/meshes/gabel_collision.stl"
+            or tuple(map(float,geometry.findtext("mesh/scale","1 1 1").split()))!=(1.,1.,1.)):
+        raise ValueError("unexpected Harrier collision mesh")
+    raw = stl.read_bytes()
+    if len(raw)<84 or len(raw)!=84+50*struct.unpack_from("<I",raw,80)[0]:
+        raise ValueError("expected the binary Harrier collision STL")
+    vertices = [struct.unpack_from("<fff",raw,i+j) for i in range(84,len(raw),50) for j in (12,24,36)]
+    if not vertices or not all(math.isfinite(v) for xyz in vertices for v in xyz):
+        raise ValueError("invalid Harrier collision vertices")
+    radius = max(math.hypot(x,y) for x,y,_ in vertices)
+    low,high = min(v[2] for v in vertices),max(v[2] for v in vertices)
+    if not (.065<=radius<=.075 and -.037<=low<0<high<=.037 and abs(low+high)<.0001):
+        raise ValueError("Harrier collision outside the surveyed body bounds")
+    # The surveyed turn envelope already uses this bounding radius and
+    # maximum half height. Preserve that bound under all sampled tilts.
+    geometry.remove(geometry.find("mesh"))
+    cylinder=ET.SubElement(geometry,"cylinder")
+    ET.SubElement(cylinder,"radius").text=str(radius)
+    ET.SubElement(cylinder,"length").text=str(2*max(-low,high))
+
+
+def make_world(world_path, model_path, output, *, engine="ogre2", body_collision_mesh=None):
     world = ET.parse(world_path)
     scene = world.getroot().find("world")
     if scene is None or scene.get("name") != "rm27_world":
@@ -53,6 +82,8 @@ def make_world(world_path, model_path, output, *, engine="ogre2"):
     base = model.find("link[@name='base_link']")
     if base is None or base.find(f"sensor[@name='{SENSOR}']") is not None:
         raise ValueError("unexpected Harrier sensor layout")
+    if body_collision_mesh is not None:
+        use_body_contact_primitive(base,body_collision_mesh)
     sensor = lidar(TOPIC, finite_fov=engine=="ogre")
     base.append(sensor)
     model.set("name", include.findtext("name"))
@@ -60,7 +91,7 @@ def make_world(world_path, model_path, output, *, engine="ogre2"):
     index = list(scene).index(include)
     scene.remove(include)
     scene.insert(index, model)
-    # No new link, geometry, message into PX4, mass or flight logic.
+    # All visual, inertial, and actuator properties remain in the original model.
     with output.open("xb") as stream:
         world.write(stream, encoding="utf-8", xml_declaration=True)
 
@@ -136,6 +167,7 @@ if __name__ == "__main__":
     for key in ("world", "model", "output"):
         build.add_argument(key, type=Path)
     build.add_argument("--engine", choices=("ogre", "ogre2"), default="ogre2")
+    build.add_argument("--body-collision-mesh",type=Path)
     bench = sub.add_parser("bench")
     bench.add_argument("output", type=Path)
     bench.add_argument("--engine", choices=("ogre", "ogre2"), default="ogre2")
@@ -144,7 +176,8 @@ if __name__ == "__main__":
     reader.add_argument("--topic", default=TOPIC)
     args = cli.parse_args()
     if args.cmd == "world":
-        make_world(args.world, args.model, args.output, engine=args.engine)
+        make_world(args.world, args.model, args.output, engine=args.engine,
+                   body_collision_mesh=args.body_collision_mesh)
     elif args.cmd == "bench":
         make_bench(args.output, args.engine)
     else:
