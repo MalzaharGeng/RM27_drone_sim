@@ -1,4 +1,4 @@
-# 从官方 STP 生成场地网格
+# 从 STEP 生成 Gazebo 场地网格
 
 `rm27_sim/models/rmuc_2027/meshes/color_*.stl` 和同目录的 `model.sdf` 由官方
 `RMUC2027_V1.0.0.stp`（653 MB，CREO 导出）生成，不是手工建模，也不使用贴图。

@@ -1,6 +1,6 @@
-# Drone-Harrier：RM 小无人机硬件配置
+# Harrier 硬件与 Gazebo 模型
 
-硬件由用户于 2026-11-23 确认。型号及对应的 Gazebo visual 或 sensor 名称见 [hardware.json](hardware.json)。本模型在原 Drone-Harrier 上补齐已确认的硬件表示：
+[hardware.json](hardware.json) 对应实机选型与模型中的部件名。Gazebo 使用原机身碰撞和视觉材质；板卡网格只表示安装位置。
 
 | 部件 | 实机选型 | 仿真表示 |
 |---|---|---|

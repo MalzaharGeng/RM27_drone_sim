@@ -1,4 +1,4 @@
-# Harrier 地面翻正仿真
+# Harrier 地面恢复仿真
 
 该入口以独立 Gazebo 分区和 PX4 实例启动 `Drone-Harrier`，使用 `gz_x500_mono_cam` 机架配置。恢复模式仅处理落地后的侧翻和倒扣。X500 使用原启动入口和参数。
 

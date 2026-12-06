@@ -1,5 +1,5 @@
-# EXCITE 历史回放输入
+# FIX20 高度参考回放样本
 
-两份 CSV 分别来自 FIX18 正常轮和中断前失败轮。只截取全部 EXCITE 行及紧随其后的第一条判定行，字段值未修改；来源与完整原文件 SHA256 见 [provenance.json](provenance.json)。
+两份 pilot.csv 记录实际 EXCITE 高度参考和 PX4 复位计数。测试以原行序输入，核对参考只随单次复位移动，真实爬升仍受原高度保护。
 
-它们用于复现历史 reset 与真实生产 `Pilot.bounded_excite_decision()` 的决策，不是新飞行数据。测试不会构造 ROS 节点或连接 PX4。
+[来源与字段](provenance.json) · [测试代码](../../test_excite_height_production.py) · [历史记录](../../../docs/history/np01-fix20.md)

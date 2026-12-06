@@ -1,8 +1,6 @@
-# PX4 源码与构建
+# PX4 源码、版本与构建
 
-`PX4-Autopilot/` 收录基于 [PX4-Autopilot v1.17.0](https://github.com/PX4/PX4-Autopilot) 的完整源码快照。地面翻正代码源于 [natgeng/PX4-MicoAir743v2-AIO 的 `feat/flip-recovery` 分支](https://github.com/natgeng/PX4-MicoAir743v2-AIO/tree/feat/flip-recovery)，本仓库补入的功能列于 [翻正实现与改动](PX4_FLIP_RECOVERY.md)。
-
-快照含 13,210 个普通文件和 29 个按版本固定的子模块。源码身份、子模块来源和版本见 [源码清单](PX4_SOURCE_MANIFEST.json)。快照保留上游文档、许可证、示例及测试；本机构建产物和设备参数不属于快照。
+本仓库收录 [PX4-Autopilot](../PX4-Autopilot) v1.17.0 源码快照。来源、版本及子模块固定在[源码清单](PX4_SOURCE_MANIFEST.json)。导出到独立 Git 树后构建；仿真产物和设备配置按运行环境单独管理。
 
 ## 翻正相关目录
 

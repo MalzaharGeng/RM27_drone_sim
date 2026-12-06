@@ -1,6 +1,6 @@
-# Harrier 机库联调
+# Harrier、H 台和机库 Tag
 
-默认场景 `rm27_world` 加载独立的 `drone_harrier` 模型，实体名为 `Drone-Harrier`。PX4 通过实体名接入；`gz_x500_mono_cam` 仍是 SITL 机型参数入口。其他历史场景保留原模型资源。
+Gazebo 的 `rm27_world` 使用 `drone_harrier` 模型，实体名是 `Drone-Harrier`。PX4 按实体名附接，SITL 参数入口为 `gz_x500_mono_cam`。坐标使用场地 ENU。
 
 | 项目 | 世界坐标，米 | 备注 |
 | --- | --- | --- |
