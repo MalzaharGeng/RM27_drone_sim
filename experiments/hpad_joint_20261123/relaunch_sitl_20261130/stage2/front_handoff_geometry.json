@@ -1,0 +1,21 @@
+{
+  "reference_sha256": "3908542b6fcd9326a7fb24e05ab32b5236423e92ed4064fe4415b271b579f8f3",
+  "survey_sha256": "95b055801a783d1936828928e914c6f8a7c2d7bcb0bc388e3099114d36d74d94",
+  "segment": "west_cruise",
+  "start_enu": [
+    17.4,
+    7.153948306595365,
+    3.0
+  ],
+  "end_enu": [
+    13.78,
+    6.72,
+    3.0
+  ],
+  "swept_radii_m": [
+    0.36,
+    0.36,
+    0.23
+  ],
+  "mesh_hits": []
+}

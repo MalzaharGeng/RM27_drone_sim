@@ -1,0 +1,11 @@
+
+Requesting state for world [rm27_world]...
+
+Available models:
+    - arena_safety_net
+    - arena_ground
+    - arena_walls
+    - rmuc_2027
+    - Drone-Harrier
+    - rm27_hangar_apriltags
+    - enemy_base_small_armor_pnp

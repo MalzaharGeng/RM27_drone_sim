@@ -1,0 +1,171 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <model name="rmuc_2027">
+    <static>true</static>
+    <link name="arena">
+      
+      <visual name="arena_black">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_black.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_darkgrey">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_darkgrey.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_grey">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_grey.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_beige_a">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_beige_a.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_beige_b">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_beige_b.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_white">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_white.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_red">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_red.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_blue">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_blue.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_deepblue">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_deepblue.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+      <visual name="arena_cyan">
+        <geometry>
+          <mesh>
+            <uri>meshes/arena_cyan.obj</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </visual>
+
+
+      
+      <collision name="cad_arena_black"><geometry>
+          <mesh>
+            <uri>meshes/color_black.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_darkgrey"><geometry>
+          <mesh>
+            <uri>meshes/color_darkgrey.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_grey"><geometry>
+          <mesh>
+            <uri>meshes/color_grey.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_beige_a"><geometry>
+          <mesh>
+            <uri>meshes/color_beige_a.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_beige_b"><geometry>
+          <mesh>
+            <uri>meshes/color_beige_b.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_white"><geometry>
+          <mesh>
+            <uri>meshes/color_white.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_red"><geometry>
+          <mesh>
+            <uri>meshes/color_red.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_blue"><geometry>
+          <mesh>
+            <uri>meshes/color_blue.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_deepblue"><geometry>
+          <mesh>
+            <uri>meshes/color_deepblue.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+      <collision name="cad_arena_cyan"><geometry>
+          <mesh>
+            <uri>meshes/color_cyan.stl</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        </collision>
+    </link>
+  </model>
+</sdf>

@@ -1,0 +1,284 @@
+{
+  "scope": "offline static geometry only; never used as vehicle feedback",
+  "source_hashes": {
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/rm27_hangar_front_tag.sdf": "6f7f258a9f474308aab0a60c20e7dad8243bb9add46ea1b3ac5dfd15d0270ef7",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/model.sdf": "770753d79eeb728533bc919706e8e04bf70ae5da8fa84fc40d29f9df9cfb5004",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/drone_harrier/model.sdf": "2d0614adf458007caf47072f9c93a3f1c124083ed6f50e8f4120052566309612",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/gabel_collision.stl": "cb73c4e318a4b80be1e644cfb581f59182e542f85bcef2687a84510e7be75ac6",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_a.stl": "42d1858fc4ae18cd58dc4520304265b58065b4b51c5c82d509c13809b13a4086",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_b.stl": "4121d9d912994cbdc7ec07672939123d7e53f519c6317eb941033cd9886385f0",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_black.stl": "2ca6065ad813e4f47cd6599ac7e060fbde566ac5d4196ca5c88605d347380edd",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_blue.stl": "cfe22b9f346a1a4ccc17e9990ef0bc4956b28f05880ab748050b300969407e3f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_cyan.stl": "06e553057f9f26963389d625a7eb5cfc69fbf7b3f74b467ef84ff1ea7f11b73e",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_darkgrey.stl": "2c27c2d121347947121fcc9f767f4d4d26d271baae92a72814842eb282360366",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_deepblue.stl": "5df0e518e099eb1e426e6682c5852b1b7e9ad2658160f34f315864ce91aac6b2",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_grey.stl": "41575929b140196bec365262d8cea3776eae5d9c7cec50563c3e3bb1e0d7ab9c",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_red.stl": "a349add5037b2f46a79d63596491991bb7b8c9af5e55bae650a22e56c48178a5",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_white.stl": "790b6ef2ef870645167ffbea8dd6ab092fa8a47835555df1b5e43290f3ec9a8f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/meshes/arena_safety_net.obj": "879e31e28533e1c2db5bdb39696309b6d3f150b6413138a35b02d486f594c219",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_cruise3_design_20261202/route_design.json": "80050af7417bc0cbc91cee6a9f2966db9af5b568a1148fabd525bb66001a3b68",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/direct_f04_cruise3_design_20261202/height_profile.npz": "08c40bee365997d61e487af3d9c4a5328ff13cf448af4106faeeec794534cd77",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/survey_return.py": "fbe88f0d1cb6d3e4e05f23ddb0c8f3cbdc72ad5d03449af9b78691601673882b"
+  },
+  "profile_arrays": {
+    "points": [
+      254,
+      3
+    ],
+    "top": [
+      254
+    ],
+    "net_gap": [
+      254
+    ]
+  },
+  "segments_enu": {
+    "board_lift": [
+      [
+        24.512921769,
+        7.994088013,
+        0.49163726
+      ],
+      [
+        24.512921769,
+        7.994088013,
+        1.6
+      ],
+      [
+        0.19,
+        0.19,
+        0.08
+      ]
+    ],
+    "board_turn": [
+      [
+        24.512921769,
+        7.994088013,
+        1.6
+      ],
+      [
+        24.512921769,
+        7.994088013,
+        1.6
+      ],
+      [
+        0.23,
+        0.23,
+        0.2
+      ]
+    ],
+    "leave_board": [
+      [
+        24.512921769,
+        7.994088013,
+        1.6
+      ],
+      [
+        24.18,
+        7.966702317290552,
+        2.1
+      ],
+      [
+        0.22,
+        0.22,
+        0.2
+      ]
+    ],
+    "climb_corridor": [
+      [
+        24.18,
+        7.966702317290552,
+        2.1
+      ],
+      [
+        20.60116451401726,
+        7.537688615985134,
+        3.0
+      ],
+      [
+        0.22,
+        0.22,
+        0.2
+      ]
+    ],
+    "west_cruise": [
+      [
+        20.60116451401726,
+        7.537688615985134,
+        3.0
+      ],
+      [
+        13.78,
+        6.72,
+        3.0
+      ],
+      [
+        0.22,
+        0.22,
+        0.2
+      ]
+    ],
+    "south_corridor": [
+      [
+        13.78,
+        6.72,
+        3.0
+      ],
+      [
+        13.115,
+        6.72,
+        3.0
+      ],
+      [
+        0.19,
+        0.19,
+        0.2
+      ]
+    ],
+    "pad_corner": [
+      [
+        13.115,
+        6.72,
+        3.0
+      ],
+      [
+        13.115,
+        6.985,
+        3.0
+      ],
+      [
+        0.16,
+        0.16,
+        0.17
+      ]
+    ],
+    "pad_top": [
+      [
+        13.115,
+        6.985,
+        3.0
+      ],
+      [
+        13.116631,
+        7.032968,
+        3.0
+      ],
+      [
+        0.125,
+        0.125,
+        0.14
+      ]
+    ],
+    "pad_approach": [
+      [
+        13.116631,
+        7.032968,
+        3.0
+      ],
+      [
+        13.116631,
+        7.032968,
+        2.1058063000000002
+      ],
+      [
+        0.125,
+        0.125,
+        0.14
+      ]
+    ],
+    "forbidden_direct": [
+      [
+        24.512921769,
+        7.994088013,
+        3.0
+      ],
+      [
+        13.116631,
+        7.032968,
+        3.0
+      ],
+      [
+        0.23,
+        0.23,
+        0.2
+      ]
+    ],
+    "alternative_vertical_to_cruise": [
+      [
+        24.512921769,
+        7.994088013,
+        0.49163726
+      ],
+      [
+        24.512921769,
+        7.994088013,
+        3.0
+      ],
+      [
+        0.19,
+        0.19,
+        0.08
+      ]
+    ]
+  },
+  "mesh_hits": {
+    "board_lift": [],
+    "board_turn": [],
+    "leave_board": [],
+    "climb_corridor": [],
+    "west_cruise": [],
+    "south_corridor": [],
+    "pad_corner": [],
+    "pad_top": [],
+    "pad_approach": [],
+    "forbidden_direct": [
+      "color_beige_a.stl",
+      "color_black.stl",
+      "color_red.stl"
+    ],
+    "alternative_vertical_to_cruise": []
+  },
+  "west_facing_terminal_check": {
+    "west_yaw_final": []
+  },
+  "body_target_east_facing_enu": [
+    13.116631,
+    7.032968,
+    1.9558063
+  ],
+  "body_target_west_facing_enu": [
+    13.168631,
+    7.032968,
+    1.9558063
+  ],
+  "board_on_ground_projection": [
+    {
+      "in_frame": false,
+      "min_px": [
+        439.8469588521976,
+        -155.68142663173057
+      ],
+      "max_px": [
+        474.2844333333744,
+        -154.07414503917403
+      ]
+    },
+    {
+      "in_frame": false,
+      "min_px": [
+        414.7236684328252,
+        -155.68142663173057
+      ],
+      "max_px": [
+        450.29361355399556,
+        -154.07414503917403
+      ]
+    }
+  ],
+  "grade": "OFFLINE_ONLY",
+  "exclusions": [
+    "first 0.14 m body-center lift near support surface",
+    "powered flip footprint and actual turn/braking tracking",
+    "last 0.15 m above settled body height; requires qualified Tag/height contact strategy"
+  ]
+}

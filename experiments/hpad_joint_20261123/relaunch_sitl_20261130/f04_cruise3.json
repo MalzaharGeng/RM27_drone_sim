@@ -1,0 +1,115 @@
+{
+  "profile": "f04_cruise3_stage1",
+  "coordinate_frame": "field_ENU",
+  "units": {
+    "position": "m",
+    "speed": "m/s",
+    "acceleration": "m/s^2",
+    "time": "sim_s"
+  },
+  "survey_files_sha256": {
+    "route_design.json": "80050af7417bc0cbc91cee6a9f2966db9af5b568a1148fabd525bb66001a3b68",
+    "survey_cruise3.py": "41ec91d98200a10db7aac6fbd371843f262a1af7bc0bc7ab62a76888d09b2174",
+    "height_profile.npz": "08c40bee365997d61e487af3d9c4a5328ff13cf448af4106faeeec794534cd77"
+  },
+  "gazebo_world": "rm27_world",
+  "static_model_names": [
+    "arena_ground",
+    "arena_safety_net",
+    "arena_walls",
+    "enemy_base_small_armor_pnp",
+    "rm27_hangar_apriltags",
+    "rmuc_2027"
+  ],
+  "vehicle_model": "Drone-Harrier",
+  "legs": [
+    {
+      "node": "cruise_top",
+      "xy": 0,
+      "z": 0.23,
+      "sweep": [
+        0.125,
+        0.14
+      ],
+      "exit_speed": 0
+    },
+    {
+      "node": "south_turn",
+      "xy": 0.22,
+      "z": 0,
+      "sweep": [
+        0.16,
+        0.17
+      ],
+      "exit_speed": 0
+    },
+    {
+      "node": "south_exit",
+      "xy": 0.26,
+      "z": 0,
+      "sweep": [
+        0.19,
+        0.2
+      ],
+      "exit_speed": 0
+    },
+    {
+      "node": "descent_start",
+      "xy": 0.46,
+      "z": 0,
+      "sweep": [
+        0.22,
+        0.2
+      ],
+      "exit_speed": 0.46
+    },
+    {
+      "node": "terminal_gate",
+      "xy": 0.46,
+      "z": 0.12,
+      "sweep": [
+        0.22,
+        0.2
+      ],
+      "exit_speed": 0.23,
+      "brake_m": 0.52
+    },
+    {
+      "node": "hover",
+      "xy": 0.23,
+      "z": 0.14,
+      "sweep": [
+        0.22,
+        0.2
+      ],
+      "exit_speed": 0,
+      "brake_m": 0.2
+    }
+  ],
+  "airframe_reserve": [
+    0.085,
+    0.075
+  ],
+  "retreat_sweep": [
+    0.17,
+    0.16
+  ],
+  "landing_sweep_xy": 0.19,
+  "landing_speed": 0.3,
+  "main_accel": 0.3,
+  "terminal_accel": 0.2,
+  "hover_position_tolerance": 0.08,
+  "hover_speed_tolerance": 0.1,
+  "ekf2_ev_delay_ms": 0,
+  "tracking_control": {
+    "profile": "measured_progress_v1",
+    "lookahead_time_s": 0.16,
+    "lookahead_base_m": 0.012,
+    "lookahead_max_m": 0.05,
+    "brake_delay_s": 0.48,
+    "brake_accel_m_s2": 0.15,
+    "terminal_position_gain_s_inv": 1.65,
+    "px4_position_gain_xy_s_inv": 0.95,
+    "px4_position_gain_z_s_inv": 1.0
+  }
+}

@@ -1,0 +1,1 @@
+/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04:/home/gengyinghao/drone_sim/rm27_sim/models:/home/gengyinghao/drone_sim/rm27_sim/models/rmuc_2027/meshes:/opt/ros/lyrical/share

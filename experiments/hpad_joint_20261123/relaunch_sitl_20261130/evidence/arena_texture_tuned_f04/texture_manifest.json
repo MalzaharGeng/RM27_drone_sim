@@ -1,0 +1,62 @@
+{
+  "arena_black": {
+    "yz": 640542,
+    "xz": 539230,
+    "xy": 691220,
+    "panel": 0
+  },
+  "arena_darkgrey": {
+    "yz": 151260,
+    "xz": 185028,
+    "xy": 187764,
+    "panel": 0
+  },
+  "arena_grey": {
+    "yz": 39408,
+    "xz": 24896,
+    "xy": 24304,
+    "panel": 0
+  },
+  "arena_beige_a": {
+    "yz": 358300,
+    "xz": 339122,
+    "xy": 364418,
+    "panel": 0
+  },
+  "arena_beige_b": {
+    "yz": 367908,
+    "xz": 340834,
+    "xy": 377316,
+    "panel": 6314
+  },
+  "arena_white": {
+    "yz": 10080,
+    "xz": 2296,
+    "xy": 15008,
+    "panel": 0
+  },
+  "arena_red": {
+    "yz": 34168,
+    "xz": 13142,
+    "xy": 22084,
+    "panel": 0
+  },
+  "arena_blue": {
+    "yz": 31074,
+    "xz": 13374,
+    "xy": 16796,
+    "panel": 0
+  },
+  "arena_deepblue": {
+    "yz": 6258,
+    "xz": 8404,
+    "xy": 5044,
+    "panel": 0
+  },
+  "arena_cyan": {
+    "yz": 5200,
+    "xz": 5224,
+    "xy": 3304,
+    "panel": 0
+  }
+}

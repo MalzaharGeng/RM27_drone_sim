@@ -1,0 +1,15 @@
+{
+  "distance_m": 3.0,
+  "along_error_m": 0.2,
+  "cross_error_m": 0.25,
+  "height_error_m": 0.2,
+  "yaw_error_deg": 10.0,
+  "airborne_settle_s": 1.5,
+  "face_s": 1.0,
+  "max_speed_m_s": 0.2,
+  "hold_s": 2.0,
+  "max_sample_gap_s": 0.12,
+  "relaunch_timeout_s": 14.0,
+  "face_timeout_s": 31.0,
+  "translation_timeout_s": 30.0
+}

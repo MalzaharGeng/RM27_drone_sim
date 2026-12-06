@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "results": {
+    "deck": {
+      "median_m": 0.300018310546875,
+      "expected_m": 0.3,
+      "in_range": 17,
+      "qualified": 17,
+      "samples": 17,
+      "passed": true
+    },
+    "floor": {
+      "median_m": 0.5000303983688354,
+      "expected_m": 0.5,
+      "in_range": 17,
+      "qualified": 17,
+      "samples": 17,
+      "passed": true
+    },
+    "near": {
+      "median_m": 0.2100127935409546,
+      "expected_m": 0.01,
+      "in_range": 17,
+      "qualified": 0,
+      "samples": 17,
+      "passed": true
+    }
+  }
+}

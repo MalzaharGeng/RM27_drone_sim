@@ -1,2 +1,6 @@
 # Preserve the upstream PX4 snapshot formatting byte-for-byte.
 PX4-Autopilot/** -whitespace
+
+# Frozen scenes, samples and checksums must retain their recorded bytes.
+experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/** -text -whitespace
+docs/verification/f04_20261207/** -text -whitespace
