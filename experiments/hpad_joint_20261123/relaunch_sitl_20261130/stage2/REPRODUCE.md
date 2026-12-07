@@ -93,3 +93,30 @@ python3 -B -m unittest test_continuous_turn_recovery
 python3 -B analysis/replay_turn_recovery.py evidence/direct_f04_continuous_live_20261208_handoff01 \
   --clearance evidence/direct_f04_continuous_live_20261208_handoff01/continuous_turn_geometry.json
 ~~~
+
+### ORB 上一帧偏置区间候选
+
+`PoseInertialOptimizationLastFrame` 的运动约束与偏置随机游走约束连接同样的前后两帧。候选 `b02` 将两条偏置约束改成使用该运动约束的帧间预积分协方差。原本使用了上一关键帧到当前帧的更长窗口。关键帧分支原来就是同一个窗口，候选不改变这一分支的权重，也不改已有局部 BA 写入门、地图、PX4 或飞行保护。
+
+选择器 `RM27_ORB_FRAME_BIAS=1` 仅用于带 ToF 的全流程，默认仍是 `b01`。在任何有动力运行前先取得匹配 `b02` 构建清单的无动力审计；`b01` 的预检不能代替它。候选状态为待有动力掉头验证。
+
+~~~bash
+python3 -B stage2/continuous_build_orb_frame_bias.py build/orb_frame_bias_b02
+sha256sum -c build/orb_frame_bias_b02/orb_inputs.sha256
+python3 -B -m unittest test_continuous_orb_frame_bias
+tmp=$(mktemp -d /tmp/rm27-frame-bias-test.XXXXXXXX)
+c++ -std=c++17 -I/usr/include/eigen3 stage2/continuous_orb_frame_bias_regression.cc -o "$tmp/test"
+"$tmp/test"
+
+dry=direct_f04_continuous_dry_framebias_example01
+RM27_ORB_FRAME_BIAS=1 RM27_TOF_AID=1 bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
+python3 -B audit_f04_run.py "evidence/$dry"
+python3 -B analysis/audit_orb_frame_bias.py "evidence/$dry"
+~~~
+
+`vio_frame_bias_trace.csv` 在实际执行惯性逐帧优化时记录曝光时间、当前帧、锚点、实际积分区间、所用偏置协方差、预积分位移/速度/旋转、重力、优化前后状态和同一批匹配的投影残差。`analysis/audit_orb_frame_bias.py --require-trace` 按曝光和帧号与桥接源快照精确关联；静止预检没有执行到惯性优化时没有这份 CSV，不能从预检判定估计器性能。构建命令还可使用 `--legacy-bias-interval` 输出单独的旧权重诊断库，供离线 A/B；正式候选启动选择器拒绝该模式。
+
+旧有动力证据的离线排查：
+~~~bash
+python3 -B analysis/diagnose_turn_reference.py evidence/direct_f04_continuous_live_20261208_handoff02
+~~~

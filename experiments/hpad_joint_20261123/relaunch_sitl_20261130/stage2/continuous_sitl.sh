@@ -19,6 +19,13 @@ if [[ "${RM27_TOF_OBSERVE:-0}" == 1 ]]; then
 fi
 export RM27_CONTINUOUS_BASE="$here"
 orb_ba_build="$here/build/orb_local_ba_b01"
+[[ "${RM27_ORB_FRAME_BIAS:-0}" =~ ^[01]$ ]] || exit 2
+unset RM27_ORB_FRAME_BIAS_TRACE
+if [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 ]]; then
+    [[ "${RM27_TOF_AID:-0}" == 1 ]] || exit 2
+    orb_ba_build="$here/build/orb_frame_bias_b02"
+    [[ "$(cat "$orb_ba_build/frame_bias_mode.txt")" == frame ]]
+fi
 if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
     sha256sum --status -c "$orb_ba_build/orb_inputs.sha256"
 fi
@@ -107,7 +114,8 @@ PYPROOF
     export PX4_PARAM_EKF2_EV_DELAY=0
 fi
 git -C "$root" rev-parse HEAD > "$d/git_head.txt"
-printf '%q ' "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" >"$d/launch_command.txt"
+printf '%q ' "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
+    "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" >"$d/launch_command.txt"
 if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
     printf '%q ' "RM27_GUARDED_DRY_PROOF=$RM27_GUARDED_DRY_PROOF" >>"$d/launch_command.txt"
 fi
@@ -265,6 +273,10 @@ if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
     cp "$orb_ba_build/orb_inputs.sha256" "$d/vio_orb_local_ba_build.sha256"
     export NP01_GATE_SNAPSHOT="$d/vio_gate_snapshot.csv"
     export HAR_LOCAL_MAP_TRACE="$d/vio_local_map.csv"
+    if [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 ]]; then
+        export RM27_ORB_FRAME_BIAS_TRACE="$d/vio_frame_bias_trace.csv"
+        cp "$orb_ba_build/frame_bias_mode.txt" "$d/"
+    fi
 fi
 export HAR_KF_TRACE="$d/kf_motion.csv" HAR_TIMING_NODE=1 HAR_KF_RECORD=0
 export ORB_INIT_METRICS="$d/orb_init_metrics.csv"
