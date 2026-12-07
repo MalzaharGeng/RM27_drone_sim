@@ -59,3 +59,29 @@ bash stage2/continuous_contact_release_bench.sh contact_release_example01 /path/
 ~~~
 
 读 `contact_release.json`：原网格没有脱离、圆柱升高至少 10 cm 时，通过对照试验。
+
+### ToF 全流程的 ORB 局部优化修复
+
+`RM27_TOF_AID=1` 使用原 a07 节点和单独构建的 ORB Viewer 库。在 BA2 已完成的地图上，局部惯性 BA 若将最新时间关键帧的 IMU 位置移动超过 4 cm，就保留优化前的关键帧、地图点和观测。启动阶段的优化、原 VIO 地图与时钟、PX4 保护、飞行高度与净空均沿用原方案。Viewer 库的构建清单必须与新无动力审计匹配，有动力入口会拒绝旧清单。
+
+~~~bash
+python3 -B stage2/continuous_build_orb_local_ba.py build/orb_local_ba_b01
+sha256sum -c build/orb_local_ba_b01/orb_inputs.sha256
+tmp=$(mktemp -d /tmp/rm27-ba-regression.XXXXXXXX)
+c++ -std=c++17 stage2/continuous_orb_local_ba_regression.cc -o "$tmp/test"
+"$tmp/test"
+python3 -B analysis/diagnose_return_vio.py --verify-replay \
+  evidence/direct_f04_continuous_live_20261207_tof_contact01 \
+  evidence/direct_f04_continuous_live_20261207_tof_contact02
+
+dry=direct_f04_continuous_dry_local_ba_example01
+live=direct_f04_continuous_live_local_ba_example01
+RM27_TOF_AID=1 bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
+python3 -B audit_f04_run.py "evidence/$dry"
+# 确认上述独立审计通过后：
+RM27_TOF_AID=1 RM27_GUARDED_DRY_PROOF="$dry" bash stage2/run_continuous_once.sh "$live" full_nested_tag
+python3 -B stage2/continuous_audit.py "evidence/$live"
+python3 -B analysis/diagnose_return_vio.py "evidence/$live"
+~~~
+
+构建依赖已验收的本机 `~/ORB_SLAM3/build` 对象和 `viewer_forward_20261127`、`tracking_handoff`、`kf_motion/debounce_v2` 对象；不会修改这些输入。新证据中的 `vio_gate_snapshot.csv` 使用相机的源仿真时间与 Gazebo 源系统时间配对，`vio_local_map.csv` 记录相同帧的跟踪优化分支。旧轮次没有精确曝光映射时，回放只核对同 ID 的 EV、实收回执与 ULog，不使用接收时刻代替曝光时刻。

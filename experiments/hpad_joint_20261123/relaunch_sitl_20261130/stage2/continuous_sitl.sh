@@ -18,6 +18,10 @@ if [[ "${RM27_TOF_OBSERVE:-0}" == 1 ]]; then
     [[ "$operation" == stage1_check && "${RM27_IMU_DIAGNOSTIC:-0}" == 0 ]] || exit 2
 fi
 export RM27_CONTINUOUS_BASE="$here"
+orb_ba_build="$here/build/orb_local_ba_b01"
+if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+    sha256sum --status -c "$orb_ba_build/orb_inputs.sha256"
+fi
 if [[ "$operation" =~ ^stage1(_check)?$ ]]; then
     [[ "${RM27_F04_STAGE1:-0}" == 1 && $(ip -o link show | cut -d: -f2 | xargs) == lo ]]
     [[ "${RM27_VIEWER:-0}" == 1 && "${RM27_EXCITATION:-}" == right_low && -z "${RM27_OUTBOUND_PLAN:-}" ]]
@@ -86,19 +90,27 @@ if (proof["verdict"] != "PASS" or
 PYPROOF
         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
             tof_proof_input="$here/stage2/continuous_tof_observe.py"
+            cmp "$orb_ba_build/orb_inputs.sha256" "$guarded_proof/vio_orb_local_ba_build.sha256"
             [[ $(cat "$guarded_proof/tof_sim_engine.txt") == ogre &&
                $(cat "$guarded_proof/tof_height_aid.txt") == 1 ]]
             sha256sum "$tof_proof_input" "$body_collision_mesh" | cmp - "$guarded_proof/tof_sim_source.sha256"
             python3 -B -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["checks"].get("tof_preflight") is not True)' \
                 "$guarded_proof/flight_audit.json"
         fi
-        sha256sum "$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256" >"$d/continuous_guarded_dry_proof.sha256"
+        proof_inputs=("$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256")
+        if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+            proof_inputs+=("$guarded_proof/vio_orb_local_ba_build.sha256")
+        fi
+        sha256sum "${proof_inputs[@]}" >"$d/continuous_guarded_dry_proof.sha256"
         export RM27_DRY_PROOF="$RM27_GUARDED_DRY_PROOF"
     fi
     export PX4_PARAM_EKF2_EV_DELAY=0
 fi
 git -C "$root" rev-parse HEAD > "$d/git_head.txt"
 printf '%q ' "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" >"$d/launch_command.txt"
+if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
+    printf '%q ' "RM27_GUARDED_DRY_PROOF=$RM27_GUARDED_DRY_PROOF" >>"$d/launch_command.txt"
+fi
 printf '%q ' bash "$here/stage2/continuous_launch.sh" "$@" "$RM27_CONTINUOUS_PROFILE" >>"$d/launch_command.txt"
 printf '\n' >>"$d/launch_command.txt"
 printf '%s\n' "$RM27_CONTINUOUS_PROFILE" > "$d/continuous_profile.txt"
@@ -248,6 +260,12 @@ export INIT_GATE='"off"'
 export ORB_SETTINGS_FILE="$ORB_ROOT/config/RM27_Harrier_IMU_Stereo_baseline.yaml"
 export ORB_NODE_BIN="$exp/viewer_forward_20261127/orb_exec.sh"
 export HAR_KF_LIB="$exp/viewer_forward_20261127/libORB_SLAM3.so"
+if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+    export HAR_KF_LIB="$orb_ba_build/libORB_SLAM3.so"
+    cp "$orb_ba_build/orb_inputs.sha256" "$d/vio_orb_local_ba_build.sha256"
+    export NP01_GATE_SNAPSHOT="$d/vio_gate_snapshot.csv"
+    export HAR_LOCAL_MAP_TRACE="$d/vio_local_map.csv"
+fi
 export HAR_KF_TRACE="$d/kf_motion.csv" HAR_TIMING_NODE=1 HAR_KF_RECORD=0
 export ORB_INIT_METRICS="$d/orb_init_metrics.csv"
 stereo_bin="$WS/install/rm27_slam/lib/rm27_slam/stereo_slam_node"
