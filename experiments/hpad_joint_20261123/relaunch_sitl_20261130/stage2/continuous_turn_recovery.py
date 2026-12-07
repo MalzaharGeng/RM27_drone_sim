@@ -28,6 +28,8 @@ MAX_FEEDFORWARD_M_S = .18
 CAMERA_BRAKE_GAIN = 1.15
 LOCK_FLOW_BLEND = .75
 MAX_LOCK_FEEDFORWARD_M_S = .13
+FLOOR_VELOCITY_DISAGREEMENT_M_S = .08
+FLOOR_DISAGREEMENT_DRIFT_M = .025
 
 
 @dataclass(frozen=True)
@@ -158,7 +160,15 @@ class TurnRecovery:
         if abs(observation.up)>MAX_HEIGHT_M or (self.space is None and drift>LEGACY_DRIFT_M):
             return TurnDecision("STOP","airborne_turn_outside_drift_envelope",braking_room_m=room)
 
+        # Floor flow has already been estimated across distinct exposures.
+        # Stop adding yaw before cancelling a biased local velocity consumes
+        # the available feedforward. Keep the same brake and clearance limits.
+        conflicting_motion = (flow is not None and outward is not None
+            and outward > .025 and drift >= FLOOR_DISAGREEMENT_DRIFT_M
+            and sum(a*b for a,b in zip(velocity[:2], observation.offset_ne, strict=True)) < -.025*drift
+            and math.dist(velocity[:2], flow[:2]) >= FLOOR_VELOCITY_DISAGREEMENT_M_S)
         entered = self.started is None and (
+            conflicting_motion or
             drift >= START_DRIFT_M or
             (drift >= PREDICT_DRIFT_M and outward is not None and outward >= OUTWARD_SPEED_M_S) or
             (room is not None and room < .065 and drift >= PREDICT_DRIFT_M

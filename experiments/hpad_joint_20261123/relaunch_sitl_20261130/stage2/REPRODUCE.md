@@ -85,3 +85,11 @@ python3 -B analysis/diagnose_return_vio.py "evidence/$live"
 ~~~
 
 构建依赖已验收的本机 `~/ORB_SLAM3/build` 对象和 `viewer_forward_20261127`、`tracking_handoff`、`kf_motion/debounce_v2` 对象；不会修改这些输入。新证据中的 `vio_gate_snapshot.csv` 使用相机的源仿真时间与 Gazebo 源系统时间配对，`vio_local_map.csv` 记录相同帧的跟踪优化分支。旧轮次没有精确曝光映射时，回放只核对同 ID 的 EV、实收回执与 ULog，不使用接收时刻代替曝光时刻。
+
+掉头时若下视测得机身向外漂而 PX4 沿同一方向估计为向内，且两者的速度差已经消耗掉一部分刹停前馈余量，就提前锁航向，进入原有刹停和回中流程。原刹停净空、前馈上限、同参考确认及超时不变。回放只验证新策略何时触发，旧轮次实际轨迹仍按旧结果记录。
+
+~~~bash
+python3 -B -m unittest test_continuous_turn_recovery
+python3 -B analysis/replay_turn_recovery.py evidence/direct_f04_continuous_live_20261208_handoff01 \
+  --clearance evidence/direct_f04_continuous_live_20261208_handoff01/continuous_turn_geometry.json
+~~~

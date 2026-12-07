@@ -51,6 +51,20 @@ class TurnRecoveryTests(unittest.TestCase):
         self.assertGreater(decision.outward_speed_m_s,.070)
         self.assertEqual(decision.target_ned,(1.,2.,3.))
 
+    def test_early_brake_when_floor_and_px4_report_opposite_motion(self):
+        self.policy = TurnRecovery(self.space())
+        for t,x in ((1.,.021),(1.08,.024)):
+            self.assertEqual(self.step(t,x,v=(-.085,0.,0.)).action,"TRACK")
+        decision = self.step(1.16,.027,v=(-.085,0.,0.))
+        self.assertTrue(decision.entered)
+        self.assertEqual(decision.action,"BRAKE")
+        self.assertEqual(decision.yaw,.4)
+        self.assertGreater(decision.outward_speed_m_s,.025)
+        self.assertLess(decision.velocity_feedforward_ned[0],-.085)
+        self.assertGreater(decision.velocity_feedforward_ned[0],-.18)
+        self.assertEqual(self.step(1.24,.36,v=(-.18,0.,0.)).reason,
+                         "airborne_turn_insufficient_braking_room")
+
     def test_recenter_command_is_bounded_toward_anchor_and_holds_initial_yaw(self):
         self.assertTrue(self.step(1.,.09,.04,up=.08).entered)
         for t in (1.08,1.16):
