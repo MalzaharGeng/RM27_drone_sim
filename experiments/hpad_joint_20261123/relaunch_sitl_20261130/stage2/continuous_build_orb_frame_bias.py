@@ -44,23 +44,25 @@ TRACE_AFTER = r'''
     if(rm27_observe)
     {
         const auto visual_after=rm27_sitl::visual_residual(VP->estimate(),vpEdgesMono,vpEdgesStereo);
-        rm27_trace<<std::llround(pFrame->mTimeStamp*1e6)<<','<<pFrame->mnId
+        std::ostringstream rm27_row;
+        rm27_row<<std::setprecision(17)<<std::llround(pFrame->mTimeStamp*1e6)<<','<<pFrame->mnId
                   <<",@BRANCH@,"<<@ANCHOR@->mnId<<','<<std::llround(@ANCHOR@->mTimeStamp*1e6)
                   <<','<<rm27_motion_interval.dT<<','<<rm27_bias_interval.dT
                   <<','<<rm27_bias_interval.C(9,9)<<','<<rm27_bias_interval.C(12,12);
-        rm27_sitl::trace_vec(rm27_trace,rm27_dp); rm27_sitl::trace_vec(rm27_trace,rm27_dv);
-        rm27_sitl::trace_vec(rm27_trace,rm27_dr); rm27_sitl::trace_vec(rm27_trace,rm27_anchor_p);
-        rm27_sitl::trace_vec(rm27_trace,rm27_anchor_v);
+        rm27_sitl::trace_vec(rm27_row,rm27_dp); rm27_sitl::trace_vec(rm27_row,rm27_dv);
+        rm27_sitl::trace_vec(rm27_row,rm27_dr); rm27_sitl::trace_vec(rm27_row,rm27_anchor_p);
+        rm27_sitl::trace_vec(rm27_row,rm27_anchor_v);
         const Eigen::Vector3d gravity(0,0,-IMU::GRAVITY_VALUE);
-        rm27_sitl::trace_vec(rm27_trace,gravity);
-        rm27_sitl::trace_vec(rm27_trace,rm27_pre_p); rm27_sitl::trace_vec(rm27_trace,rm27_pre_v);
-        rm27_sitl::trace_vec(rm27_trace,VP->estimate().twb); rm27_sitl::trace_vec(rm27_trace,VV->estimate());
-        rm27_sitl::trace_vec(rm27_trace,rm27_anchor_bg); rm27_sitl::trace_vec(rm27_trace,rm27_anchor_ba);
-        rm27_sitl::trace_vec(rm27_trace,rm27_pre_bg); rm27_sitl::trace_vec(rm27_trace,rm27_pre_ba);
-        rm27_sitl::trace_vec(rm27_trace,VG->estimate()); rm27_sitl::trace_vec(rm27_trace,VA->estimate());
-        rm27_sitl::trace_residual(rm27_trace,rm27_visual_before);
-        rm27_sitl::trace_residual(rm27_trace,visual_after);
-        rm27_trace<<'\n';
+        rm27_sitl::trace_vec(rm27_row,gravity);
+        rm27_sitl::trace_vec(rm27_row,rm27_pre_p); rm27_sitl::trace_vec(rm27_row,rm27_pre_v);
+        rm27_sitl::trace_vec(rm27_row,VP->estimate().twb); rm27_sitl::trace_vec(rm27_row,VV->estimate());
+        rm27_sitl::trace_vec(rm27_row,rm27_anchor_bg); rm27_sitl::trace_vec(rm27_row,rm27_anchor_ba);
+        rm27_sitl::trace_vec(rm27_row,rm27_pre_bg); rm27_sitl::trace_vec(rm27_row,rm27_pre_ba);
+        rm27_sitl::trace_vec(rm27_row,VG->estimate()); rm27_sitl::trace_vec(rm27_row,VA->estimate());
+        rm27_sitl::trace_residual(rm27_row,rm27_visual_before);
+        rm27_sitl::trace_residual(rm27_row,visual_after);
+        rm27_row<<'\n';
+        rm27_sitl::write_turn_bias_trace(rm27_row.str());
     }
 '''
 

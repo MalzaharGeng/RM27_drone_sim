@@ -2,6 +2,8 @@
 #include "continuous_orb_frame_bias_trace.hpp"
 
 #include <iostream>
+#include <set>
+#include <thread>
 #include <vector>
 
 struct Interval {
@@ -53,4 +55,27 @@ int main() {
     if(r.finite!=2 || r.unusable!=1 || r.inliers!=1 || !near(r.rms(),std::sqrt(2.5))
        || !near(r.sum_chi2,14.) || stereo.level()!=1 || mono.level()!=0)
         return 2;
+
+    // Exercise simultaneous first use: the previous per-thread streams
+    // each truncated the same file, even though every CSV row was valid.
+    if(const char* path=std::getenv("RM27_ORB_FRAME_BIAS_TRACE")) {
+        std::vector<std::thread> producers;
+        std::set<std::string> expected;
+        for(int i=0;i<8;++i) {
+            for(int j=0;j<24;++j)
+                expected.insert(std::to_string(i)+","+std::to_string(j));
+            producers.emplace_back([i] {
+                for(int j=0;j<24;++j)
+                    rm27_sitl::write_turn_bias_trace(std::to_string(i)+","+std::to_string(j)+"\n");
+            });
+        }
+        for(auto& t:producers) t.join();
+        rm27_sitl::turn_bias_trace().flush();
+        std::ifstream trace(path);
+        std::string line;
+        if(!std::getline(trace,line) || line.find("exposure_sim_us,frame_id,anchor,")!=0) return 3;
+        while(std::getline(trace,line))
+            if(expected.erase(line)!=1) return 4;
+        if(!expected.empty()) return 5;
+    }
 }

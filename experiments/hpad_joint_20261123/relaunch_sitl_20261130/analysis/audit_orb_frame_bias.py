@@ -19,15 +19,21 @@ def audit(directory):
             for r in read(directory/"vio_gate_snapshot.csv") if int(r["sample_us"])>0}
     mode_path = directory/"frame_bias_mode.txt"
     mode = mode_path.read_text().strip() if mode_path.is_file() else None
-    bad_interval, missing, duplicates, traced = [], [], [], []
+    bad_interval, missing, duplicates, traced, malformed = [], [], [], [], []
     seen = set()
-    for r in records:
-        frame, exposure, anchor = (int(r[k]) for k in ("frame_id", "exposure_sim_us", "anchor_sim_us"))
+    for line,r in enumerate(records,start=2):
+        try:
+            if None in r or any(v is None for v in r.values()):
+                raise ValueError("unexpected number of columns")
+            frame, exposure, anchor = (int(r[k]) for k in ("frame_id", "exposure_sim_us", "anchor_sim_us"))
+            motion, bias = float(r["motion_dt_s"]),float(r["bias_dt_s"])
+        except (KeyError,TypeError,ValueError):
+            malformed.append(line)
+            continue
         key = (frame,exposure)
         if key in seen:
             duplicates.append(key)
         seen.add(key)
-        motion, bias = float(r["motion_dt_s"]),float(r["bias_dt_s"])
         if mode=="frame" and (motion != bias or not 0 < motion
                               or abs(motion-(exposure-anchor)*1e-6)>.005):
             bad_interval.append(key)
@@ -39,7 +45,7 @@ def audit(directory):
                                optimizer=r["anchor"], motion_dt_s=motion, bias_dt_s=bias))
     return dict(run=directory.name,mode=mode,trace_rows=len(records),joined=len(traced),
                 branches=dict(Counter(r["anchor"] for r in records)),duplicates=duplicates,
-                bad_interval=bad_interval,no_bridge_snapshot=missing,first_join=traced[0] if traced else None)
+                bad_interval=bad_interval,malformed_lines=malformed,no_bridge_snapshot=missing,first_join=traced[0] if traced else None)
 
 
 if __name__=="__main__":
@@ -49,6 +55,6 @@ if __name__=="__main__":
     args = p.parse_args()
     result = audit(args.run)
     print(json.dumps(result,indent=2))
-    if result["duplicates"] or result["bad_interval"] or (args.require_trace and
+    if result["duplicates"] or result["bad_interval"] or result["malformed_lines"] or (args.require_trace and
             (not result["branches"].get("last_frame") or not result["joined"])):
         raise SystemExit(1)

@@ -21,9 +21,10 @@ export RM27_CONTINUOUS_BASE="$here"
 orb_ba_build="$here/build/orb_local_ba_b01"
 [[ "${RM27_ORB_FRAME_BIAS:-0}" =~ ^[01]$ ]] || exit 2
 unset RM27_ORB_FRAME_BIAS_TRACE
+orb_frame_bias_trace=
 if [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 ]]; then
     [[ "${RM27_TOF_AID:-0}" == 1 ]] || exit 2
-    orb_ba_build="$here/build/orb_frame_bias_b02"
+    orb_ba_build="$here/build/orb_frame_bias_b03"
     [[ "$(cat "$orb_ba_build/frame_bias_mode.txt")" == frame ]]
 fi
 if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
@@ -274,7 +275,7 @@ if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
     export NP01_GATE_SNAPSHOT="$d/vio_gate_snapshot.csv"
     export HAR_LOCAL_MAP_TRACE="$d/vio_local_map.csv"
     if [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 ]]; then
-        export RM27_ORB_FRAME_BIAS_TRACE="$d/vio_frame_bias_trace.csv"
+        orb_frame_bias_trace="$d/vio_frame_bias_trace.csv"
         cp "$orb_ba_build/frame_bias_mode.txt" "$d/"
     fi
 fi
@@ -341,7 +342,8 @@ if [[ "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
     pids+=("$!")
 fi
 if [[ "${2:-observe}" =~ ^(candidate_check|short|outbound|stage1_check|stage1)$ ]]; then
-    (cd "$d" && exec setsid bash "$here/direct_vio_entry.sh" "$d/bridge_topics.json") \
+    (cd "$d" && export RM27_ORB_FRAME_BIAS_TRACE="$orb_frame_bias_trace" &&
+        exec setsid bash "$here/direct_vio_entry.sh" "$d/bridge_topics.json") \
         9>&- >"$d/vio.log" 2>&1 &
 else
     (cd "$d" && exec setsid bash "$root/wb_handoff_20261114/workpkg_20261115/newpkg_fix18/runenv/run_stereo_inertial_sim_fix18.sh" \

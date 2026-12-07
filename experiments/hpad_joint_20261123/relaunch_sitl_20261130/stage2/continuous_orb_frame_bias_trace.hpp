@@ -5,6 +5,8 @@
 #include <fstream>
 #include <iomanip>
 #include <limits>
+#include <mutex>
+#include <sstream>
 
 namespace rm27_sitl {
 // Use exactly the covariances of the interval between the two edge endpoints.
@@ -42,7 +44,7 @@ VisualResidual visual_residual(const Pose& pose, const MonoEdges& mono, const St
 }
 
 inline std::ofstream& turn_bias_trace() {
-    static thread_local std::ofstream out=[] {
+    static std::ofstream out=[] {
         std::ofstream file;
         if(const char* path=std::getenv("RM27_ORB_FRAME_BIAS_TRACE"); path && *path) {
             file.open(path);
@@ -63,6 +65,12 @@ inline std::ofstream& turn_bias_trace() {
         return file;
     }();
     return out;
+}
+
+inline void write_turn_bias_trace(const std::string& row) {
+    static std::mutex mutex;
+    const std::lock_guard<std::mutex> lock(mutex);
+    turn_bias_trace() << row;
 }
 
 template<class V>
