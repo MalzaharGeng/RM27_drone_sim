@@ -19,12 +19,23 @@ if [[ "${RM27_TOF_OBSERVE:-0}" == 1 ]]; then
 fi
 export RM27_CONTINUOUS_BASE="$here"
 orb_ba_build="$here/build/orb_local_ba_b01"
+[[ "${RM27_VIBA2_EXCITATION:-0}" =~ ^[01]$ && "${RM27_VIBA2_RECORD:-0}" =~ ^[01]$ ]] || exit 2
+if [[ "${RM27_VIBA2_RECORD:-0}" == 1 ]]; then
+    [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]] || exit 2
+fi
+unset RM27_DIRECT_RECORD_DIR
+
 [[ "${RM27_ORB_FRAME_BIAS:-0}" =~ ^[01]$ ]] || exit 2
 unset RM27_ORB_FRAME_BIAS_TRACE
 orb_frame_bias_trace=
 if [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 ]]; then
     [[ "${RM27_TOF_AID:-0}" == 1 ]] || exit 2
     orb_ba_build="$here/build/orb_frame_bias_b03"
+    [[ "$(cat "$orb_ba_build/frame_bias_mode.txt")" == frame ]]
+fi
+if [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]]; then
+    [[ "${RM27_ORB_FRAME_BIAS:-0}" == 1 && "${RM27_TOF_AID:-0}" == 1 ]] || exit 2
+    orb_ba_build="$here/build/orb_viba2_excitation_b04"
     [[ "$(cat "$orb_ba_build/frame_bias_mode.txt")" == frame ]]
 fi
 if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
@@ -49,6 +60,23 @@ if ss -H -uanp | grep -E ':(14550|9144|18570|14580|14280|13030)([[:space:]]|$)';
     exit 75
 fi
 mkdir "$d"
+if [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]]; then
+    python3 -B - "$here/stage2/continuous_viba2_geometry.json" <<'PYCERT'
+import hashlib,json,pathlib,sys
+p=pathlib.Path(sys.argv[1])
+r=json.loads(p.read_text())
+if not r["assets_sha256"] or any(r["intersections"].values()):
+    raise SystemExit("H-pad yaw sweep clearance failed")
+for name, sha in r["assets_sha256"].items():
+    with open(name,"rb") as f:
+        if hashlib.file_digest(f,"sha256").hexdigest()!=sha:
+            raise SystemExit("H-pad yaw clearance input changed: "+name)
+PYCERT
+    sha256sum "$here/stage2/continuous.py" "$here/stage2/continuous_bootstrap_yaw.py" \
+        "$here/stage2/continuous_viba2_geometry.json" "$here/direct_vio_entry.sh" \
+        "$here/stage2/continuous_sitl.sh" > "$d/viba2_excitation_control.sha256"
+    printf '%s\n' "${RM27_VIBA2_RECORD:-0}" >"$d/viba2_record_mode.txt"
+fi
 source "$root/env.sh"
 if [[ "${2:-observe}" =~ ^(bootstrap|gcs|attitude_check|candidate_check|short|outbound|stage1_check|stage1)$ ]]; then
     texture="$here/evidence/arena_texture_tuned_f04"
@@ -99,6 +127,10 @@ PYPROOF
         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
             tof_proof_input="$here/stage2/continuous_tof_observe.py"
             cmp "$orb_ba_build/orb_inputs.sha256" "$guarded_proof/vio_orb_local_ba_build.sha256"
+            if [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]]; then
+                cmp "$d/viba2_excitation_control.sha256" "$guarded_proof/viba2_excitation_control.sha256"
+                cmp "$d/viba2_record_mode.txt" "$guarded_proof/viba2_record_mode.txt"
+            fi
             [[ $(cat "$guarded_proof/tof_sim_engine.txt") == ogre &&
                $(cat "$guarded_proof/tof_height_aid.txt") == 1 ]]
             sha256sum "$tof_proof_input" "$body_collision_mesh" | cmp - "$guarded_proof/tof_sim_source.sha256"
@@ -109,6 +141,9 @@ PYPROOF
         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
             proof_inputs+=("$guarded_proof/vio_orb_local_ba_build.sha256")
         fi
+        if [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]]; then
+            proof_inputs+=("$guarded_proof/viba2_excitation_control.sha256" "$guarded_proof/viba2_record_mode.txt")
+        fi
         sha256sum "${proof_inputs[@]}" >"$d/continuous_guarded_dry_proof.sha256"
         export RM27_DRY_PROOF="$RM27_GUARDED_DRY_PROOF"
     fi
@@ -116,7 +151,8 @@ PYPROOF
 fi
 git -C "$root" rev-parse HEAD > "$d/git_head.txt"
 printf '%q ' "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
-    "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" >"$d/launch_command.txt"
+    "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" "RM27_VIBA2_EXCITATION=${RM27_VIBA2_EXCITATION:-0}" \
+    "RM27_VIBA2_RECORD=${RM27_VIBA2_RECORD:-0}" >"$d/launch_command.txt"
 if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
     printf '%q ' "RM27_GUARDED_DRY_PROOF=$RM27_GUARDED_DRY_PROOF" >>"$d/launch_command.txt"
 fi
@@ -342,7 +378,10 @@ if [[ "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
     pids+=("$!")
 fi
 if [[ "${2:-observe}" =~ ^(candidate_check|short|outbound|stage1_check|stage1)$ ]]; then
-    (cd "$d" && export RM27_ORB_FRAME_BIAS_TRACE="$orb_frame_bias_trace" &&
+    (cd "$d" && export RM27_ORB_FRAME_BIAS_TRACE="$orb_frame_bias_trace"
+        if [[ "${RM27_VIBA2_RECORD:-0}" == 1 ]]; then
+            export RM27_DIRECT_RECORD_DIR="$d/orb_input_recording"
+        fi
         exec setsid bash "$here/direct_vio_entry.sh" "$d/bridge_topics.json") \
         9>&- >"$d/vio.log" 2>&1 &
 else

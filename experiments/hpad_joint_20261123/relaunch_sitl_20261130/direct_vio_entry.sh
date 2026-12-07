@@ -20,7 +20,13 @@ fi
 echo "Candidate VIO, ORB Viewer=$viewer, DDS local domain $ROS_DOMAIN_ID"
 export LD_PRELOAD="$HAR_KF_LIB"
 export HAR_NATIVE_RX="${HAR_KF_TRACE%/*}/native_stereo_rx.csv"
-exec "$DIRECT_VIO_BIN" --ros-args \
+record_args=()
+if [[ -n "${RM27_DIRECT_RECORD_DIR:-}" ]]; then
+    [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 && "${RM27_VIBA2_RECORD:-0}" == 1 &&
+       "$RM27_DIRECT_RECORD_DIR" == "$PWD/orb_input_recording" && ! -e "$RM27_DIRECT_RECORD_DIR" ]]
+    record_args=(-p "record_dir:=$RM27_DIRECT_RECORD_DIR")
+fi
+exec "$DIRECT_VIO_BIN" --ros-args "${record_args[@]}" \
     -p "left_topic:=${topics[0]}" -p "right_topic:=${topics[1]}" -p "imu_topic:=${topics[2]}" \
     -p clock_topic:=/clock -p "vocab_file:=$ORB_ROOT/Vocabulary/ORBvoc.txt" \
     -p "settings_file:=$ORB_SETTINGS_FILE" -p "px4_config:=$PX4_VIO_CONFIG" \

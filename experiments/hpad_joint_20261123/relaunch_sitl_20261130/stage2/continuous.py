@@ -13,6 +13,7 @@ sys.path.insert(0,str(CAND))
 import sitl_f04_flight as f04
 from f04_cruise3 import CruiseLeg, digest
 from f04_fusion_edge import FusionEdge
+from continuous_bootstrap_yaw import CENTER_Z_M, DURATION_S as YAW_SWEEP_S, MIN_START_Z_M, heading_ready, sweep_angle
 from continuous_ground_reference import BoardAnchor, compatible_reset, matches_anchor
 from land_feedback import ground_stationary
 from mission_control import Position
@@ -137,6 +138,15 @@ class Continuous(f04.Flight):
         self.feedback_wait=None
         self.feedback_hold=None
         self.nested_diag_at=None
+        self.bootstrap_yaw_enabled=os.getenv("RM27_VIBA2_EXCITATION")=="1"
+        self.bootstrap_yaw_start=None
+        self.bootstrap_yaw_done=False
+
+    def attitude(self,target):
+        if self.bootstrap_yaw_enabled and self.bootstrap_yaw_start is not None:
+            elapsed=self.clock[0]-self.bootstrap_yaw_start
+            target=replace(target,yaw=math.remainder(target.yaw+sweep_angle(elapsed),math.tau))
+        return super().attitude(target)
 
     def flight(self,executor=None):
         self.cont_exec=executor
@@ -364,7 +374,20 @@ class Continuous(f04.Flight):
                     sustained_pressure_disagreement=not agree)
         if h is None:
             return None
-        return replace(obs,pressure_pa=h.bootstrap_pa,clearance_ok=obs.clearance_ok and h.safe and agree)
+        clearance=obs.clearance_ok and h.safe and agree
+        if self.bootstrap_yaw_enabled:
+            z=float(enu[2])
+            if (self.bootstrap_yaw_start is None and self.boot.excite_at is not None and obs.airborne
+                    and clearance and MIN_START_Z_M<=z<=CENTER_Z_M[1]):
+                self.bootstrap_yaw_start=sim
+                self.emit("viba2_yaw_sweep_started",enu=enu,yaw_ned=obs.yaw_ned,duration_s=YAW_SWEEP_S)
+            if self.bootstrap_yaw_start is not None and not self.bootstrap_yaw_done:
+                clearance=clearance and CENTER_Z_M[0]<=z<=CENTER_Z_M[1]
+                if clearance and heading_ready(sim-self.bootstrap_yaw_start,obs.yaw_ned,self.boot.yaw):
+                    self.bootstrap_yaw_done=True
+                    self.emit("viba2_yaw_sweep_centered",enu=enu,yaw_ned=obs.yaw_ned)
+            obs=replace(obs,ekf_healthy=obs.ekf_healthy and self.bootstrap_yaw_done)
+        return replace(obs,pressure_pa=h.bootstrap_pa,clearance_ok=clearance)
 
     def recv_imu(self,m):
         super().recv_imu(m)

@@ -1,0 +1,46 @@
+{
+  "assets_sha256": {
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/meshes/arena_safety_net.obj": "879e31e28533e1c2db5bdb39696309b6d3f150b6413138a35b02d486f594c219",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/hangar_front_tag/rm27_hangar_front_tag.sdf": "6f7f258a9f474308aab0a60c20e7dad8243bb9add46ea1b3ac5dfd15d0270ef7",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/check_f04_clearance.py": "7908b904a974e34451731a48333ca43d82cd9f01cd620d774ad9db76cdaacfd3",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_a.stl": "42d1858fc4ae18cd58dc4520304265b58065b4b51c5c82d509c13809b13a4086",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_beige_b.stl": "4121d9d912994cbdc7ec07672939123d7e53f519c6317eb941033cd9886385f0",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_black.stl": "2ca6065ad813e4f47cd6599ac7e060fbde566ac5d4196ca5c88605d347380edd",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_blue.stl": "cfe22b9f346a1a4ccc17e9990ef0bc4956b28f05880ab748050b300969407e3f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_cyan.stl": "06e553057f9f26963389d625a7eb5cfc69fbf7b3f74b467ef84ff1ea7f11b73e",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_darkgrey.stl": "2c27c2d121347947121fcc9f767f4d4d26d271baae92a72814842eb282360366",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_deepblue.stl": "5df0e518e099eb1e426e6682c5852b1b7e9ad2658160f34f315864ce91aac6b2",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_grey.stl": "41575929b140196bec365262d8cea3776eae5d9c7cec50563c3e3bb1e0d7ab9c",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_red.stl": "a349add5037b2f46a79d63596491991bb7b8c9af5e55bae650a22e56c48178a5",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/meshes/color_white.stl": "790b6ef2ef870645167ffbea8dd6ab092fa8a47835555df1b5e43290f3ec9a8f",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/arena_texture_tuned_f04/rmuc_2027/model.sdf": "770753d79eeb728533bc919706e8e04bf70ae5da8fa84fc40d29f9df9cfb5004",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/f04_acceptance.json": "e5713b41701b718acbf6b3df88a6ffd6e2811f5f154d003113be061054fe9981",
+    "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/continuous_turn_geometry.json": "0694df9d824aa81daa9782d7853e7bb6dc047766b2c3ab1107ae2920dbce9303",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/drone_harrier/model.sdf": "2d0614adf458007caf47072f9c93a3f1c124083ed6f50e8f4120052566309612",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/gabel_collision.stl": "cb73c4e318a4b80be1e644cfb581f59182e542f85bcef2687a84510e7be75ac6",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/harrier_rm27/prop_0.stl": "31f7dbd1c71f591b3e524f9300f3ba9bf8952210e15a4c648438207f8b5c4f87",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/harrier_rm27/prop_1.stl": "207ab1cdad294007c20c5401e66201364dcfc4838b1d9a68673c2a8b4990e36d",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/harrier_rm27/prop_2.stl": "6de491960b71c339a455c502a77dc568cbdc5e7b6b32a538f356c051854478d7",
+    "/home/gengyinghao/drone_sim/rm27_sim/models/gabel_airframe/meshes/harrier_rm27/prop_3.stl": "f9c99a93612dff1f596ca0595d7dfd8fd7443ed632b423aa034f2c4ee544129e"
+  },
+  "center_high_enu": [
+    13.21,
+    7.095,
+    2.6
+  ],
+  "center_low_enu": [
+    13.01,
+    6.88,
+    2.17
+  ],
+  "intersections": {
+    "hpad_yaw": {}
+  },
+  "min_start_z_m": 2.197,
+  "padding_m": [
+    0.079,
+    0.079,
+    0.047
+  ],
+  "tilt_deg": 10
+}

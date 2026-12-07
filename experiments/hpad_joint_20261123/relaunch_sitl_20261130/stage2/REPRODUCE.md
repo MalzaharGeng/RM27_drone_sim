@@ -120,3 +120,30 @@ python3 -B analysis/audit_orb_frame_bias.py "evidence/$dry"
 ~~~bash
 python3 -B analysis/diagnose_turn_reference.py evidence/direct_f04_continuous_live_20261208_handoff02
 ~~~
+
+### VIBA2 航向激励候选
+
+`RM27_VIBA2_EXCITATION=1` 配合 `RM27_ORB_FRAME_BIAS=1 RM27_TOF_AID=1` 选择 b04。原 H 台低高度激励加入有界航向往返，回到原航向后才允许切到位置控制。ORB 用当前地图的实际关键帧旋转检查水平重力与机体加速度偏置的可区分性，最小/最大奇异值比例至少 0.05 才进入原 VIBA2 求解。原偏置先验、局部 BA 门、原高度、净空和退出判据保持。新增 H 台扫掠证书只覆盖本 SITL 模型的碰撞圆柱及实际 propeller 网格；虚拟施力臂没有碰撞体。
+
+`RM27_VIBA2_RECORD=1` 可把实际送入 TrackStereo 的左右图与 IMU 写入该轮 `orb_input_recording/`，会多用存储并增加计算负担。若使用，dry/live 必须相同；启动器同时核对新 ORB 库、候选控制源码与扫掠证明。旧证据不能冒充匹配 dry。
+
+~~~bash
+python3 -B stage2/continuous_build_viba2_excitation.py build/orb_viba2_excitation_b04
+sha256sum -c build/orb_viba2_excitation_b04/orb_inputs.sha256
+tmp=$(mktemp -d /tmp/rm27-viba2-certificate.XXXXXXXX)
+python3 -B stage2/continuous_viba2_clearance.py "$tmp/geometry.json"
+cmp stage2/continuous_viba2_geometry.json "$tmp/geometry.json"
+c++ -std=c++17 -I/usr/include/eigen3 stage2/continuous_viba2_observability_regression.cc -o "$tmp/regression"
+"$tmp/regression"
+python3 -B -m unittest test_continuous_bootstrap_yaw
+
+export RM27_TOF_AID=1 RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=1
+dry=direct_f04_continuous_dry_viba2_yaw_example01
+live=direct_f04_continuous_live_viba2_yaw_example01
+bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
+python3 -B audit_f04_run.py "evidence/$dry"
+# 确认新无动力审计通过后：
+RM27_GUARDED_DRY_PROOF="$dry" bash stage2/run_continuous_once.sh "$live" full_nested_tag
+python3 -B stage2/continuous_audit.py "evidence/$live"
+python3 -B analysis/audit_viba2_excitation.py "evidence/$live" --require-qualified
+~~~
