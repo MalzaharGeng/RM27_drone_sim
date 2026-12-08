@@ -38,7 +38,7 @@ python3 -B audit_f04_run.py evidence/direct_f04_continuous_dry_tof_example01
 
 ## 已记录的复验
 
-载入 ROS Lyrical、`$HOME/px4_ws_201/install/setup.bash`、`$HOME/harrier_apriltag_ws/install/local_setup.bash`，并把 ROS 的 `gz_transport_vendor/lib/python` 与 `gz_msgs_vendor/lib/python` 加入 `PYTHONPATH`，可以执行含真实 PX4 消息类型的全部 128 项测试。
+载入 ROS Lyrical、`$HOME/px4_ws_201/install/setup.bash`、`$HOME/harrier_apriltag_ws/install/local_setup.bash`，并把 ROS 的 `gz_transport_vendor/lib/python` 与 `gz_msgs_vendor/lib/python` 加入 `PYTHONPATH`，可以执行含真实 PX4 消息类型的全部 138 项测试。
 
 ~~~bash
 python3 -B -m unittest test_continuous_tof_height test_continuous_contact_wait test_continuous_turn_recovery
@@ -48,7 +48,7 @@ python3 -B stage2/continuous_turn_clearance.py \
 cmp /tmp/rm27_turn_geometry.json stage2/continuous_turn_geometry.json
 ~~~
 
-每轮运行包含实际命令、场景哈希和源码归档。外部 VIO/PX4 构建和生成素材需单独保留。[原始记录与独立回放](../../../../docs/verification/f04_20261207/README.md)说明如何解包和复审。
+每轮运行包含实际命令、场景哈希和源码归档。外部 VIO/PX4 构建和生成素材需单独保留。[整轮记录与独立回放](../../../../docs/verification/f04_20261208/README.md)说明如何解包和复审。
 
 ### 板前接触台架
 
@@ -137,7 +137,7 @@ c++ -std=c++17 -I/usr/include/eigen3 stage2/continuous_viba2_observability_regre
 "$tmp/regression"
 python3 -B -m unittest test_continuous_bootstrap_yaw
 
-export RM27_TOF_AID=1 RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=1
+export RM27_TOF_AID=1 RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=0
 dry=direct_f04_continuous_dry_viba2_yaw_example01
 live=direct_f04_continuous_live_viba2_yaw_example01
 bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
@@ -147,3 +147,9 @@ RM27_GUARDED_DRY_PROOF="$dry" bash stage2/run_continuous_once.sh "$live" full_ne
 python3 -B stage2/continuous_audit.py "evidence/$live"
 python3 -B analysis/audit_viba2_excitation.py "evidence/$live" --require-qualified
 ~~~
+
+### 下视接管与整轮验收
+
+前视完成进近后，观察器切换到下视。嵌套牌两层都使用曝光时刻的姿态约束倾斜，再各自根据角点解算位置和航向。继续检查层间一致性、速度估计窗口与观测时限。
+
+2026-12-08 的 `termpose01` 用上面的 b04 配置完成整轮。验收时同时检查 `continuous_audit.json` 的 `verdict == "PASS"` 和 `tof_height_aid.verified_both_stages == true`。[实测、场景清单与复审记录](../../../../docs/verification/f04_20261208/README.md)。
