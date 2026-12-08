@@ -74,7 +74,9 @@ for name, sha in r["assets_sha256"].items():
 PYCERT
     sha256sum "$here/stage2/continuous.py" "$here/stage2/continuous_bootstrap_yaw.py" \
         "$here/stage2/continuous_viba2_geometry.json" "$here/direct_vio_entry.sh" \
-        "$here/stage2/continuous_sitl.sh" > "$d/viba2_excitation_control.sha256"
+        "$here/stage2/continuous_sitl.sh" "$here/stage2/continuous_tag.py" \
+        "$here/stage2/continuous_nested_tag.py" "$here/stage2/continuous_down_pose.py" \
+        > "$d/viba2_excitation_control.sha256"
     printf '%s\n' "${RM27_VIBA2_RECORD:-0}" >"$d/viba2_record_mode.txt"
 fi
 source "$root/env.sh"

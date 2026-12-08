@@ -42,6 +42,45 @@ def select_down_pose(tag, corners, k, distortion, visual, *, fallback=None, max_
                 return DownPose(*pose,error,"attitude_fallback")
     return None
 
+
+def fit_down_square(tag, corners, k, distortion, prior, *, max_px):
+    """Fit surveyed planar corners with measured tilt and image-derived yaw."""
+    rw,tw,rc,tc,size=tag
+    if prior.shape!=(3,3) or not np.isfinite(prior).all():
+        return None
+    uv=cv2.undistortPoints(corners.reshape(4,1,2),k,distortion).reshape(4,2)
+    rays=np.column_stack((uv,np.ones(4))) @ (prior @ rc).T
+    if not np.isfinite(rays).all() or np.any(rays[:,2]>=0.):
+        return None
+    # Intersect each ray with the tag plane at unit camera height. Correcting
+    # yaw rotates those offsets in the surveyed horizontal plane.
+    ground=-rays[:,:2]/rays[:,2:3]
+    half=size/2
+    square=np.array([[-half,half,0.],[half,half,0.],[half,-half,0.],[-half,-half,0.]])
+    survey=square @ rw[:2,:].T
+    x=ground-ground.mean(axis=0)
+    y=survey-survey.mean(axis=0)
+    denom=float(np.sum(x*x))
+    if denom<=np.finfo(float).eps:
+        return None
+    a=float(np.sum(x*y))/denom
+    b=float(np.sum(x[:,0]*y[:,1]-x[:,1]*y[:,0]))/denom
+    height=float(np.hypot(a,b))
+    if not .025<=height<=3.8 or abs(np.arctan2(b,a))>np.deg2rad(5.):
+        return None
+    cam=tw.copy()
+    cam[:2]+=survey.mean(axis=0)-np.array([[a,-b],[b,a]]) @ ground.mean(axis=0)
+    cam[2]+=height
+    c,s=a/height,b/height
+    r=np.array([[c,-s,0.],[s,c,0.],[0.,0.,1.]]) @ prior
+    p=cam-r @ tc
+    if p[2]<=tw[2]:
+        return None
+    error=reprojection_px(tag,corners,k,distortion,(p,r))
+    if not 0.<=error<=max_px:
+        return None
+    return DownPose(p,r,error,"image_yaw_attitude_tilt")
+
 def attitude_translation(tag, pix, k, distortion, prior):
     """With orientation measured by PX4, solve translation from four tag rays."""
     if prior.shape != (3,3) or not np.isfinite(prior).all():

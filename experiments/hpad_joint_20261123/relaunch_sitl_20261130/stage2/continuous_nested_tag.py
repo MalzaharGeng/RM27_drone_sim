@@ -2,11 +2,10 @@
 from dataclasses import dataclass
 import math
 
-import cv2
 import numpy as np
 
 from acceptance import DOWN_TAG_MAX_REPROJECTION_PX
-from continuous_down_pose import select_down_pose
+from continuous_down_pose import fit_down_square
 from continuous_nested_world import OUTER_PITCH, INNER_PITCH, SIZE_SCALE
 
 OUTER = ("tagCustom48h12",5)
@@ -25,28 +24,11 @@ class Observation:
 
 
 class NestedTag:
-    def __init__(self, factory, outer_fallback):
+    def __init__(self, factory):
         self.detect = [factory(name,threads=1,maxhamming=0,decimate=1.) for (name,_),_ in CODES]
-        self.outer_fallback = outer_fallback
         self.inner_chosen = False
         self.qualified = 0
         self.last_good = None
-
-    @staticmethod
-    def constrained(tag,pix,k,distortion,prior):
-        """The nested inner marker can remain visible well inside the old depth range."""
-        rw,tw,rc,tc,size=tag
-        rct=(prior @ rc).T @ rw
-        obj=size/2*np.array([[-1.,1.,0.],[1.,1.,0.],[1.,-1.,0.],[-1.,-1.,0.]])
-        rotated=obj @ rct.T
-        uv=cv2.undistortPoints(pix.reshape(4,1,2),k,distortion).reshape(4,2)
-        matrix=np.tile(np.eye(3)[:2],(4,1))
-        matrix[:,2]=-uv.ravel()
-        t,_,rank,_=np.linalg.lstsq(matrix,(uv*rotated[:,2:3]-rotated[:,:2]).ravel(),rcond=None)
-        if rank!=3 or not np.isfinite(t).all() or not .025<=min(t[2]+rotated[:,2]) or t[2]>3.8:
-            return None
-        pos=tw-(prior @ rc) @ t-prior @ tc
-        return (pos,prior) if pos[2]>tw[2] else None
 
     @staticmethod
     def detect_in_view(detector, image, ident, *, try_full):
@@ -68,9 +50,10 @@ class NestedTag:
                 return hit
         return None
 
-    def solve(self,raw,geometry,calib,prior,stamp,select,pixels):
+    def solve(self,raw,geometry,calib,prior,stamp,pixels):
         image=np.frombuffer(raw,np.uint8).reshape((800,1280))
         found=[None,None]
+        detected=[]
         # Solve the inner code first; after its handoff, the outer code is
         # useful only while also present without an expensive fallback search.
         for index in (1,0):
@@ -82,12 +65,10 @@ class NestedTag:
             if pix is None:
                 continue
             tag=(*geometry[:4],edge)
-            _,_,visual=select(tag,pix,*calib,prior)
-            coeff=self.constrained if layer=="inner" else self.outer_fallback
-            pose=select_down_pose(tag,pix,*calib,visual,
-                fallback=lambda:coeff(tag,pix,*calib,prior),max_px=DOWN_TAG_MAX_REPROJECTION_PX)
+            pose=fit_down_square(tag,pix,*calib,prior,max_px=DOWN_TAG_MAX_REPROJECTION_PX)
+            detected.append(dict(layer=layer,corners_px=pix.tolist(),fit_accepted=pose is not None))
             found[index]=Observation(layer,family,ident,hit,pix,pose) if pose else None
-        return self.choose(stamp,*found),found
+        return self.choose(stamp,*found),found,detected
 
     def choose(self,stamp,outer,inner):
         overlap=outer is not None and inner is not None and (

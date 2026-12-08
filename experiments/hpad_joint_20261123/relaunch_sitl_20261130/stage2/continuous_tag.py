@@ -45,7 +45,7 @@ class Localizer:
         self.ground = deque(maxlen=8)
         self.reference = None
         self.turn_hold = DownHold(directory)
-        self.nested = (NestedTag(apriltag.apriltag,attitude_translation)
+        self.nested = (NestedTag(apriltag.apriltag)
                        if os.environ.get("RM27_CONTINUOUS_PROFILE") in NESTED_TARGET else None)
         self.align = None
         self.epoch = None
@@ -131,7 +131,13 @@ class Localizer:
     def pop(self):
         with self.lock:
             out = []
-            if "left" in self.pending and "right" in self.pending:
+            down_search=(self.dir/"return_tag_search").is_file()
+            if down_search:
+                # The controller has finished front Tag guidance; don't let a
+                # stale stereo job delay the downward solve in this loop.
+                self.pending.pop("left",None)
+                self.pending.pop("right",None)
+            elif "left" in self.pending and "right" in self.pending:
                 a,b = self.pending["left"],self.pending["right"]
                 if a[0]==b[0]:
                     out.append(("front",a,b[2],None))
@@ -139,7 +145,7 @@ class Localizer:
             if "down" in self.pending:
                 a=self.pending["down"]
                 age=time.monotonic_ns()//1000-a[1]
-                if (self.dir/"return_tag_search").is_file():
+                if down_search:
                     near=min(self.clock,key=lambda c:abs(c[0]-a[0]),default=None)
                     wall=near[1]+a[0]-near[0] if near and abs(near[0]-a[0])<=8_000 else None
                     match=match_attitude(wall,tuple(self.imu),epoch=self.epoch,waited_us=age)
@@ -160,6 +166,8 @@ class Localizer:
 
     def handle(self,key,entry,right,calib,match=None):
         t,rx,b=entry
+        if key=="front" and (self.dir/"return_tag_search").is_file():
+            return
         with self.lock:
             nearest = min(self.clock,key=lambda pair:abs(pair[0]-t),default=None)
         wall = nearest[1]+t-nearest[0] if nearest and abs(nearest[0]-t)<=8_000 else None
@@ -180,8 +188,9 @@ class Localizer:
                 self.writer.writerow((t,wall,rx,key,0,dt,"nested_unpaired","[]","","",self.epoch))
                 return
             prior=self.align @ (a[1] @ FLU_FRD)
-            choice,options=self.nested.solve(b,DOWN,calib,prior,t,select,pixels)
+            choice,options,detected=self.nested.solve(b,DOWN,calib,prior,t,pixels)
             summary=[dict(layer=o.layer,body_enu=o.pose.position.tolist(),reprojection_px=o.pose.reprojection_px,
+                          yaw=self.nested.yaw(o),pose_source=o.pose.source,
                           border_px=float(np.min(np.column_stack((o.corners,np.array([1279,799])-o.corners)))))
                      for o in options if o is not None]
             position=None
@@ -198,7 +207,9 @@ class Localizer:
                 decision=self.output(t,rx,key,position,r)
             with (self.dir/"nested_observations.jsonl").open("a") as log:
                 log.write(json.dumps(dict(exposure_us=t,quality_count=self.nested.qualified,
-                          choice=choice.layer if choice else None,options=summary),allow_nan=False)+"\n")
+                          choice=choice.layer if choice else None,options=summary,
+                          detected=detected,prior_rotation=prior.tolist(),
+                          attitude_bracket_us=match.bracket_us if match else None),allow_nan=False)+"\n")
             self.writer.writerow((t,wall,rx,key,int(any(o is not None for o in options)),dt,decision,
                 json.dumps(summary),'' if position is None else json.dumps(position.tolist()),
                 json.dumps(self.reference.tolist()),self.epoch))
