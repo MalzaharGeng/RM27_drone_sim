@@ -121,7 +121,7 @@ python3 -B analysis/audit_orb_frame_bias.py "evidence/$dry"
 python3 -B analysis/diagnose_turn_reference.py evidence/direct_f04_continuous_live_20261208_handoff02
 ~~~
 
-### VIBA2 航向激励候选
+### VIBA2 航向激励与 ToF 整轮基线
 
 `RM27_VIBA2_EXCITATION=1` 配合 `RM27_ORB_FRAME_BIAS=1 RM27_TOF_AID=1` 选择 b04。原 H 台低高度激励加入有界航向往返，回到原航向后才允许切到位置控制。ORB 用当前地图的实际关键帧旋转检查水平重力与机体加速度偏置的可区分性，最小/最大奇异值比例至少 0.05 才进入原 VIBA2 求解。原偏置先验、局部 BA 门、原高度、净空和退出判据保持。新增 H 台扫掠证书只覆盖本 SITL 模型的碰撞圆柱及实际 propeller 网格；虚拟施力臂没有碰撞体。
 
@@ -137,7 +137,7 @@ c++ -std=c++17 -I/usr/include/eigen3 stage2/continuous_viba2_observability_regre
 "$tmp/regression"
 python3 -B -m unittest test_continuous_bootstrap_yaw
 
-export RM27_TOF_AID=1 RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=0
+export RM27_TOF_AID=1 RM27_TOF_OBSERVE=0 RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=0
 dry=direct_f04_continuous_dry_viba2_yaw_example01
 live=direct_f04_continuous_live_viba2_yaw_example01
 bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
@@ -152,4 +152,4 @@ python3 -B analysis/audit_viba2_excitation.py "evidence/$live" --require-qualifi
 
 前视完成进近后，观察器切换到下视。嵌套牌两层都使用曝光时刻的姿态约束倾斜，再各自根据角点解算位置和航向。继续检查层间一致性、速度估计窗口与观测时限。
 
-2026-12-08 的 `termpose01` 用上面的 b04 配置完成整轮。验收时同时检查 `continuous_audit.json` 的 `verdict == "PASS"` 和 `tof_height_aid.verified_both_stages == true`。[实测、场景清单与复审记录](../../../../docs/verification/f04_20261208/README.md)。
+2026-12-08 的 `termpose01` 和独立冷启动的 `termpose02` 均用上面的 b04 配置通过整轮。验收时同时检查 `continuous_audit.json` 的 `verdict == "PASS"` 和 `tof_height_aid.verified_both_stages == true`。[实测、场景清单与复审记录](../../../../docs/verification/f04_20261208/README.md)。

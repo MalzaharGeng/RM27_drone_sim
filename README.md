@@ -1,6 +1,6 @@
 # RM27 无人机导航仿真
 
-本项目在 Gazebo 的 RMUC 场地中验证 Harrier 的视觉惯性定位、Offboard 航线控制和自主降落。单程基线覆盖 **H 台起飞 → VIO 初始化 → 板前悬停 → 计划降落与停桨**。f04 已完成一轮板前停桨、同图复飞、掉头、返航和 H 台精降的 ToF 辅助仿真。
+本项目在 Gazebo 的 RMUC 场地中验证 Harrier 的视觉惯性定位、Offboard 航线控制和自主降落。单程基线覆盖 **H 台起飞 → VIO 初始化 → 板前悬停 → 计划降落与停桨**。f04 在同一 ToF 配置下两轮完整通过，覆盖板前停桨、同图复飞、掉头、返航和 H 台精降。
 
 ![Gazebo 中的 Harrier、H 台与 AprilTag](docs/images/harrier_hangar_tags.png)
 
@@ -25,10 +25,10 @@
 | 默认单程 r03 | 通过。H 台起飞、VIO 初始化、板前悬停、计划降落和解武；额外悬停 2.003 s，板前落点水平误差 19.03 cm | [单程验收与原始记录](docs/verification/hpad_outbound_20261130/README.md) |
 | 单程近台参考候选 padreference04 | 通过。板前落点水平误差 2.68 cm；同组另两轮因离台确认和遥控状态超时退出，默认仍用 r03 | [候选审计](docs/verification/hpad_outbound_20261130/padreference04.json) |
 | 独立嵌套 AprilTag 精降 | 通过。2026-12-05 从 H 台附近开始独立测试，落点水平误差约 2.17 mm，并确认正常接地解武 | [精降审计](docs/verification/f04_20261207/runs/direct_f04_continuous_live_20261205_nested_tag_01/continuous_audit.json) |
-| f04 连续任务 | 2026-12-08 有动力整轮审计 `PASS`。H 台水平误差 1.36 mm，垂向误差 −2.00 mm；Start 至完成用时 197.532 s（仿真时间） | [整轮审计](docs/verification/f04_20261208/continuous_audit.json) |
-| ToF 高度辅助 | 复飞和 H 台末段分别有 93、12 个不同测距帧改变垂向指令；两次正常解武后四路电机均归零 | [ToF 与停桨记录](docs/verification/f04_20261208/README.md) |
+| f04 连续任务 | 同配置两轮独立审计均为 `PASS`。H 台水平误差分别为 1.36 mm、1.51 mm，垂向误差均为 −2.00 mm | [两轮审计与原始记录](docs/verification/f04_20261208/README.md) |
+| ToF 高度辅助 | 首轮复飞 / H 台末段有 93 / 12 个不同测距帧改变垂向指令，冷启动复验为 74 / 22 帧 | [ToF 与停桨记录](docs/verification/f04_20261208/README.md) |
 
-板前落点误差以单程计划落点为基准，H 台误差以台上目标点为基准。f04 已通过一次完整 PX4/Gazebo SITL 验收，待同配置独立冷启动复验。
+板前落点误差以单程计划落点为基准，H 台误差以台上目标点为基准。f04 基线含一次同配置独立冷启动复验，结果均来自 PX4/Gazebo SITL。
 
 ## 任务接入状态
 
