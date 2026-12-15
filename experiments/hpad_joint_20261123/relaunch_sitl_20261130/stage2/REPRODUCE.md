@@ -153,3 +153,33 @@ python3 -B analysis/audit_viba2_excitation.py "evidence/$live" --require-qualifi
 前视完成进近后，观察器切换到下视。嵌套牌两层都使用曝光时刻的姿态约束倾斜，再各自根据角点解算位置和航向。继续检查层间一致性、速度估计窗口与观测时限。
 
 2026-12-08 的 `termpose01` 和独立冷启动的 `termpose02` 均用上面的 b04 配置通过整轮。验收时同时检查 `continuous_audit.json` 的 `verdict == "PASS"` 和 `tof_height_aid.verified_both_stages == true`。[实测、场景清单与复审记录](../../../../docs/verification/f04_20261208/README.md)。
+
+## 组合航线与去返程计时
+
+`RM27_ALL_ROUTES=1` 是单独启用的组合航线，只接受 `full_nested_tag`、a07 / b04 与本 ToF 配置。它在出发时重叠爬升和南移，以低速通过南侧出口，长直段设为 0.75 m/s；返航在中段加快复飞上升，在原下视与刹停条件满足时提高航向给定，并连接爬升和巡航。板前驻留、原图复飞、Tag 交接与精降判据保留。默认关闭此开关，旧基线的航线和速度仍可复跑。
+
+在具备原冻结输入的运行目录执行。每轮使用新运行号；两轮必须使用同一配置。无动力审计通过后再启动有动力整轮。
+
+~~~bash
+export RM27_ALL_ROUTES=1 RM27_TOF_AID=1 RM27_TOF_OBSERVE=0
+export RM27_ORB_FRAME_BIAS=1 RM27_VIBA2_EXCITATION=1 RM27_VIBA2_RECORD=0
+dry=direct_f04_continuous_dry_allroutes_example01
+live=direct_f04_continuous_live_allroutes_example01
+bash stage2/run_continuous_once.sh "$dry" full_nested_tag --check
+python3 -B audit_f04_run.py "evidence/$dry"
+# 只在上一步返回 PASS 后执行。
+RM27_GUARDED_DRY_PROOF="$dry" bash stage2/run_continuous_once.sh "$live" full_nested_tag
+python3 -B stage2/continuous_audit.py "evidence/$live"
+python3 -B analysis/audit_all_routes_timing.py "evidence/$live"
+~~~
+
+组合的静态几何证书绑定路线坐标、原返航几何和校核代码，并随匹配无动力清单核对。若要重算证书，在原冻结素材环境下使用新输出路径：
+
+~~~bash
+python3 -B stage2/continuous_all_routes_survey.py \
+  evidence/direct_f04_stage2_review_20261203/return_board_height_geometry.json \
+  /tmp/rm27_combined_geometry_review.json
+cmp stage2/continuous_all_routes_geometry.json /tmp/rm27_combined_geometry_review.json
+~~~
+
+[实测时间、原始日志和复审入口](../../../../docs/verification/f04_20261215_combined/README.md)。
