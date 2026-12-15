@@ -7,6 +7,12 @@ root=$(realpath "$exp/../..")
 [[ $# == 2 && "$1" =~ ^direct_f04_continuous_[a-z0-9_]+$ && "$2" =~ ^(stage1|stage1_check)$ ]] || exit 2
 [[ "${RM27_CONTINUOUS_PROFILE:-}" =~ ^(full|single_tag|nested_tag|full_nested_tag)$ ]] || exit 2
 operation=$2
+if [[ "${RM27_ALL_ROUTES:-0}" == 1 ]]; then
+    [[ "$RM27_CONTINUOUS_PROFILE" == full_nested_tag && "${RM27_VIBA2_EXCITATION:-0}" == 1 &&
+       "${RM27_TOF_AID:-0}" == 1 ]]
+elif [[ "${RM27_ALL_ROUTES:-0}" != 0 ]]; then
+    exit 2
+fi
 body_collision_mesh="$root/rm27_sim/models/gabel_airframe/meshes/gabel_collision.stl"
 [[ "${RM27_TOF_AID:-0}" =~ ^[01]$ ]] || exit 2
 if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
@@ -77,6 +83,12 @@ PYCERT
         "$here/stage2/continuous_sitl.sh" "$here/stage2/continuous_tag.py" \
         "$here/stage2/continuous_nested_tag.py" "$here/stage2/continuous_down_pose.py" \
         > "$d/viba2_excitation_control.sha256"
+    if [[ "${RM27_ALL_ROUTES:-0}" == 1 ]]; then
+        sha256sum "$here/stage2/continuous_all_routes.py" "$here/stage2/continuous_route40_speed.py" \
+            "$here/stage2/continuous_all_routes_survey.py" "$here/stage2/continuous_all_routes_geometry.json" \
+            >> "$d/viba2_excitation_control.sha256"
+        cp "$here/stage2/continuous_all_routes_geometry.json" "$d/"
+    fi
     printf '%s\n' "${RM27_VIBA2_RECORD:-0}" >"$d/viba2_record_mode.txt"
 fi
 source "$root/env.sh"
@@ -152,7 +164,7 @@ PYPROOF
     export PX4_PARAM_EKF2_EV_DELAY=0
 fi
 git -C "$root" rev-parse HEAD > "$d/git_head.txt"
-printf '%q ' "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
+printf '%q ' "RM27_ALL_ROUTES=${RM27_ALL_ROUTES:-0}" "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
     "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" "RM27_VIBA2_EXCITATION=${RM27_VIBA2_EXCITATION:-0}" \
     "RM27_VIBA2_RECORD=${RM27_VIBA2_RECORD:-0}" >"$d/launch_command.txt"
 if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then

@@ -4,3 +4,7 @@ PX4-Autopilot/** -whitespace
 # Frozen scenes, samples and checksums must retain their recorded bytes.
 experiments/hpad_joint_20261123/relaunch_sitl_20261130/evidence/** -text -whitespace
 docs/verification/f04_20261207/** -text -whitespace
+
+# The archived f04 survey verifies the source digest, including whitespace.
+experiments/hpad_joint_20261123/relaunch_sitl_20261130/stage2/survey_return.py -text -whitespace
+docs/verification/f04_20261215_combined/** -text -whitespace

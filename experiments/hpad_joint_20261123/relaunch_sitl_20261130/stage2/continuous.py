@@ -39,6 +39,9 @@ from continuous_tof_height import (HeightAid, SurfaceAnchor, climb_setpoint, lan
 from rclpy.qos import qos_profile_sensor_data
 from std_msgs.msg import String
 from dataclasses import replace
+from continuous_route40_speed import route40_speed
+from continuous_all_routes import (outbound, inbound, can_join, carry_horizontal,
+                                  climb_ramp, yaw_cap, OUT_PASS, YAW_BASE)
 
 PAD = (13.116631,7.032968,1.9558063)
 
@@ -76,6 +79,24 @@ class Continuous(f04.Flight):
             if survey["mesh_hits"][key]:
                 raise ValueError("mandatory clearance missing: "+key)
         self.return_path=list(return_legs(survey))
+        self.all_routes=os.environ.get("RM27_ALL_ROUTES")=="1"
+        self.south_connector=None
+        if self.all_routes:
+            if (os.environ.get("RM27_CONTINUOUS_PROFILE")!="full_nested_tag"
+                    or self.route is None or not self.cruise3):
+                raise ValueError("combined route candidate requires the surveyed full_nested_tag cruise")
+            new, self.south_connector=outbound(tuple(route40_speed(leg,"outbound") for leg in self.route.legs))
+            self.route=replace(self.route,legs=new)
+            self.return_path=inbound([route40_speed(leg,"return") for leg in self.return_path])
+            plan=json.loads((d/"continuous_all_routes_geometry.json").read_text())
+            new_legs=(*new[:3],self.south_connector,new[3],*self.return_path[1:4])
+            known={r.name:[list(r.start),list(r.end),r.limit,r.vertical_limit] for r in new_legs}
+            if (known!=plan["cases"] or any(plan["mesh_hits"].values())
+                    or set(known)!=set(plan["mesh_hits"])
+                    or min(plan["terrain_min_gaps_m"].values())<.25
+                    or plan["reference_sha256"]!=digest(d/"return_geometry.json")
+                    or any(digest(CAND/"stage2"/name)!=sha for name,sha in plan["code_sha256"].items())):
+                raise ValueError("combined route outside matching static survey")
         certificate=json.loads((d/"front_handoff_geometry.json").read_text())
         west=next(leg for leg in self.return_path if leg.name=="west_cruise")
         a,b,w=certificate["start_enu"],certificate["end_enu"],certificate["swept_radii_m"]
@@ -337,6 +358,43 @@ class Continuous(f04.Flight):
         else:
             self.position(self.feedback_hold)
         return True
+
+    def step_cruise3(self,actual,velocity,sim,dt):
+        leg=self.active_leg
+        if not (self.all_routes and self.phase=="OUTBOUND" and leg is not None
+                and leg.name in ("cruise_top","south_exit","south_connector")):
+            return super().step_cruise3(actual,velocity,sim,dt)
+        enu=self.board_point(actual)
+        if not leg.contains(enu):
+            self.emit("route_guard",leg=leg.name,actual_enu=enu,deviation=leg.error(enu),
+                      tracking_limit=leg.limit,vertical_limit=leg.vertical_limit)
+            return "position_tracking_outside_verified_route"
+        if sim-self.entry_sim>85.:
+            return "route_stage_timeout"
+        following=(self.south_connector if leg.name=="south_exit" else self.route.legs[self.leg+1])
+        if following is None:
+            raise ValueError("missing join segment")
+        speed_cap=.33 if leg.name=="cruise_top" else OUT_PASS+.10
+        joined=can_join(leg,following,enu,velocity,speed_cap=speed_cap)
+        v=self.velocity_enu(velocity)
+        motion=leg.track(enu,v,self.route_speed,dt,fly_through=True)
+        self.route_speed=motion.speed
+        self.record(self.feedback,"route_motion",leg=leg.name,actual_enu=enu,vel_enu=v,
+                    passed_endpoint=joined,**f04.asdict(motion))
+        self.goal=Position(self.board_target(motion.point),self.goal.yaw)
+        ff=motion.feedforward
+        self.position(self.goal,feedforward=(*f04.ne(ff,self.delta),-ff[2]))
+        if joined:
+            self.emit("waypoint_reached",index=self.leg,leg=leg.name,actual_enu=enu,
+                      enu=leg.end,actual_speed_m_s=math.hypot(*velocity))
+            self.emit("route_join",direction="outbound",from_leg=leg.name,to_leg=following.name,
+                      observed_speed_m_s=math.hypot(*velocity))
+            self.route_speed=carry_horizontal(leg,following,self.route_speed)
+            self.active_leg=following
+            if leg.name!="south_exit":
+                self.leg+=1
+            self.dwell=None
+        return None
 
     def step_position(self,now,sim,dt,status,land,armed):
         p=self.recent("local_position",now,.20)
@@ -838,7 +896,9 @@ class Continuous(f04.Flight):
                               newest_pressure_source_us=self.pressure_us,estimate_up_m=up)
                     self.abort("vertical_relaunch_outside_qualified_column")
                     continue
-                next_down=ground.ned[2]-min(target,(sim-self.entry_sim)*.22)
+                height_cmd=(climb_ramp(sim-self.entry_sim,target) if self.all_routes
+                            else min(target,(sim-self.entry_sim)*.22))
+                next_down=ground.ned[2]-height_cmd
                 corrected_up=up
                 if self.tof_enabled:
                     ray=self.tof_ray(sim,now,p,att)
@@ -928,7 +988,8 @@ class Continuous(f04.Flight):
                             station=(*recovery.target_ned[:2],station[2])
                         if (obs and not row["first"] and math.hypot(*velocity)<.16
                                 and abs(f04.angle(yaw_plan,p.heading))<.135 and abs(flow_up)<.14):
-                            turn_step=.14*dt*recovery.yaw_rate_scale
+                            cap=yaw_cap(recovery,drift) if self.all_routes else YAW_BASE
+                            turn_step=cap*dt*recovery.yaw_rate_scale
                             yaw_plan=math.remainder(yaw_plan+clamp(pending,-turn_step,turn_step),math.tau)
                         self.position(Position(station,yaw_plan),feedforward=recovery.velocity_feedforward_ned)
                 self.record(self.feedback,"return_turn",hold_ned=settle_ned,actual_ned=actual,yaw_plan=yaw_plan,
@@ -1072,8 +1133,12 @@ class Continuous(f04.Flight):
                     if sim-front_wait>STATIONARY_WAIT_S:
                         self.abort("return_front_tag_unqualified_in_view")
                     continue
-                motion=leg.track(enu,self.velocity_enu(velocity),speed,dt)
+                rolling=(self.all_routes and leg.name in ("climb_corridor","return_crest"))
+                motion=leg.track(enu,self.velocity_enu(velocity),speed,dt,fly_through=rolling)
                 speed=motion.speed
+                self.record(self.feedback,"return_route_motion",leg=leg.name,actual_enu=enu,
+                            speed_m_s=motion.speed,observed_speed_m_s=motion.observed_speed,
+                            remaining_m=motion.remaining, corridor_error=leg.error(enu))
                 target=tuple(a-b for a,b in zip(motion.point,corr,strict=True))
                 self.goal=Position(self.to_ned(target),turn_yaw)
                 ff=motion.feedforward
@@ -1088,10 +1153,20 @@ class Continuous(f04.Flight):
                                     front_enu=row["xyz"],correction_enu=front.offset,goal_ned=self.goal.ned)
                         front_evidence=used
                 ok=math.dist(enu,leg.end)<.058 and math.hypot(*velocity)<.09 and dt<=.12
-                if self.sustained(sim,ok,.30):
+                if rolling:
+                    following=self.return_path[leg_n+1]
+                    next_leg=dt<=.12 and can_join(leg,following,enu,velocity,speed_cap=.36)
+                else:
+                    next_leg=self.sustained(sim,ok,.30)
+                if next_leg:
                     self.emit("return_waypoint",leg=leg.name,enu=enu,speed=math.hypot(*velocity))
+                    if rolling:
+                        self.emit("route_join",direction="return",from_leg=leg.name,to_leg=following.name,
+                                  observed_speed_m_s=math.hypot(*velocity))
+                        speed=carry_horizontal(leg,following,speed)
+                    else:
+                        speed=0.
                     leg_n+=1
-                    speed=0.
                     self.dwell=None
                     if leg.name=="pad_top":
                         self.completed.append("hpad_approach_reached")
@@ -1110,12 +1185,18 @@ class Continuous(f04.Flight):
                     exposure=hit[0].exposure_us if hit else None
                     check=descent_watch.check(now_us=sim_us,exposure_us=exposure)
                     if check.failure:
+                        if self.all_routes:
+                            self.record(self.feedback,"flare_checkout",decision=check.failure,
+                                        count=len(checkout),exposure_us=exposure)
                         self.abort(check.failure)
                         continue
                     if check.reset_window:
                         self.tag_window.update(None,now_us=sim_us,now_mono_s=now,position_offboard=True)
                         checkout.clear()
                     if not check.use_tag:
+                        if self.all_routes:
+                            self.record(self.feedback,"flare_checkout",decision="wait_tag",
+                                        reset_window=check.reset_window,count=len(checkout),exposure_us=exposure)
                         if tag_hold is None:
                             tag_hold=Position(actual,self.goal.yaw)
                             tag_pause_us=sim_us
@@ -1210,6 +1291,13 @@ class Continuous(f04.Flight):
                             self.emit("tof_surface_anchor",surface="hpad",body_contact_clearance_m=baseline)
                     else:
                         pad_tof.samples.clear()
+                if self.all_routes and self.phase=="TAG_DESCEND":
+                    self.record(self.feedback,"flare_checkout",decision="sample",
+                                eligible=eligible,centered=centered,tag_calibrated=tag_calibrated,
+                                pressure_pa=height_raw,exposure_us=tag.exposure_us,
+                                tag_up_m=tag_enu[2]-PAD[2],tag_error_m=tag.center_error_m,
+                                speed_m_s=math.hypot(*velocity),vertical_disagreement_m=abs(raw[2]-tag_enu[2]),
+                                count=len(checkout))
                 if self.phase=="TAG_DESCEND" and centered and tag_calibrated and height_raw and (
                         .178<=tag_enu[2]-PAD[2]<=.247 and tag.center_error_m<=.035
                         and math.hypot(*velocity)<.060 and abs(raw[2]-tag_enu[2])<=.13):
@@ -1221,7 +1309,12 @@ class Continuous(f04.Flight):
                         anchor=PadHeightAnchor.from_checkout(checkout)
                         agree=max(abs(pressure_height_m(q.pressure_pa,anchor.pressure_pa)
                                       -(q.tag_up_m-anchor.pressure_anchor_up_m)) for q in checkout)
-                        if agree<=.10 and max(math.dist(q.xy_ned,actual[:2]) for q in checkout)<=.025:
+                        window_xy=max(math.dist(q.xy_ned,actual[:2]) for q in checkout)
+                        if self.all_routes:
+                            self.record(self.feedback,"flare_checkout",decision="window",
+                                        pressure_tag_disagreement_m=agree,xy_scatter_m=window_xy,
+                                        count=len(checkout),exposure_us=tag.exposure_us)
+                        if agree<=.10 and window_xy<=.025:
                             height_anchor=anchor
                             flare_xy=flare_origin=xy
                             # The last stationary Tag alignment remains

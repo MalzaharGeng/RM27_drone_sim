@@ -26,6 +26,7 @@
 | 单程近台参考候选 padreference04 | 通过。板前落点水平误差 2.68 cm；同组另两轮因离台确认和遥控状态超时退出，默认仍用 r03 | [候选审计](docs/verification/hpad_outbound_20261130/padreference04.json) |
 | 独立嵌套 AprilTag 精降 | 通过。2026-12-05 从 H 台附近开始独立测试，落点水平误差约 2.17 mm，并确认正常接地解武 | [精降审计](docs/verification/f04_20261207/runs/direct_f04_continuous_live_20261205_nested_tag_01/continuous_audit.json) |
 | f04 连续任务 | 同配置两轮独立审计均为 `PASS`。H 台水平误差分别为 1.36 mm、1.51 mm，垂向误差均为 −2.00 mm | [两轮审计与原始记录](docs/verification/f04_20261208/README.md) |
+| f04 组合航线（显式启用） | 两轮匹配无动力和有动力整轮通过；去程阶段到板前 36.56–36.62 s，正式返航到下视确认 38.38–38.64 s，H 台误差 1.21 / 3.07 mm | [配置、计时与复算](docs/verification/f04_20261215_combined/README.md) |
 | ToF 高度辅助 | 首轮复飞 / H 台末段有 93 / 12 个不同测距帧改变垂向指令，冷启动复验为 74 / 22 帧 | [ToF 与停桨记录](docs/verification/f04_20261208/README.md) |
 
 板前落点误差以单程计划落点为基准，H 台误差以台上目标点为基准。f04 基线含一次同配置独立冷启动复验，结果均来自 PX4/Gazebo SITL。
