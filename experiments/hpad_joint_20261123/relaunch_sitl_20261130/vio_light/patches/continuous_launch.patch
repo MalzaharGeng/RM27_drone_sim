@@ -1,0 +1,22 @@
+--- stage2/continuous_launch.sh
++++ stage2/continuous_launch.sh
+@@ -6,10 +6,17 @@
+ export RM27_CONTINUOUS_PROFILE="${3:-full}"
+ [[ ! -e "$base/evidence/$1" ]]
+ export RM27_STAGE1_DRY=direct_f04_stage1_dry05
+-export RM27_VIEWER=1 RM27_VIO_BUILD=a06 RM27_EXCITATION=right_low RM27_F04_STAGE1=1
++[[ "$RM27_CONTINUOUS_PROFILE" == full_nested_tag && "${RM27_ALL_ROUTES:-0}" == 1 ]]
++export RM27_VIO_DEBUG_VIEWER="${RM27_VIO_DEBUG_VIEWER:-0}"
++[[ "$RM27_VIO_DEBUG_VIEWER" =~ ^[01]$ ]] || {
++    echo "RM27_VIO_DEBUG_VIEWER must be 0 or 1" >&2
++    exit 2
++}
++export RM27_VIEWER="$RM27_VIO_DEBUG_VIEWER"
++export RM27_VIO_BUILD=a06 RM27_EXCITATION=right_low RM27_F04_STAGE1=1
+ unset RM27_VIO_CONTINUITY_GUARD
+ if [[ "$RM27_CONTINUOUS_PROFILE" =~ ^(full|full_nested_tag)$ ]]; then
+-    export RM27_VIO_BUILD=a07 RM27_VIO_CONTINUITY_GUARD=1
++    export RM27_VIO_BUILD=a09 RM27_VIO_CONTINUITY_GUARD=1
+     export RM27_GUARDED_DRY_PROOF="${RM27_GUARDED_DRY_PROOF:-direct_f04_continuous_dry_20261206_vio_guard02}"
+ fi
+ export RM27_DRY_PROOF=direct_f04_candidate_05

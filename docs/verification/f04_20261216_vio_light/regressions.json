@@ -1,0 +1,90 @@
+[
+  {
+    "run": "direct_f04_continuous_live_20261216_violt01",
+    "dry_run": "direct_f04_continuous_dry_20261216_violt01",
+    "dry_verdict": "PASS",
+    "dry_motors_zero": true,
+    "live_verdict": "NOT_PASSED",
+    "first_failure": {
+      "phase": "TAG_DESCEND",
+      "reason": "tag_flare_qualification_timeout",
+      "sim_s": 199.004
+    },
+    "viewer": false,
+    "completed": [
+      "board_landed_disarmed_zero",
+      "old_offboard_released",
+      "same_map_new_ground_pose",
+      "fresh_position_offboard_and_arm",
+      "vertical_relaunch_and_hover",
+      "airborne_turn",
+      "front_tag_return_guided",
+      "hpad_approach_reached",
+      "down_tag_centered"
+    ],
+    "tof_both_stages": false,
+    "landing_error_m": null
+  },
+  {
+    "run": "direct_f04_continuous_live_20261216_violt02",
+    "dry_run": "direct_f04_continuous_dry_20261216_violt02",
+    "dry_verdict": "PASS",
+    "dry_motors_zero": true,
+    "live_verdict": "PASS",
+    "first_failure": null,
+    "viewer": false,
+    "completed": [
+      "board_landed_disarmed_zero",
+      "old_offboard_released",
+      "same_map_new_ground_pose",
+      "fresh_position_offboard_and_arm",
+      "vertical_relaunch_and_hover",
+      "airborne_turn",
+      "front_tag_return_guided",
+      "hpad_approach_reached",
+      "down_tag_centered",
+      "hpad_normal_disarm_zero"
+    ],
+    "tof_both_stages": true,
+    "landing_error_m": 0.002913645593548425
+  },
+  {
+    "run": "direct_f04_continuous_live_20261216_viewer01",
+    "dry_run": "direct_f04_continuous_dry_20261216_viewer01",
+    "dry_verdict": "PASS",
+    "dry_motors_zero": true,
+    "live_verdict": "NOT_PASSED",
+    "first_failure": {
+      "phase": "EXCITE",
+      "reason": "position_or_authority_unhealthy",
+      "sim_s": 32.124
+    },
+    "viewer": true,
+    "completed": [],
+    "tof_both_stages": false,
+    "landing_error_m": null
+  },
+  {
+    "run": "direct_f04_continuous_live_20261216_viewer02",
+    "dry_run": "direct_f04_continuous_dry_20261216_viewer02",
+    "dry_verdict": "PASS",
+    "dry_motors_zero": true,
+    "live_verdict": "PASS",
+    "first_failure": null,
+    "viewer": true,
+    "completed": [
+      "board_landed_disarmed_zero",
+      "old_offboard_released",
+      "same_map_new_ground_pose",
+      "fresh_position_offboard_and_arm",
+      "vertical_relaunch_and_hover",
+      "airborne_turn",
+      "front_tag_return_guided",
+      "hpad_approach_reached",
+      "down_tag_centered",
+      "hpad_normal_disarm_zero"
+    ],
+    "tof_both_stages": true,
+    "landing_error_m": 0.0015936016325925658
+  }
+]

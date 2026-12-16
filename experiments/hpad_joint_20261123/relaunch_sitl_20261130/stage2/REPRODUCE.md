@@ -183,3 +183,5 @@ cmp stage2/continuous_all_routes_geometry.json /tmp/rm27_combined_geometry_revie
 ~~~
 
 [实测时间、原始日志和复审入口](../../../../docs/verification/f04_20261215_combined/README.md)。
+
+[a09 VIO 减负、无头／Viewer 与终端监视](../vio_light/README.md) 在独立运行目录中复用这一组合航线。

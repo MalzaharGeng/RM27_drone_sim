@@ -47,6 +47,12 @@
 
 [系统结构与源码索引](docs/ARCHITECTURE.md) · [Harrier 模型、相机与 Tag 坐标](docs/HARRIER_HANGAR.md)
 
+## VIO 减负与本机调试
+
+a09/b04 是 f04 组合航线的可选配置。关闭 Viewer 的 a09 在本机 SITL 的去程、掉头和返航中，VIO 平均 CPU 降 **16.9%**，常驻内存中位数从 **1,213 降至 900 MiB**，PX4 水平视觉融合从 **18.64 升至 19.80 Hz**。默认验收配置仍为 a07/b04。
+
+[准备 a09、无头／Viewer 启动、终端位置与阶段监视](experiments/hpad_joint_20261123/relaunch_sitl_20261130/vio_light/README.md) · [负载统计与通过／失败轮次](docs/verification/f04_20261216_vio_light/README.md)
+
 ## 离线测试与回放
 
 在 Linux 或 WSL 的仓库根目录运行。离线源码测试使用 Python、NumPy 和 OpenCV；复算 PX4 日志还需 pyulog。安装与版本说明见[运行手册](docs/OPERATIONS.md)。

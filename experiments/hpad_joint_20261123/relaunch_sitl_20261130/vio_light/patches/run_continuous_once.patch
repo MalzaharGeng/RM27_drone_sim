@@ -1,0 +1,81 @@
+--- stage2/run_continuous_once.sh
++++ stage2/run_continuous_once.sh
+@@ -1,9 +1,13 @@
+ #!/usr/bin/env bash
+-# One operator-equivalent Start after the single writer and SLAM Viewer are live.
++# One operator-equivalent Start after the writer and fresh stereo tracking are live.
+ set -euo pipefail
+ base=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
+ cd "$base"
+ [[ $# -ge 1 && $# -le 3 && "${2:-full}" =~ ^(full|single_tag|nested_tag|full_nested_tag)$ ]]
++[[ "${RM27_VIO_DEBUG_VIEWER:-0}" =~ ^[01]$ ]] || {
++    echo "RM27_VIO_DEBUG_VIEWER must be 0 or 1" >&2
++    exit 2
++}
+ mode=stage1
+ if [[ "${3:-}" == --check ]]; then
+     [[ "$1" =~ ^direct_f04_continuous_dry_[a-z0-9_]+$ ]]
+@@ -17,27 +21,58 @@
+ test ! -e "$d"
+ flock -n ../outbound_sitl/.lock -c true
+ (
+-    for _ in {1..230}; do
++    ready_sample() {
++        local wall sample now
++        [[ -s "$d/vio_stereo_ready.txt" ]] || return 1
++        read -r wall sample < "$d/vio_stereo_ready.txt" || return 1
++        [[ "$wall" =~ ^[1-9][0-9]{14,15}$ && "$sample" =~ ^[1-9][0-9]{14,15}$ ]] || return 1
++        now=$(date +%s%6N)
++        (( sample <= wall && wall <= now && now - wall <= 300000 && now - sample <= 300000 )) || return 1
++        (set -C; printf '%s %s %s\n' "$wall" "$sample" "$now" > "$d/start_stereo_readiness.txt")
++    }
++    for _ in {1..460}; do
+         if { [[ "$mode" == stage1 && -f "$d/flight_pid.txt" ]] ||
+              [[ "$mode" == stage1_check && -s "$d/board_camera_ready" && -f "$d/timeline.jsonl" ]]; } &&
+-           xwininfo -root -tree 2>/dev/null |
+-           grep -F '"ORB-SLAM3: Current Frame"' >"$d/viewer_window.txt"; then
++           ready_sample; then
+             [[ ! -e "$d/start.request" && ! -e "$d/start.accepted" ]]
+             (set -C; printf '%s\n' "$1" >"$d/start.ready")
+             mv -T --no-clobber "$d/start.ready" "$d/start.request"
+             exit 0
+         fi
+         test ! -f "$d/launcher_exit_status.txt" || exit 1
+-        sleep .5
++        sleep .25
+     done
+     exit 1
+ ) &
+ observer=$!
++viewer_observer=
++if [[ "${RM27_VIO_DEBUG_VIEWER:-0}" == 1 ]]; then
++    # Trace only: the separate stereo observer sends Start. Viewer is never a
++    # condition for issuing or accepting a flight command.
++    (
++        for _ in {1..230}; do
++            if [[ -d "$d" ]] && windows=$(xwininfo -root -tree 2>/dev/null) &&
++               current=$(grep -F '"ORB-SLAM3: Current Frame"' <<< "$windows"); then
++                printf '%s\n' "$current" > "$d/viewer_window.txt"
++                exit 0
++            fi
++            [[ ! -f "$d/launcher_exit_status.txt" ]] || exit 1
++            sleep .5
++        done
++        exit 1
++    ) &
++    viewer_observer=$!
++fi
+ rc=0
+ bash "$base/stage2/continuous_launch.sh" "$1" "$mode" "${2:-full}" || rc=$?
+ if test -d "$d"; then printf '%s\n' "$rc" >"$d/launcher_exit_status.txt"; fi
+ obs_rc=0
+ wait "$observer" || obs_rc=$?
+-if test -d "$d"; then printf '%s\n' "$obs_rc" >"$d/start_viewer_observer_exit_status.txt"; fi
++if test -d "$d"; then printf '%s\n' "$obs_rc" >"$d/start_stereo_observer_exit_status.txt"; fi
++if [[ -n "$viewer_observer" ]]; then
++    # A failed early launch may have produced no run directory.
++    if [[ ! -d "$d" ]]; then kill "$viewer_observer" 2>/dev/null || true; fi
++    wait "$viewer_observer" || true
++fi
+ flock -n ../outbound_sitl/.lock -c true
+ exit "$rc"

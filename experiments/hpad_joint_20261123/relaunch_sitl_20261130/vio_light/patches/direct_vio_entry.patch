@@ -1,0 +1,21 @@
+--- direct_vio_entry.sh
++++ direct_vio_entry.sh
+@@ -18,12 +18,18 @@
+     viewer=true
+ fi
+ echo "Candidate VIO, ORB Viewer=$viewer, DDS local domain $ROS_DOMAIN_ID"
++[[ "$DIRECT_VIO_BIN" == "$here/build/direct_vio_a09/stereo_inertial_sim_node" ]]
+ export LD_PRELOAD="$HAR_KF_LIB"
++export RM27_VIO_READY="$PWD/vio_stereo_ready.txt"
++export RM27_PAIR_TRACE="$PWD/vio_pair_profile.csv" RM27_QUEUE_DROPS="$PWD/vio_queue_drops.csv"
+ export HAR_NATIVE_RX="${HAR_KF_TRACE%/*}/native_stereo_rx.csv"
+ record_args=()
+ if [[ -n "${RM27_DIRECT_RECORD_DIR:-}" ]]; then
+     [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 && "${RM27_VIBA2_RECORD:-0}" == 1 &&
+        "$RM27_DIRECT_RECORD_DIR" == "$PWD/orb_input_recording" && ! -e "$RM27_DIRECT_RECORD_DIR" ]]
++    recorder="$here/build/direct_vio_a09/librecording_worker.so"
++    [[ -r "$recorder" ]]
++    export LD_PRELOAD="$recorder:$LD_PRELOAD"
+     record_args=(-p "record_dir:=$RM27_DIRECT_RECORD_DIR")
+ fi
+ exec "$DIRECT_VIO_BIN" --ros-args "${record_args[@]}" \

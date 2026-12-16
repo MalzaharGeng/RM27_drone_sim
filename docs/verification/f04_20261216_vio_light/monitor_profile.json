@@ -1,0 +1,6 @@
+{
+  "samples": 287,
+  "p50_cpu_ms_per_refresh": 0.129526,
+  "p95_cpu_ms_per_refresh": 0.16145,
+  "scope": "Offline replay of existing viewer02 log increments, grouped by original monotonic seconds. Includes read/parse/format; excludes printing and terminal rendering."
+}

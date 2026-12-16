@@ -1,0 +1,25 @@
+--- InputRecording.cc
++++ InputRecording.cc
+@@ -1,4 +1,6 @@
+ #include "InputRecording.h"
++#include <cerrno>
++#include <sys/resource.h>
+ #include <opencv2/imgcodecs.hpp>
+ #include <cmath>
+ #include <iomanip>
+@@ -81,6 +83,15 @@
+     } catch(const std::exception& e) {Fail(e.what());}
+ }
+ void InputRecording::Write() {
++    // Linux: PRIO_PROCESS with who=0 targets the calling thread. Do not
++    // renice the VIO process or require elevated scheduling privileges.
++    errno=0;
++    const int inherited=getpriority(PRIO_PROCESS,0);
++    const bool lower=errno==0 && (inherited>=5 || setpriority(PRIO_PROCESS,0,5)==0);
++    if(lower)
++        std::clog<<"[Recording] disk writer nice="<<getpriority(PRIO_PROCESS,0)<<std::endl;
++    else
++        std::cerr<<"[Recording] could not lower disk writer priority"<<std::endl;
+     try {
+         for(;;) {
+             Packet p;

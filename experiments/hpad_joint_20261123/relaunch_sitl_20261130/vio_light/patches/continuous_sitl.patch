@@ -1,0 +1,96 @@
+--- stage2/continuous_sitl.sh
++++ stage2/continuous_sitl.sh
+@@ -49,10 +49,11 @@
+ fi
+ if [[ "$operation" =~ ^stage1(_check)?$ ]]; then
+     [[ "${RM27_F04_STAGE1:-0}" == 1 && $(ip -o link show | cut -d: -f2 | xargs) == lo ]]
+-    [[ "${RM27_VIEWER:-0}" == 1 && "${RM27_EXCITATION:-}" == right_low && -z "${RM27_OUTBOUND_PLAN:-}" ]]
++    [[ "${RM27_VIO_DEBUG_VIEWER:-}" =~ ^[01]$ && "${RM27_VIEWER:-}" == "$RM27_VIO_DEBUG_VIEWER" ]]
++    [[ "${RM27_EXCITATION:-}" == right_low && -z "${RM27_OUTBOUND_PLAN:-}" ]]
+     if [[ "$RM27_CONTINUOUS_PROFILE" =~ ^(full|full_nested_tag)$ ]]; then
+-        [[ "${RM27_VIO_BUILD:-}" == a07 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]
+-        sha256sum --status -c "$here/build/direct_vio_a07/inputs.sha256"
++        [[ "${RM27_VIO_BUILD:-}" == a09 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]
++        sha256sum --status -c "$here/build/direct_vio_a09/inputs.sha256"
+     else
+         [[ "${RM27_VIO_BUILD:-}" == a06 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 0 ]]
+     fi
+@@ -79,21 +80,24 @@
+             raise SystemExit("H-pad yaw clearance input changed: "+name)
+ PYCERT
+     sha256sum "$here/stage2/continuous.py" "$here/stage2/continuous_bootstrap_yaw.py" \
++        "$here/stage2/continuous_route40_speed.py" \
+         "$here/stage2/continuous_viba2_geometry.json" "$here/direct_vio_entry.sh" \
+-        "$here/stage2/continuous_sitl.sh" "$here/stage2/continuous_tag.py" \
++        "$here/stage2/continuous_sitl.sh" "$here/stage2/continuous_launch.sh" \
++        "$here/stage2/run_continuous_once.sh" "$here/stage2/continuous_tag.py" \
+         "$here/stage2/continuous_nested_tag.py" "$here/stage2/continuous_down_pose.py" \
+         > "$d/viba2_excitation_control.sha256"
+     if [[ "${RM27_ALL_ROUTES:-0}" == 1 ]]; then
+-        sha256sum "$here/stage2/continuous_all_routes.py" "$here/stage2/continuous_route40_speed.py" \
++        sha256sum "$here/stage2/continuous_all_routes.py" \
+             "$here/stage2/continuous_all_routes_survey.py" "$here/stage2/continuous_all_routes_geometry.json" \
+             >> "$d/viba2_excitation_control.sha256"
+         cp "$here/stage2/continuous_all_routes_geometry.json" "$d/"
+     fi
+     printf '%s\n' "${RM27_VIBA2_RECORD:-0}" >"$d/viba2_record_mode.txt"
+ fi
++printf '%s\n' "$RM27_VIO_DEBUG_VIEWER" >"$d/vio_viewer_mode.txt"
+ source "$root/env.sh"
+ if [[ "${2:-observe}" =~ ^(bootstrap|gcs|attitude_check|candidate_check|short|outbound|stage1_check|stage1)$ ]]; then
+-    texture="$here/evidence/arena_texture_tuned_f04"
++    texture="$(realpath "$here/evidence/arena_texture_tuned_f04")"
+     [[ -s "$texture/rmuc_2027/model.sdf" && -s "$texture/texture_manifest.json" ]]
+     export GZ_SIM_RESOURCE_PATH="$texture:$GZ_SIM_RESOURCE_PATH"
+     printf '%s\n' "$GZ_SIM_RESOURCE_PATH" > "$d/gz_resource_path.txt"
+@@ -116,16 +120,19 @@
+     cp "$here/stage1_scene.sha256" "$d/"
+     cmp "$d/gz_resource_path.txt" "$here/evidence/direct_f04_outbound_20261202_opt01/gz_resource_path.txt"
+     ip -o addr show > "$d/network_interfaces.txt"
++    # Read the unchanged a06 stage-one inputs here, and emit their canonical path labels.
++    origin="$exp/relaunch_sitl_20261130"
+     sha256sum "$here"/sitl_f04_flight.py "$here"/f04_{cruise3,fusion_edge,board_anchor,board_feedback}.py \
+-        "$here"/check_direct_preflight.sh "$here"/run_f04_stage1.sh "$here"/stage1_prelaunch.py >"$d/stage1_control.sha256"
++        "$here"/check_direct_preflight.sh "$here"/run_f04_stage1.sh "$here"/stage1_prelaunch.py | sed "s|  $here/|  $origin/|" >"$d/stage1_control.sha256"
+     python3 -B "$here/stage1_prelaunch.py" "$d" "$operation"
+     # Keep the frozen a06 stage-one baseline checks above. The Flight
+     # adapter also needs an independent dry proof for the selected build.
+     if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
+         [[ "$RM27_GUARDED_DRY_PROOF" =~ ^direct_f04_continuous_dry_[a-z0-9_]+$ ]]
+         guarded_proof="$here/evidence/$RM27_GUARDED_DRY_PROOF"
+-        cmp "$here/build/direct_vio_a07/inputs.sha256" "$guarded_proof/vio_build.sha256"
++        cmp "$here/build/direct_vio_a09/inputs.sha256" "$guarded_proof/vio_build.sha256"
+         cmp "$d/stage1_control.sha256" "$guarded_proof/stage1_control.sha256"
++        cmp "$d/vio_viewer_mode.txt" "$guarded_proof/vio_viewer_mode.txt"
+         cmp "$d/f04.sha256" "$guarded_proof/f04.sha256"
+         test -f "$guarded_proof/vio_continuity.jsonl"
+         python3 -B - "$guarded_proof/flight_audit.json" <<'PYPROOF'
+@@ -136,7 +143,7 @@
+ if (proof["verdict"] != "PASS" or
+         not all(proof["checks"].get(k) is True for k in
+                 ("exactly_one_start", "disarmed", "all_motors_zero", "mode_acquired_then_released"))):
+-    raise SystemExit("a07 requires its matching independent disarmed flight audit")
++    raise SystemExit("a09 requires its matching independent disarmed flight audit")
+ PYPROOF
+         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+             tof_proof_input="$here/stage2/continuous_tof_observe.py"
+@@ -151,7 +158,8 @@
+             python3 -B -c 'import json,sys; sys.exit(json.load(open(sys.argv[1]))["checks"].get("tof_preflight") is not True)' \
+                 "$guarded_proof/flight_audit.json"
+         fi
+-        proof_inputs=("$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256")
++        proof_inputs=("$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256"
++                      "$guarded_proof/vio_viewer_mode.txt")
+         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+             proof_inputs+=("$guarded_proof/vio_orb_local_ba_build.sha256")
+         fi
+@@ -166,7 +174,8 @@
+ git -C "$root" rev-parse HEAD > "$d/git_head.txt"
+ printf '%q ' "RM27_ALL_ROUTES=${RM27_ALL_ROUTES:-0}" "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
+     "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" "RM27_VIBA2_EXCITATION=${RM27_VIBA2_EXCITATION:-0}" \
+-    "RM27_VIBA2_RECORD=${RM27_VIBA2_RECORD:-0}" >"$d/launch_command.txt"
++    "RM27_VIBA2_RECORD=${RM27_VIBA2_RECORD:-0}" \
++    "RM27_VIO_DEBUG_VIEWER=$RM27_VIO_DEBUG_VIEWER" >"$d/launch_command.txt"
+ if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
+     printf '%q ' "RM27_GUARDED_DRY_PROOF=$RM27_GUARDED_DRY_PROOF" >>"$d/launch_command.txt"
+ fi

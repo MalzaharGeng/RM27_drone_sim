@@ -1,0 +1,7 @@
+rgb8 exact, including padded input
+rgb8 single 960x720 eye in warm cache P50/P95 us old 1615.66/5797.55 new 285.301/407.232
+bgr8 exact, including padded input
+bgr8 single 960x720 eye in warm cache P50/P95 us old 1495.03/1654.8 new 283.237/317.863
+rgba8 exact, including padded input
+bgra8 exact, including padded input
+mono8 exact, including padded input

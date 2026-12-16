@@ -1,0 +1,305 @@
+--- stereo_inertial_sim_node.cpp
++++ stereo_inertial_sim_node.cpp
+@@ -84,7 +84,7 @@
+ 
+ namespace
+ {
+-cv::Mat imageToMat(const sensor_msgs::msg::Image & msg)
++cv::Mat imageToGray(const sensor_msgs::msg::Image & msg)
+ {
+   int type;
+   if (msg.encoding == "mono8") {
+@@ -99,9 +99,14 @@
+ 
+   cv::Mat wrapped(msg.height, msg.width, type,
+                   const_cast<unsigned char *>(msg.data.data()), msg.step);
+-  cv::Mat out = wrapped.clone();
++  if (type == CV_8UC1) return wrapped.clone();
++  cv::Mat out;
+   if (type == CV_8UC4) {
+-    cv::cvtColor(out, out, cv::COLOR_BGRA2BGR);
++    // Preserve the original two conversion steps and color coefficients.
++    cv::cvtColor(wrapped, out, cv::COLOR_BGRA2BGR);
++    cv::cvtColor(out, out, cv::COLOR_RGB2GRAY);
++  } else {
++    cv::cvtColor(wrapped, out, cv::COLOR_RGB2GRAY);
+   }
+   return out;
+ }
+@@ -158,6 +163,10 @@
+     offset_window_s_ = declare_parameter<double>("offset_window_seconds", 2.0);
+     require_imu_ = declare_parameter<bool>("require_imu", true);
+     record_dir_ = declare_parameter<std::string>("record_dir", "");
++    if (const char *path = std::getenv("RM27_VIO_READY")) {
++      ready_path_ = path;
++      ready_tmp_ = ready_path_ + ".tmp";
++    }
+     latency_csv_ = declare_parameter<std::string>("latency_csv", "");
+     trace_csv_ = declare_parameter<std::string>("trace_csv", "");
+     // [PHASE7-DIAG] Runtime switch for the phase5 observation path.
+@@ -206,6 +215,13 @@
+       }
+     }
+ 
++
++    if (const char *path = std::getenv("RM27_PAIR_TRACE")) {
++      pair_profile_.open(path);
++      if (!pair_profile_) throw std::runtime_error("cannot open pair trace");
++      pair_profile_ << "src_sim_us,arrival_wall_us,arrival_mono_us,gray_start_mono_us,gray_end_mono_us,"
++                       "imu_ready_mono_us,track_start_mono_us,track_end_mono_us,reason\n";
++    }
+     const auto px4_cfg = ORB_SLAM3::px4::Config::Load(px4_config_);
+     bridge_ = std::make_unique<ORB_SLAM3::px4::Bridge>(px4_cfg);
+ 
+@@ -241,7 +257,9 @@
+     }
+     RCLCPP_INFO(get_logger(), "ORB_SLAM3 IMU_STEREO ready");
+ 
+-    image_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive);
++    // TrackStereo is serialized on this group. Keep it off the shared
++    // IMU/clock executor without changing pairing or queue/drop policy.
++    image_group_ = create_callback_group(rclcpp::CallbackGroupType::MutuallyExclusive, false);
+     // IMU/时钟必须保持消息顺序：Reentrant 组会让两条相邻消息并发处理，
+     // 后一条先拿到锁时时间戳会「倒退 4ms」，SensorClock 会把整个 epoch 重置，
+     // 已发布过 EV 的飞行中还会触发 requires_disarm 的锁存故障。
+@@ -265,6 +283,11 @@
+       native_rx_trace_.open(path);
+       if (!native_rx_trace_) throw std::runtime_error("Cannot open native stereo RX trace");
+       native_rx_trace_ << "eye,source_sim_us,callback_wall_us,queued_wall_us\n";
++    }
++    if (const char *path=std::getenv("RM27_QUEUE_DROPS")) {
++      queue_drops_.open(path);
++      if (!queue_drops_) throw std::runtime_error("cannot open queue drops trace");
++      queue_drops_ << "src_sim_us,eye,reason\n";
+     }
+     auto image_input = [this](bool left, const gz::msgs::Image &m) {
+       const auto rx=ORB_SLAM3::px4::SystemMicros();
+@@ -290,7 +313,10 @@
+                          << msg->header.stamp.sec*1000000LL+msg->header.stamp.nanosec/1000 << ','
+                          << rx << ',' << ORB_SLAM3::px4::SystemMicros() << '\n';
+       queue.push_back(std::move(msg));
+-      while(queue.size()>3) queue.pop_front();
++      while(queue.size()>3) {
++        log_queue_drop(*queue.front(),left,"native_queue_full");
++        queue.pop_front();
++      }
+     };
+     const std::string root = "/world/rm27_world/model/Drone-Harrier/link/";
+     if (!native_clock_->Subscribe(root+"base_link/sensor/imu_sensor/imu",
+@@ -356,8 +382,12 @@
+           }
+         }
+         if (matches>1) {
+-          while (!l.empty() && stampSeconds(l.front()->header.stamp)<latest) l.pop_front();
+-          while (!r.empty() && stampSeconds(r.front()->header.stamp)<latest) r.pop_front();
++          while (!l.empty() && stampSeconds(l.front()->header.stamp)<latest) {
++            log_queue_drop(*l.front(),true,"coalesce_after_ba2"); l.pop_front();
++          }
++          while (!r.empty() && stampSeconds(r.front()->header.stamp)<latest) {
++            log_queue_drop(*r.front(),false,"coalesce_after_ba2"); r.pop_front();
++          }
+           fresh_stereo_skipped_+=matches-1;
+           RCLCPP_INFO_THROTTLE(get_logger(), *get_clock(), 2000,
+             "[FRESH_STEREO] complete_pairs_skipped=%lu", static_cast<unsigned long>(fresh_stereo_skipped_));
+@@ -456,7 +486,25 @@
+     }
+   }
+ 
++  rclcpp::CallbackGroup::SharedPtr imageGroup() const { return image_group_; }
++
+ private:
++  // Operational readiness only; the flight controller still independently
++  // checks its sensors and PX4 before requesting a change of mode.
++  void reportVisualReady(uint64_t sample_us, const Eigen::Vector3f &p,
++                         const Eigen::Quaternionf &q)
++  {
++    if (ready_path_.empty() || !p.allFinite() || !q.coeffs().allFinite()) return;
++    const auto now = ORB_SLAM3::px4::SystemMicros();
++    if (!sample_us || sample_us > now || now - sample_us > 150000 ||
++        (last_ready_wall_ && now >= last_ready_wall_ && now - last_ready_wall_ < 100000)) return;
++    std::ofstream marker(ready_tmp_, std::ios::trunc);
++    marker << now << ' ' << sample_us << '\n';
++    marker.close();
++    if (!marker || std::rename(ready_tmp_.c_str(), ready_path_.c_str()) != 0)
++      throw std::runtime_error("cannot publish fresh stereo readiness");
++    last_ready_wall_ = now;
++  }
+   struct ImuSample
+   {
+     double t;
+@@ -902,6 +950,14 @@
+     return false;
+   }
+ 
++  void log_queue_drop(const sensor_msgs::msg::Image &image,bool left,const char *reason) {
++    if (!queue_drops_.is_open()) return;
++    const auto &s=image.header.stamp;
++    std::lock_guard<std::mutex> lock(queue_drop_mutex_);
++    queue_drops_ << s.sec*1000000LL+s.nanosec/1000 << ',' << (left?"left":"right")
++                 << ',' << reason << '\n';
++  }
++
+   void onImage(bool left, const sensor_msgs::msg::Image::ConstSharedPtr & m,
+                const rclcpp::MessageInfo &info)
+   {
+@@ -975,11 +1031,22 @@
+   {
+     ++n_pairs_;
+     fresh_stereo_mature_=false;
++    const auto arrival_mono = ORB_SLAM3::px4::SteadyMicros();
++    const auto arrival_wall = ORB_SLAM3::px4::SystemMicros();
++    uint64_t gray_start = 0;
++    const auto source_us = l_msg->header.stamp.sec*1000000LL + l_msg->header.stamp.nanosec/1000;
++    const auto record_pair = [&](const char *reason, uint64_t gray_end=0, uint64_t imu_end=0,
++                                 uint64_t track_start=0,uint64_t track_end=0) {
++      if (pair_profile_) pair_profile_ << source_us << ',' << arrival_wall << ',' << arrival_mono
++          << ',' << gray_start << ',' << gray_end << ',' << imu_end << ',' << track_start
++          << ',' << track_end << ',' << reason << '\n';
++    };
+ 
+     if (l_msg->width != r_msg->width || l_msg->height != r_msg->height) {
+       RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000,
+         "左右目尺寸不一致 %ux%u vs %ux%u",
+         l_msg->width, l_msg->height, r_msg->width, r_msg->height);
++      record_pair("size");
+       return;
+     }
+ 
+@@ -990,6 +1057,7 @@
+     const double tr = tl;
+     if (tl <= 0.0) {
+       ++n_zero_stamp_;
++      record_pair("zero_stamp");
+       return;
+     }
+ 
+@@ -1025,6 +1093,7 @@
+                             offset_us_, epoch);
+     if (!ready) {
+       ++n_clock_reject_;
++      record_pair("clock_not_ready");
+       return;
+     }
+ 
+@@ -1046,34 +1115,35 @@
+       slam_->ResetActiveMap();
+       std::lock_guard<std::mutex> lock(imu_mutex_);
+       imu_buf_.clear();
++      record_pair("clock_reset");
+       return;
+     }
+ 
+     if (tl <= last_slam_t_) {
+       ++n_time_regress_;
++      record_pair("time_regress");
+       return;
+     }
+ 
+     // [FIX3] 图像转换/灰度化必须在消费 imu_buf_ 之前完成。
+     // FIX2 正好相反：先 pop 样本、后 imageToMat()，转换失败时样本
+     // 既没交给算法也没留在缓存（跳过图像却清空了积分所需样本）。
++    gray_start=ORB_SLAM3::px4::SteadyMicros();
+     cv::Mat im_left;
+     cv::Mat im_right;
+     try {
+-      im_left = imageToMat(*l_msg);
+-      im_right = imageToMat(*r_msg);
++      im_left = imageToGray(*l_msg);
++      im_right = imageToGray(*r_msg);
+     } catch (const std::exception & e) {
+       RCLCPP_WARN_THROTTLE(get_logger(), *get_clock(), 3000, "图像转换失败: %s", e.what());
++      record_pair("image_convert");
+       return;
+     }
+ 
+     // 统一转灰度后再交给 TrackStereo：InputRecording 只接受 CV_8UC1，
+     // 而 Tracking::GrabImageStereo 在 Camera.RGB:1 下本来就会做等价的
+     // COLOR_RGB2GRAY，所以算法输入不变。
+-    if (im_left.channels() == 3) {
+-      cv::cvtColor(im_left, im_left, cv::COLOR_RGB2GRAY);
+-      cv::cvtColor(im_right, im_right, cv::COLOR_RGB2GRAY);
+-    }
++    const auto gray_done = ORB_SLAM3::px4::SteadyMicros();
+ 
+     // [FIX3] 覆盖屏障：按「本帧区间是否被 IMU 时间覆盖」判定，而不是样本数量。
+     // ORB_SLAM3 Tracking::PreintegrateIMU() 的契约（Tracking.cc:1557-1596）：
+@@ -1093,8 +1163,10 @@
+           tl, static_cast<int>(cov_front_), static_cast<int>(cov_back_), cov_n_,
+           n_no_imu_);
+       }
++      record_pair("imu_coverage",gray_done,ORB_SLAM3::px4::SteadyMicros());
+       return;
+     }
++    const auto imu_ready=ORB_SLAM3::px4::SteadyMicros();
+ 
+     std::vector<ORB_SLAM3::IMU::Point> v_imu;
+     {
+@@ -1119,6 +1191,7 @@
+     const uint64_t rx_wall_us = ORB_SLAM3::px4::SystemMicros();
+     const uint64_t track_start_us = rx_mono_us;
+     const Sophus::SE3f Tcw = slam_->TrackStereo(im_left, im_right, tl, v_imu);
++    record_pair("track",gray_done,imu_ready,track_start_us,ORB_SLAM3::px4::SteadyMicros());
+     last_slam_t_ = tl;
+ 
+     const int state = slam_->GetTrackingState();
+@@ -1229,6 +1302,8 @@
+     bridge_->Submit(nav, static_cast<uint64_t>(epoch_us), epoch,
+                     makeSubmitMeta(nav, Tcw, v_imu, tl));
+ 
++    if (nav.valid) reportVisualReady(static_cast<uint64_t>(epoch_us), p, q);
++
+     if (n_ok_ % 30 == 0) {
+       RCLCPP_INFO(get_logger(),
+         "tracking OK #%d t=(%.2f, %.2f, %.2f) imu=%zu nav(valid=%d init=%d ba2=%d vel=%d)",
+@@ -1380,7 +1455,8 @@
+   std::string left_topic_, right_topic_, imu_topic_, clock_topic_;
+   std::string pose_topic_, state_topic_;
+   std::ofstream native_rx_trace_;
+-  std::string record_dir_, latency_csv_, trace_csv_;
++  std::string record_dir_, latency_csv_, trace_csv_, ready_path_, ready_tmp_;
++  uint64_t last_ready_wall_{0};
+   std::unique_ptr<TimeTrace> trace_;
+   bool use_viewer_{false};
+   bool sim_nav_guard_{false};
+@@ -1398,7 +1474,8 @@
+   std::unique_ptr<ORB_SLAM3::System> slam_;
+   std::unique_ptr<ORB_SLAM3::px4::Bridge> bridge_;
+   std::shared_ptr<ORB_SLAM3::InputRecording> recording_;
+-  std::ofstream latency_;
++  std::ofstream latency_, pair_profile_, queue_drops_;
++  std::mutex queue_drop_mutex_;
+   ORB_SLAM3::px4::SensorClock sensor_clock_;
+ 
+   rclcpp::CallbackGroup::SharedPtr image_group_, imu_group_, clock_group_;
+@@ -1490,7 +1567,30 @@
+     // 长任务可能占满线程池。只改并发度，不动 callback group 与消息顺序。
+     rclcpp::executors::MultiThreadedExecutor executor(rclcpp::ExecutorOptions(), 8);
+     executor.add_node(node);
+-    executor.spin();
++    rclcpp::executors::SingleThreadedExecutor images;
++    images.add_callback_group(node->imageGroup(), node->get_node_base_interface());
++    // spin_once() avoids a cancel-before-spin race during early shutdown.
++    std::atomic<bool> stop_images{false};
++    std::exception_ptr image_error;
++    std::thread image_worker([&] {
++      try {
++        while (!stop_images.load() && rclcpp::ok())
++          images.spin_once(std::chrono::milliseconds(20));
++      } catch (...) {
++        image_error = std::current_exception();
++        rclcpp::shutdown();
++      }
++    });
++    try {
++      executor.spin();
++    } catch (...) {
++      stop_images = true;
++      image_worker.join();
++      throw;
++    }
++    stop_images = true;
++    image_worker.join();
++    if (image_error) std::rethrow_exception(image_error);
+   } catch (const std::exception & e) {
+     std::fprintf(stderr, "stereo_inertial_sim_node: %s\n", e.what());
+     rclcpp::shutdown();

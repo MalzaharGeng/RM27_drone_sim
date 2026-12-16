@@ -1,0 +1,102 @@
+{
+  "vio": {
+    "track": {
+      "n": 166,
+      "p50": 13.563,
+      "p95": 14.847,
+      "max": 16.466
+    },
+    "pair_read": {
+      "n": 166,
+      "p50": 9.604,
+      "p95": 10.571,
+      "max": 64.828
+    },
+    "processed_frames": 869,
+    "valid_ba2_in_window": 145,
+    "window_frames": 166,
+    "valid_ba2_hz": 26.115,
+    "ba2_max_gap_ms": 701.262,
+    "ba2_trigger_source_s": 36.072,
+    "ba2_bias_m_s2": 0.010671166703104973,
+    "cpu_s": 40.3,
+    "peak_rss_kib": 592040,
+    "recorded_frames": 0,
+    "writer_nice_5": false
+  },
+  "vio_tag": {
+    "track": {
+      "n": 166,
+      "p50": 13.845,
+      "p95": 15.939,
+      "max": 18.515
+    },
+    "pair_read": {
+      "n": 166,
+      "p50": 8.466,
+      "p95": 9.18,
+      "max": 13.05
+    },
+    "processed_frames": 869,
+    "valid_ba2_in_window": 166,
+    "window_frames": 166,
+    "valid_ba2_hz": 30.193,
+    "ba2_max_gap_ms": 40.834,
+    "ba2_trigger_source_s": 35.244,
+    "ba2_bias_m_s2": 0.010998876765370369,
+    "cpu_s": 49.48,
+    "peak_rss_kib": 605348,
+    "recorded_frames": 0,
+    "writer_nice_5": false
+  },
+  "vio_tag_record_priority0": {
+    "track": {
+      "n": 166,
+      "p50": 14.274,
+      "p95": 22.451,
+      "max": 24.922
+    },
+    "pair_read": {
+      "n": 166,
+      "p50": 8.303,
+      "p95": 9.061,
+      "max": 11.733
+    },
+    "processed_frames": 869,
+    "valid_ba2_in_window": 166,
+    "window_frames": 166,
+    "valid_ba2_hz": 30.198,
+    "ba2_max_gap_ms": 42.218,
+    "ba2_trigger_source_s": 35.112,
+    "ba2_bias_m_s2": 0.01073562353849411,
+    "cpu_s": 67.88,
+    "peak_rss_kib": 607696,
+    "recorded_frames": 869,
+    "writer_nice_5": false
+  },
+  "vio_tag_record_priority5": {
+    "track": {
+      "n": 166,
+      "p50": 14.101,
+      "p95": 21.4,
+      "max": 22.851
+    },
+    "pair_read": {
+      "n": 166,
+      "p50": 8.089,
+      "p95": 8.707,
+      "max": 9.853
+    },
+    "processed_frames": 869,
+    "valid_ba2_in_window": 166,
+    "window_frames": 166,
+    "valid_ba2_hz": 30.219,
+    "ba2_max_gap_ms": 41.018,
+    "ba2_trigger_source_s": 34.98,
+    "ba2_bias_m_s2": 0.010949209332466125,
+    "cpu_s": 66.51,
+    "peak_rss_kib": 620480,
+    "recorded_frames": 869,
+    "writer_nice_5": true
+  }
+}
