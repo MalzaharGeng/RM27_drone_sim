@@ -1,0 +1,66 @@
+--- stereo_slam_node.cpp
++++ stereo_slam_node.cpp
+@@ -1,5 +1,8 @@
+ #include <gz/transport/Node.hh>
+ #include <gz/msgs/image.pb.h>
++#include <atomic>
++#include <cstdint>
++#include <filesystem>
+ #include <deque>
+ #include <mutex>
+ // RM27 仿真：双目 ORB_SLAM3 节点
+@@ -91,6 +94,18 @@
+     sync_tol_ = declare_parameter<double>("sync_tolerance", 0.05);
+     // 非空时把最初几对图像存成 PNG，用于确认相机到底拍到了什么
+     dump_dir_ = declare_parameter<std::string>("dump_dir", "");
++    const int hz = declare_parameter<int>("post_handoff_hz", 0);
++    if (hz != 0 && hz != 5) throw std::runtime_error("post_handoff_hz must be 0 or 5");
++    if (hz) {
++      const auto marker = std::filesystem::current_path() / "bootstrap_stereo_position_ready";
++      phase_timer_ = create_wall_timer(std::chrono::milliseconds(100), [this, marker, hz]() {
++        std::error_code error;
++        if (!std::filesystem::is_regular_file(marker, error)) return;
++        post_handoff_bucket_ns_.store(1'000'000'000LL / hz, std::memory_order_relaxed);
++        phase_timer_->cancel();
++        RCLCPP_INFO(get_logger(), "[BOOTSTRAP_RATE] position confirmed: %d Hz after handoff", hz);
++      });
++    }
+ 
+     RCLCPP_INFO(get_logger(), "vocab: %s", vocab_file_.c_str());
+     RCLCPP_INFO(get_logger(), "settings: %s", settings_file_.c_str());
+@@ -107,6 +122,23 @@
+     const auto input = [this](bool left,const gz::msgs::Image &m) {
+       if (!m.has_header() || !m.header().has_stamp() || m.width()!=960 || m.height()!=720 ||
+           m.step()!=2880 || m.data().size()!=m.step()*m.height()) return;
++      const auto &t=m.header().stamp();
++      const auto ns=std::int64_t{t.sec()} * 1'000'000'000LL + t.nsec();
++      const auto interval=post_handoff_bucket_ns_.load(std::memory_order_relaxed);
++      if (interval && ns>0) {
++        std::lock_guard<std::mutex> lock(rate_mutex_);
++        const auto bucket=ns/interval;
++        // Keep two bins to tolerate the two eye callbacks arriving around
++        // a bin edge. Do not select an exposure independently for each eye.
++        const auto i=static_cast<std::size_t>(bucket%2);
++        if (bucket<last_rate_bucket_-1) return;
++        if (bucket>last_rate_bucket_) last_rate_bucket_=bucket;
++        if (rate_bins_[i]!=bucket) {
++          rate_bins_[i]=bucket;
++          rate_exposure_ns_[i]=ns;
++        }
++        if (ns!=rate_exposure_ns_[i]) return;
++      }
+       auto image=std::make_shared<sensor_msgs::msg::Image>();
+       image->header.stamp.sec=m.header().stamp().sec();
+       image->header.stamp.nanosec=m.header().stamp().nsec();
+@@ -165,7 +197,10 @@
+   std::mutex native_mutex_;
+   std::deque<sensor_msgs::msg::Image::ConstSharedPtr> native_left_, native_right_;
+   std::unique_ptr<gz::transport::Node> gz_;
+-  rclcpp::TimerBase::SharedPtr native_timer_;
++  rclcpp::TimerBase::SharedPtr native_timer_, phase_timer_;
++  std::atomic<std::int64_t> post_handoff_bucket_ns_{0};
++  std::mutex rate_mutex_;
++  std::int64_t last_rate_bucket_{-1}, rate_bins_[2]{-1,-1}, rate_exposure_ns_[2]{};
+   double stamp(const builtin_interfaces::msg::Time & t) const
+   {
+     return static_cast<double>(t.sec) + 1e-9 * static_cast<double>(t.nanosec);

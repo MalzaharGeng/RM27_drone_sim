@@ -1,0 +1,1066 @@
+{
+  "verdict": "PASS",
+  "run": "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_vio_bootstrap_rate_frozen/evidence/direct_f04_continuous_live_bootstrap5_ab03",
+  "first_failure": null,
+  "profile": "full_nested_tag",
+  "tof_height_aid": {
+    "relaunch_applied_frames": 135,
+    "hpad_applied_frames": 18,
+    "verified_both_stages": true
+  },
+  "viewer": false,
+  "start_count": 1,
+  "phases": {
+    "PREFLIGHT": {
+      "event": "stage",
+      "phase": "PREFLIGHT",
+      "mono_s": 505.8549676,
+      "wall_us": 1797682132987747,
+      "sim_s": 11.892
+    },
+    "ACQUIRE": {
+      "event": "stage",
+      "phase": "ACQUIRE",
+      "mono_s": 510.260750174,
+      "wall_us": 1797682137393530,
+      "sim_s": 14.88,
+      "nav": 4
+    },
+    "ARMING": {
+      "event": "stage",
+      "phase": "ARMING",
+      "mono_s": 513.282557742,
+      "wall_us": 1797682140415338,
+      "sim_s": 16.908
+    },
+    "CLIMB": {
+      "event": "stage",
+      "phase": "CLIMB",
+      "mono_s": 513.332135458,
+      "wall_us": 1797682140464916,
+      "sim_s": 16.94,
+      "nav": 14
+    },
+    "SHIFT_RIGHT": {
+      "event": "stage",
+      "phase": "SHIFT_RIGHT",
+      "mono_s": 517.221778951,
+      "wall_us": 1797682144354559,
+      "sim_s": 19.632
+    },
+    "EXCITE": {
+      "event": "stage",
+      "phase": "EXCITE",
+      "mono_s": 519.701731112,
+      "wall_us": 1797682146834511,
+      "sim_s": 21.344
+    },
+    "SETTLE": {
+      "event": "stage",
+      "phase": "SETTLE",
+      "mono_s": 537.619360981,
+      "wall_us": 1797682164752141,
+      "sim_s": 33.18
+    },
+    "POSITION_REQUEST": {
+      "event": "stage",
+      "phase": "POSITION_REQUEST",
+      "mono_s": 542.921605162,
+      "wall_us": 1797682170054386,
+      "sim_s": 36.644,
+      "position": [
+        -0.49639007449150085,
+        0.0758199691772461,
+        -0.36782321333885193
+      ],
+      "yaw": 1.5890367031097412
+    },
+    "HPAD_HOLD": {
+      "event": "stage",
+      "phase": "HPAD_HOLD",
+      "mono_s": 543.58785807,
+      "wall_us": 1797682170720638,
+      "sim_s": 37.1,
+      "position": [
+        -0.49639007449150085,
+        0.0758199691772461,
+        -0.36782321333885193
+      ],
+      "yaw": 1.5890367031097412,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ]
+    },
+    "ROUTE_ENTRY": {
+      "event": "stage",
+      "phase": "ROUTE_ENTRY",
+      "mono_s": 548.198985453,
+      "wall_us": 1797682175331766,
+      "sim_s": 40.32,
+      "actual_enu": [
+        13.136886369946735,
+        6.99961457336802,
+        2.2675208001602196
+      ],
+      "entry": [
+        13.115,
+        6.985,
+        2.39
+      ]
+    },
+    "OUTBOUND": {
+      "event": "stage",
+      "phase": "OUTBOUND",
+      "mono_s": 595.061465477,
+      "wall_us": 1797682222194245,
+      "sim_s": 72.38,
+      "terminal_release": true
+    },
+    "TERMINAL_HOLD": {
+      "event": "stage",
+      "phase": "TERMINAL_HOLD",
+      "mono_s": 594.387482462,
+      "wall_us": 1797682221520262,
+      "sim_s": 71.892,
+      "target": [
+        24.18,
+        7.966702317290552,
+        2.1
+      ]
+    },
+    "BOARD_HOVER": {
+      "event": "stage",
+      "phase": "BOARD_HOVER",
+      "mono_s": 604.116874307,
+      "wall_us": 1797682231249654,
+      "sim_s": 78.748,
+      "target": [
+        0.3727540310537181,
+        11.949588524518946,
+        0.28282736461436353
+      ],
+      "plate_center_enu": [
+        25.524,
+        8.065,
+        1.392
+      ]
+    },
+    "BOARD_RETREAT": {
+      "event": "stage",
+      "phase": "BOARD_RETREAT",
+      "mono_s": 611.240821747,
+      "wall_us": 1797682238373602,
+      "sim_s": 83.78,
+      "target": [
+        24.52,
+        8.065,
+        1.6
+      ]
+    },
+    "LAND": {
+      "event": "stage",
+      "phase": "LAND",
+      "mono_s": 617.356772718,
+      "wall_us": 1797682244489553,
+      "sim_s": 87.848,
+      "site": "f04_cruise3_retreat_column",
+      "enu": [
+        24.52,
+        8.065,
+        1.6
+      ],
+      "actual_enu": [
+        24.508575844987615,
+        8.064277494558858,
+        1.6005146737994114
+      ]
+    },
+    "DISARM": {
+      "event": "stage",
+      "phase": "DISARM",
+      "mono_s": 635.352550501,
+      "wall_us": 1797682262485331,
+      "sim_s": 101.088
+    },
+    "COMPLETE": {
+      "event": "stage",
+      "phase": "COMPLETE",
+      "mono_s": 766.922541786,
+      "wall_us": 1797682394055322,
+      "sim_s": 190.292,
+      "zero_outputs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "BOARD_RELEASE": {
+      "event": "stage",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 636.127663835,
+      "wall_us": 1797682263260444,
+      "sim_s": 101.68
+    },
+    "RECOVER_SAME_MAP": {
+      "event": "stage",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 636.303793146,
+      "wall_us": 1797682263436574,
+      "sim_s": 101.812,
+      "attitude_deg": 2.4227702618461637,
+      "flip": "not_needed"
+    },
+    "RETURN_ACQUIRE": {
+      "event": "stage",
+      "phase": "RETURN_ACQUIRE",
+      "mono_s": 637.973600904,
+      "wall_us": 1797682265106382,
+      "sim_s": 103.04,
+      "ground_ned": [
+        0.3740198612213135,
+        11.473835945129395,
+        1.5301270484924316
+      ],
+      "enu": [
+        24.528015784175228,
+        8.06178077802456,
+        0.34959968289746424
+      ],
+      "pressure_pa": 101320.81355155088,
+      "new_frames": 35,
+      "exposure_span_s": 1.526609,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ],
+      "identity": [
+        "1797682128852062-501719281",
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "RELAUNCH": {
+      "event": "stage",
+      "phase": "RELAUNCH",
+      "mono_s": 639.599862956,
+      "wall_us": 1797682266732643,
+      "sim_s": 104.32,
+      "anchor": [
+        0.3740198612213135,
+        11.473835945129395,
+        1.5301270484924316
+      ],
+      "yaw": 1.5886770486831665
+    },
+    "TURN_HPAD": {
+      "event": "stage",
+      "phase": "TURN_HPAD",
+      "mono_s": 653.327883317,
+      "wall_us": 1797682280460663,
+      "sim_s": 113.86,
+      "relative_height": 1.202129751443863,
+      "pressure_relative_height": 1.2815968461848644,
+      "target_yaw": -1.6433902852173958,
+      "turn_origin_enu": [
+        24.532016083518307,
+        8.06113174958347,
+        1.5517294343413273
+      ],
+      "clearance_enu": [
+        [
+          24.062921769,
+          7.544088013,
+          1.33
+        ],
+        [
+          24.962921768999998,
+          8.444088013,
+          1.87
+        ]
+      ],
+      "hold_ned": [
+        0.37330588698387146,
+        11.477825164794922,
+        0.3279972970485687
+      ]
+    },
+    "RETURN_ROUTE": {
+      "event": "stage",
+      "phase": "RETURN_ROUTE",
+      "mono_s": 680.858231124,
+      "wall_us": 1797682307991011,
+      "sim_s": 132.932,
+      "yaw_error_deg": -0.1255108301180659,
+      "down_camera_drift_m": 0.015852250820994895,
+      "correction_ned": [
+        -0.0030216132854669537,
+        -0.023012193290419536,
+        -0.003708706294851352
+      ]
+    },
+    "TAG_ACQUIRE": {
+      "event": "stage",
+      "phase": "TAG_ACQUIRE",
+      "mono_s": 737.465223886,
+      "wall_us": 1797682364598004,
+      "sim_s": 170.988,
+      "enu": [
+        13.12321714462593,
+        7.001279534227452,
+        3.00070366157243
+      ],
+      "approach_correction_enu": [
+        0.0633966387574788,
+        0.023106814874438136,
+        -0.003708706294851352
+      ],
+      "last_front_exposure_us": 161108000
+    },
+    "TAG_DESCEND": {
+      "event": "stage",
+      "phase": "TAG_DESCEND",
+      "mono_s": 738.627006662,
+      "wall_us": 1797682365759787,
+      "sim_s": 171.812,
+      "centering_error": 0.023703638457680243,
+      "id": 0,
+      "terminal_correction_enu": [
+        0.08055974603963989,
+        0.025108847501382314,
+        0.013697743128350925
+      ],
+      "target_body_enu": [
+        13.116631,
+        7.032968,
+        1.9558063
+      ],
+      "last_front_exposure_us": 161108000,
+      "exposure_us": 171764000
+    },
+    "TAG_FLARE": {
+      "event": "stage",
+      "phase": "TAG_FLARE",
+      "mono_s": 753.538451465,
+      "wall_us": 1797682380671231,
+      "sim_s": 181.476,
+      "exposure_us": 181444000,
+      "enu": [
+        13.115281389269645,
+        7.0347310656579936,
+        2.1897565651478406
+      ],
+      "error_m": 0.0022203264710134937,
+      "height_above_contact": 0.23863070763570104,
+      "pressure_pa": 101298.22508199514,
+      "contact_down_m": -0.059955482111155645,
+      "window": 7
+    },
+    "PAD_CONTACT_WAIT": {
+      "event": "stage",
+      "phase": "PAD_CONTACT_WAIT",
+      "mono_s": 758.24014304,
+      "wall_us": 1797682385372923,
+      "sim_s": 184.516,
+      "fused_height_m": -0.004307933823048726,
+      "vision_height_m": -0.0018734566130038655,
+      "xy_error_m": 0.002090621305755674,
+      "velocity": [
+        0.00016993559256661683,
+        -0.0026043772231787443,
+        -0.001303007360547781
+      ],
+      "locked_xy_ned": [
+        -0.4884429344810367,
+        0.001416165145239111
+      ]
+    },
+    "PAD_DISARM": {
+      "event": "stage",
+      "phase": "PAD_DISARM",
+      "mono_s": 765.022518752,
+      "wall_us": 1797682392155299,
+      "sim_s": 189.004
+    }
+  },
+  "controller_completion": [
+    "board_landed_disarmed_zero",
+    "old_offboard_released",
+    "same_map_new_ground_pose",
+    "fresh_position_offboard_and_arm",
+    "vertical_relaunch_and_hover",
+    "airborne_turn",
+    "front_tag_return_guided",
+    "hpad_approach_reached",
+    "down_tag_centered",
+    "hpad_normal_disarm_zero"
+  ],
+  "commands": [
+    {
+      "event": "request",
+      "phase": "ACQUIRE",
+      "mono_s": 511.707612867,
+      "wall_us": 1797682138840393,
+      "sim_s": 15.852,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 190,
+      "command_wall_us": 1797682138840321,
+      "old_status_us": 1797682138347596,
+      "param1": 1.0,
+      "param2": 6.0
+    },
+    {
+      "event": "ack",
+      "phase": "ACQUIRE",
+      "mono_s": 511.739247671,
+      "wall_us": 1797682138872028,
+      "sim_s": 15.868,
+      "source_us": 1797682138865804,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 190,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "ACQUIRE",
+      "mono_s": 513.282519901,
+      "wall_us": 1797682140415300,
+      "sim_s": 16.908,
+      "action": "ARM",
+      "command": 400,
+      "component": 180,
+      "command_wall_us": 1797682140415154,
+      "old_status_us": 1797682140365971,
+      "param1": 1.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "ARMING",
+      "mono_s": 513.295422463,
+      "wall_us": 1797682140428202,
+      "sim_s": 16.924,
+      "source_us": 1797682140426480,
+      "action": "ARM",
+      "command": 400,
+      "component": 180,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "LAND",
+      "mono_s": 635.352423391,
+      "wall_us": 1797682262485204,
+      "sim_s": 101.088,
+      "action": "DISARM",
+      "command": 400,
+      "component": 173,
+      "command_wall_us": 1797682262485071,
+      "old_status_us": 1797682261835925,
+      "param1": 0.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "DISARM",
+      "mono_s": 635.370480781,
+      "wall_us": 1797682262503261,
+      "sim_s": 101.096,
+      "source_us": 1797682262491105,
+      "action": "DISARM",
+      "command": 400,
+      "component": 173,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 636.135165286,
+      "wall_us": 1797682263267945,
+      "sim_s": 101.684,
+      "action": "RELEASE",
+      "command": 176,
+      "component": 204,
+      "command_wall_us": 1797682263267776,
+      "old_status_us": 1797682263148259,
+      "param1": 1.0,
+      "param2": 2.0
+    },
+    {
+      "event": "ack",
+      "phase": "BOARD_RELEASE",
+      "mono_s": 636.151204064,
+      "wall_us": 1797682263283984,
+      "sim_s": 101.696,
+      "source_us": 1797682263282352,
+      "action": "RELEASE",
+      "command": 176,
+      "component": 204,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "RETURN_ACQUIRE",
+      "mono_s": 639.274135391,
+      "wall_us": 1797682266406915,
+      "sim_s": 104.06,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 178,
+      "command_wall_us": 1797682266406763,
+      "old_status_us": 1797682265799491,
+      "param1": 1.0,
+      "param2": 6.0
+    },
+    {
+      "event": "ack",
+      "phase": "RETURN_ACQUIRE",
+      "mono_s": 639.299593372,
+      "wall_us": 1797682266432373,
+      "sim_s": 104.084,
+      "source_us": 1797682266415661,
+      "action": "OFFBOARD",
+      "command": 176,
+      "component": 178,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "RETURN_ACQUIRE",
+      "mono_s": 639.355656863,
+      "wall_us": 1797682266488437,
+      "sim_s": 104.124,
+      "action": "ARM",
+      "command": 400,
+      "component": 152,
+      "command_wall_us": 1797682266488348,
+      "old_status_us": 1797682266442600,
+      "param1": 1.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "RETURN_ACQUIRE",
+      "mono_s": 639.3672081,
+      "wall_us": 1797682266499988,
+      "sim_s": 104.132,
+      "source_us": 1797682266488013,
+      "action": "ARM",
+      "command": 400,
+      "component": 152,
+      "result": 0
+    },
+    {
+      "event": "request",
+      "phase": "PAD_CONTACT_WAIT",
+      "mono_s": 765.022483064,
+      "wall_us": 1797682392155263,
+      "sim_s": 189.004,
+      "action": "DISARM",
+      "command": 400,
+      "component": 159,
+      "command_wall_us": 1797682392155120,
+      "old_status_us": 1797682391818747,
+      "param1": 0.0,
+      "param2": 0.0
+    },
+    {
+      "event": "ack",
+      "phase": "PAD_DISARM",
+      "mono_s": 765.043710461,
+      "wall_us": 1797682392176490,
+      "sim_s": 189.012,
+      "source_us": 1797682392172296,
+      "action": "DISARM",
+      "command": 400,
+      "component": 159,
+      "result": 0
+    }
+  ],
+  "board_truth_enu": [
+    24.524808772,
+    8.06229947,
+    0.353696072
+  ],
+  "relaunch_truth_enu": [
+    24.524363012,
+    8.061738077,
+    1.560834081
+  ],
+  "tag_flare_truth_enu": [
+    13.11461223,
+    7.034484467,
+    2.18895977
+  ],
+  "final_truth_enu": [
+    13.118504977,
+    7.033828632,
+    1.953779194
+  ],
+  "pad_error_m": 0.0020621535432538488,
+  "disarm_times_sim_s": [
+    101.096,
+    189.012
+  ],
+  "motors_after_each_disarm": [
+    {
+      "frames": 738,
+      "four_zero": 738
+    },
+    {
+      "frames": 367,
+      "four_zero": 367
+    }
+  ],
+  "ulog": {
+    "path": "/home/gengyinghao/drone_sim/experiments/hpad_joint_20261123/relaunch_sitl_vio_bootstrap_rate_frozen/evidence/direct_f04_continuous_live_bootstrap5_ab03/px4/log/2026-12-19/12_08_40.ulg",
+    "sha256": "b3a7bc573b2374ad74973882f70bf36d079aa1d7efb653e3df789e52725f45f4",
+    "dropouts": 0,
+    "coverage_s": [
+      0.7,
+      190.54
+    ],
+    "params": {
+      "FLIP_EN": null,
+      "FLIP_ENTRY_ANG": null,
+      "FLIP_THR_HIGH": null,
+      "FLIP_THR_LOW": null,
+      "FLIP_OUT_DIRECT": null,
+      "EKF2_EV_CTRL": 7,
+      "EKF2_EV_DELAY": 0.0,
+      "EKF2_GPS_CTRL": 0,
+      "COM_RC_IN_MODE": 4,
+      "COM_OBL_RC_ACT": 4,
+      "UXRCE_DDS_DOM_ID": 63
+    },
+    "status_states": [
+      1,
+      4,
+      14
+    ],
+    "arming_states": [
+      1,
+      2
+    ],
+    "armed": true,
+    "commands": [
+      {
+        "timestamp": 400000,
+        "command": 211,
+        "source_system": 234,
+        "source_component": 36704,
+        "target_system": 0,
+        "target_component": 168,
+        "from_external": 0,
+        "param1": 1.5119572260857694e-12,
+        "param2": 1.0
+      },
+      {
+        "timestamp": 15856000,
+        "command": 176,
+        "source_system": 245,
+        "source_component": 190,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 6.0
+      },
+      {
+        "timestamp": 16916000,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 180,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 0.0
+      },
+      {
+        "timestamp": 101092000,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 173,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 0.0,
+        "param2": 0.0
+      },
+      {
+        "timestamp": 101691075,
+        "command": 176,
+        "source_system": 245,
+        "source_component": 204,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 2.0
+      },
+      {
+        "timestamp": 104072000,
+        "command": 176,
+        "source_system": 245,
+        "source_component": 178,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 6.0
+      },
+      {
+        "timestamp": 104132000,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 152,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 1.0,
+        "param2": 0.0
+      },
+      {
+        "timestamp": 189012000,
+        "command": 400,
+        "source_system": 245,
+        "source_component": 159,
+        "target_system": 1,
+        "target_component": 1,
+        "from_external": 1,
+        "param1": 0.0,
+        "param2": 0.0
+      }
+    ],
+    "ack": [
+      {
+        "timestamp": 404000,
+        "command": 211,
+        "target_system": 234,
+        "target_component": 96,
+        "from_external": 0,
+        "result": 5
+      },
+      {
+        "timestamp": 1500000,
+        "command": 211,
+        "target_system": 234,
+        "target_component": 96,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 15868000,
+        "command": 176,
+        "target_system": 245,
+        "target_component": 190,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 16924000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 180,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 101096000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 173,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 101696000,
+        "command": 176,
+        "target_system": 245,
+        "target_component": 204,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 104084000,
+        "command": 176,
+        "target_system": 245,
+        "target_component": 178,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 104132000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 152,
+        "from_external": 0,
+        "result": 0
+      },
+      {
+        "timestamp": 189012000,
+        "command": 400,
+        "target_system": 245,
+        "target_component": 159,
+        "from_external": 0,
+        "result": 0
+      }
+    ],
+    "motor_frames": 45689,
+    "motor_nonzero_frames": 40611,
+    "last_landed": true,
+    "last_contact": true,
+    "flip_status_count": 0,
+    "flip_result": [],
+    "topic_frames": {
+      "vehicle_visual_odometry": 4725,
+      "offboard_control_mode": 5640,
+      "trajectory_setpoint": 5825,
+      "timesync_status": 7112,
+      "input_rc": 0,
+      "manual_control_input": 0,
+      "manual_control_setpoint": 1,
+      "estimator_status_flags": 246
+    },
+    "disarm_s": 189.012,
+    "post_disarm_all_zero_frames": 367
+  },
+  "truth_coverage_s": [
+    8.956,
+    190.548
+  ],
+  "ground_checks": [
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 636.346484087,
+      "wall_us": 1797682263479264,
+      "sim_s": 101.844,
+      "checks": {
+        "landed": true,
+        "original_fused": true,
+        "new_exposure": false,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": true,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.528026446076428,
+        8.062063633956122,
+        0.34956284722699305
+      ],
+      "local_ned": [
+        0.3743025064468384,
+        11.473851203918457,
+        1.5301638841629028
+      ],
+      "vision_sample": 1797682263383310,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 0,
+      "window_span_s": 0.0
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 636.767761537,
+      "wall_us": 1797682263900542,
+      "sim_s": 102.16,
+      "checks": {
+        "landed": true,
+        "original_fused": true,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": true,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.528187433761758,
+        8.061958889273438,
+        0.3494687910975375
+      ],
+      "local_ned": [
+        0.3741951584815979,
+        11.474010467529297,
+        1.5302579402923584
+      ],
+      "vision_sample": 1797682263819619,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 7,
+      "window_span_s": 0.250611
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 637.177686665,
+      "wall_us": 1797682264310467,
+      "sim_s": 102.468,
+      "checks": {
+        "landed": true,
+        "original_fused": true,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": true,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.52826007429847,
+        8.061832231268617,
+        0.3494186039866366
+      ],
+      "local_ned": [
+        0.3740673363208771,
+        11.474081039428711,
+        1.5303081274032593
+      ],
+      "vision_sample": 1797682264208370,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 16,
+      "window_span_s": 0.655568
+    },
+    {
+      "event": "same_map_ground_check",
+      "phase": "RECOVER_SAME_MAP",
+      "mono_s": 637.629976214,
+      "wall_us": 1797682264762756,
+      "sim_s": 102.792,
+      "checks": {
+        "landed": true,
+        "original_fused": true,
+        "new_exposure": true,
+        "inside_board": true,
+        "pressure": true,
+        "ev_agrees": true,
+        "no_drift": true,
+        "released": true
+      },
+      "vio_reason": "navigation_ready",
+      "gate_reason": "waiting_new_frame",
+      "enu": [
+        24.528133870096408,
+        8.061792176353741,
+        0.34943255147351404
+      ],
+      "local_ned": [
+        0.37402933835983276,
+        11.473954200744629,
+        1.5302941799163818
+      ],
+      "vision_sample": 1797682264679071,
+      "epoch": [
+        [
+          3,
+          2,
+          1,
+          3,
+          2
+        ],
+        [
+          "1797682128852062-501719281",
+          0,
+          1,
+          0,
+          0
+        ],
+        0
+      ],
+      "angular_qualified": true,
+      "window_frames": 26,
+      "window_span_s": 1.121096
+    }
+  ]
+}

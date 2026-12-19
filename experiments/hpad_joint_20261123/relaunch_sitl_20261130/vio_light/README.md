@@ -26,6 +26,22 @@ python3 -B "$TOOLS/install.py" "$F04/relaunch_sitl_20261130" "$RUN"
 
 这些变量用于下面的命令。已存在的运行目录可直接复用；重新构建时选一个新的同级目录名。
 
+## v2.3.0：接管后辅助双目 5 Hz
+
+新建一个 v2.3.0 运行目录。安装器会构建限频的辅助节点并将已验收的 PX4 **SITL** 参数快照放入副本。普通安装继续使用此前的全速配置。
+
+~~~bash
+RUN="$F04/relaunch_sitl_v230"
+python3 -B "$TOOLS/install.py" "$F04/relaunch_sitl_20261130" "$RUN" --release-v2-3-0
+bash "$TOOLS/run_debug.sh" "$RUN" v230_local01
+~~~
+
+启动阶段辅助双目保持全速；控制器确认 PX4 进入位置控制（HPAD_HOLD）后，辅助节点按原始曝光时标每 200 ms 选择一对左右图像。未选中帧在复制图像前跳过，辅节点及其发布者仍运行。主 VIO 不限频、不重启。无动力审计与有动力轮必须匹配限频模式、PX4 参数快照和构建清单。
+
+v2.3.0 运行目录默认 5 Hz；做全速 A/B 对照时在命令前加 RM27_BOOTSTRAP_POST_HZ=0。Viewer 默认关闭。每轮用新运行号，末尾加 --check 只跑无动力审计。
+
+[版本台账](../../../../docs/VERSIONS.md) · [本版验收与性能统计](../../../../docs/verification/f04_20261219_bootstrap5/README.md)
+
 ## 无头与有界面
 
 ~~~bash

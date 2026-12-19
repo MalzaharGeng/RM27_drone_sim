@@ -53,6 +53,8 @@ a09/b04 是 f04 组合航线的可选配置。关闭 Viewer 的 a09 在本机 SI
 
 [准备 a09、无头／Viewer 启动、终端位置与阶段监视](experiments/hpad_joint_20261123/relaunch_sitl_20261130/vio_light/README.md) · [负载统计与通过／失败轮次](docs/verification/f04_20261216_vio_light/README.md)
 
+**v2.3.0 可选基线：** PX4 确认位置接管后，辅助双目从全速降到 **5 Hz**，主 VIO 不限频。接管至任务结束，整套 SITL 平均 CPU 从 **14.16 降至 10.91 个电脑逻辑核当量（−23%）**，候选与全速对照均完成整轮。见[构建与启动](experiments/hpad_joint_20261123/relaunch_sitl_20261130/vio_light/README.md#v230-接管后辅助双目-5-hz)、[验收证据](docs/verification/f04_20261219_bootstrap5/README.md)与[历史版本台账](docs/VERSIONS.md)。
+
 ## 离线测试与回放
 
 在 Linux 或 WSL 的仓库根目录运行。离线源码测试使用 Python、NumPy 和 OpenCV；复算 PX4 日志还需 pyulog。安装与版本说明见[运行手册](docs/OPERATIONS.md)。

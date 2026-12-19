@@ -1,0 +1,16 @@
+--- start_px4.sh
++++ start_px4.sh
+@@ -5,9 +5,11 @@
+ px4_bin=${EXP_PX4_BIN:-$build/bin/px4}
+ mkdir -p "$work/etc/logging"
+ cp -a "$build/etc/." "$work/etc/"
+-for f in parameters.bson parameters_backup.bson gz_env.sh; do
+-  cp -L "$build/rootfs/$f" "$work/$f"
++snapshot=$(cd "$(dirname "${BASH_SOURCE[0]}")/bootstrap_params" && pwd)
++for f in parameters.bson parameters_backup.bson; do
++  cp "$snapshot/$f" "$work/$f"
+ done
++cp -L "$build/rootfs/gz_env.sh" "$work/gz_env.sh"
+ cat > "$work/etc/logging/logger_topics.txt" <<'TOPICS'
+ input_rc 0
+ rc_channels 0

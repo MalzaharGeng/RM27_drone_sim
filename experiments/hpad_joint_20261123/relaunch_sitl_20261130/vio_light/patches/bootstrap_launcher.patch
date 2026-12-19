@@ -1,0 +1,71 @@
+--- stage2/continuous_sitl.sh
++++ stage2/continuous_sitl.sh
+@@ -7,6 +7,8 @@
+ [[ $# == 2 && "$1" =~ ^direct_f04_continuous_[a-z0-9_]+$ && "$2" =~ ^(stage1|stage1_check)$ ]] || exit 2
+ [[ "${RM27_CONTINUOUS_PROFILE:-}" =~ ^(full|single_tag|nested_tag|full_nested_tag)$ ]] || exit 2
+ operation=$2
++export RM27_BOOTSTRAP_POST_HZ="${RM27_BOOTSTRAP_POST_HZ:-0}"
++[[ "$RM27_BOOTSTRAP_POST_HZ" =~ ^(0|5)$ ]] || exit 2
+ if [[ "${RM27_ALL_ROUTES:-0}" == 1 ]]; then
+     [[ "$RM27_CONTINUOUS_PROFILE" == full_nested_tag && "${RM27_VIBA2_EXCITATION:-0}" == 1 &&
+        "${RM27_TOF_AID:-0}" == 1 ]]
+@@ -67,6 +69,7 @@
+     exit 75
+ fi
+ mkdir "$d"
++printf '%s\n' "$RM27_BOOTSTRAP_POST_HZ" >"$d/bootstrap_stereo_post_hz.txt"
+ if [[ "${RM27_VIBA2_EXCITATION:-0}" == 1 ]]; then
+     python3 -B - "$here/stage2/continuous_viba2_geometry.json" <<'PYCERT'
+ import hashlib,json,pathlib,sys
+@@ -80,6 +83,7 @@
+             raise SystemExit("H-pad yaw clearance input changed: "+name)
+ PYCERT
+     sha256sum "$here/stage2/continuous.py" "$here/stage2/continuous_bootstrap_yaw.py" \
++        "$here/stage2/continuous_px4_frozen_start.sh" "$here/stage2/bootstrap_params/"*.bson \
+         "$here/stage2/continuous_route40_speed.py" \
+         "$here/stage2/continuous_viba2_geometry.json" "$here/direct_vio_entry.sh" \
+         "$here/stage2/continuous_sitl.sh" "$here/stage2/continuous_launch.sh" \
+@@ -133,6 +137,7 @@
+         cmp "$here/build/direct_vio_a09/inputs.sha256" "$guarded_proof/vio_build.sha256"
+         cmp "$d/stage1_control.sha256" "$guarded_proof/stage1_control.sha256"
+         cmp "$d/vio_viewer_mode.txt" "$guarded_proof/vio_viewer_mode.txt"
++        cmp "$d/bootstrap_stereo_post_hz.txt" "$guarded_proof/bootstrap_stereo_post_hz.txt"
+         cmp "$d/f04.sha256" "$guarded_proof/f04.sha256"
+         test -f "$guarded_proof/vio_continuity.jsonl"
+         python3 -B - "$guarded_proof/flight_audit.json" <<'PYPROOF'
+@@ -159,7 +164,8 @@
+                 "$guarded_proof/flight_audit.json"
+         fi
+         proof_inputs=("$guarded_proof/flight_audit.json" "$guarded_proof/vio_build.sha256"
+-                      "$guarded_proof/vio_viewer_mode.txt")
++                      "$guarded_proof/vio_viewer_mode.txt"
++                      "$guarded_proof/bootstrap_stereo_post_hz.txt")
+         if [[ "${RM27_TOF_AID:-0}" == 1 ]]; then
+             proof_inputs+=("$guarded_proof/vio_orb_local_ba_build.sha256")
+         fi
+@@ -175,7 +181,7 @@
+ printf '%q ' "RM27_ALL_ROUTES=${RM27_ALL_ROUTES:-0}" "RM27_TOF_AID=${RM27_TOF_AID:-0}" "RM27_TOF_OBSERVE=${RM27_TOF_OBSERVE:-0}" \
+     "RM27_ORB_FRAME_BIAS=${RM27_ORB_FRAME_BIAS:-0}" "RM27_VIBA2_EXCITATION=${RM27_VIBA2_EXCITATION:-0}" \
+     "RM27_VIBA2_RECORD=${RM27_VIBA2_RECORD:-0}" \
+-    "RM27_VIO_DEBUG_VIEWER=$RM27_VIO_DEBUG_VIEWER" >"$d/launch_command.txt"
++    "RM27_VIO_DEBUG_VIEWER=$RM27_VIO_DEBUG_VIEWER" "RM27_BOOTSTRAP_POST_HZ=$RM27_BOOTSTRAP_POST_HZ" >"$d/launch_command.txt"
+ if [[ "$operation" == stage1 && "${RM27_VIO_CONTINUITY_GUARD:-0}" == 1 ]]; then
+     printf '%q ' "RM27_GUARDED_DRY_PROOF=$RM27_GUARDED_DRY_PROOF" >>"$d/launch_command.txt"
+ fi
+@@ -305,7 +311,7 @@
+     setsid python3 -B "$here/stage2/continuous_record_imu.py" "$d/gazebo_imu.csv" 9>&- >"$d/imu_recorder.log" 2>&1 &
+     pids+=("$!")
+ fi
+-px4_entry="$exp/start_px4.sh"
++px4_entry="$here/stage2/continuous_px4_frozen_start.sh"
+ if [[ "${RM27_IMU_DIAGNOSTIC:-0}" == 1 ]]; then
+     px4_entry="$here/stage2/continuous_px4_trace_entry.sh"
+ fi
+@@ -434,6 +440,7 @@
+         -r __node:=rm27_bootstrap_stereo \
+         -r /slam/tracking_state:=/rm27/bootstrap/tracking_state \
+         -p pose_topic:=/rm27/bootstrap/stereo_pose -p sync_tolerance:=0.005 \
++        -p "post_handoff_hz:=$RM27_BOOTSTRAP_POST_HZ" \
+         -p "left_topic:=${stereo_topics[0]}" -p "right_topic:=${stereo_topics[1]}" \
+         -p "settings_file:=$ORB_SETTINGS_FILE") 9>&- >"$d/stereo.log" 2>&1 &
+     pids+=("$!")

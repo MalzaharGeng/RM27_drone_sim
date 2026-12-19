@@ -1,0 +1,282 @@
+{
+  "runs": [
+    {
+      "run": "direct_f04_continuous_live_bootstrap0_ab01",
+      "verdict": "PASS",
+      "failure": null,
+      "completed": [
+        "board_landed_disarmed_zero",
+        "old_offboard_released",
+        "same_map_new_ground_pose",
+        "fresh_position_offboard_and_arm",
+        "vertical_relaunch_and_hover",
+        "airborne_turn",
+        "front_tag_return_guided",
+        "hpad_approach_reached",
+        "down_tag_centered",
+        "hpad_normal_disarm_zero"
+      ],
+      "params": {
+        "EKF2_EV_NOISE_MD": 1,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_HGT_REF": 3,
+        "EKF2_MAG_TYPE": 6,
+        "EKF2_EV_CTRL": 7,
+        "EKF2_EV_DELAY": 0.0
+      },
+      "marker": false,
+      "rate": {
+        "pre_handoff": {
+          "n": 484,
+          "span_s": 15.975999999999996,
+          "effective_source_hz": 30.30112923462986
+        },
+        "candidate_switch_logged": false,
+        "outbound_accepted": {
+          "n": 921,
+          "span_s": 33.452000000000005,
+          "effective_source_hz": 27.548209366391184
+        },
+        "post_handoff_node_counters": {
+          "points": 75,
+          "wall_hz": 19.759648163664014,
+          "processed_pairs": 4386
+        }
+      },
+      "ulog_position_confirmed": true,
+      "position_to_finish": {
+        "total_cpu_cores": 14.158092441409968,
+        "bootstrap_cpu_cores": 5.043813216438109,
+        "main_vio_cores": 5.589503204111266,
+        "bootstrap_pss_mib": {
+          "p50": 1086.3486328125,
+          "p95": 1194.669921875,
+          "max": 1201.8486328125
+        },
+        "total_pss_mib": {
+          "p50": 7000.1181640625,
+          "p95": 7226.0203125,
+          "max": 7248.697265625
+        },
+        "wall_s": 227.14362146999974
+      },
+      "excite_to_position": {
+        "total_cpu_cores": 13.331661602744527,
+        "bootstrap_cpu_cores": 4.61589063488705,
+        "main_vio_cores": 5.244585774585523,
+        "bootstrap_pss_mib": {
+          "p50": 544.0126953125,
+          "p95": 544.722265625,
+          "max": 544.7587890625
+        },
+        "total_pss_mib": {
+          "p50": 6215.2841796875,
+          "p95": 6228.450390625,
+          "max": 6228.8056640625
+        },
+        "wall_s": 23.811222728999837
+      },
+      "outbound_to_board_hover": {
+        "total_cpu_cores": 14.453432878116097,
+        "bootstrap_cpu_cores": 5.268856456464638,
+        "main_vio_cores": 5.7043726553089575,
+        "bootstrap_pss_mib": {
+          "p50": 641.6376953125,
+          "p95": 858.7203125,
+          "max": 887.564453125
+        },
+        "total_pss_mib": {
+          "p50": 6372.6650390625,
+          "p95": 6661.551953125,
+          "max": 6695.8671875
+        },
+        "wall_s": 55.08405901700007
+      },
+      "turn_hpad_to_return_route": {
+        "total_cpu_cores": 13.946998389715784,
+        "bootstrap_cpu_cores": 4.8301116607450165,
+        "main_vio_cores": 5.391018703782427,
+        "bootstrap_pss_mib": {
+          "p50": 1094.9306640625,
+          "p95": 1106.6962890625,
+          "max": 1106.9072265625
+        },
+        "total_pss_mib": {
+          "p50": 7013.5087890625,
+          "p95": 7041.1361328125,
+          "max": 7042.6650390625
+        },
+        "wall_s": 28.204316912000195
+      },
+      "return_route_to_tag_acquire": {
+        "total_cpu_cores": 14.181060380638451,
+        "bootstrap_cpu_cores": 5.019438017245638,
+        "main_vio_cores": 5.59054123201041,
+        "bootstrap_pss_mib": {
+          "p50": 1138.5869140625,
+          "p95": 1162.7462890625,
+          "max": 1163.9306640625
+        },
+        "total_pss_mib": {
+          "p50": 7108.01171875,
+          "p95": 7171.9,
+          "max": 7175.0625
+        },
+        "wall_s": 59.008597970999745
+      }
+    },
+    {
+      "run": "direct_f04_continuous_live_bootstrap5_ab03",
+      "verdict": "PASS",
+      "failure": null,
+      "completed": [
+        "board_landed_disarmed_zero",
+        "old_offboard_released",
+        "same_map_new_ground_pose",
+        "fresh_position_offboard_and_arm",
+        "vertical_relaunch_and_hover",
+        "airborne_turn",
+        "front_tag_return_guided",
+        "hpad_approach_reached",
+        "down_tag_centered",
+        "hpad_normal_disarm_zero"
+      ],
+      "params": {
+        "EKF2_EV_NOISE_MD": 1,
+        "EKF2_GPS_CTRL": 0,
+        "EKF2_HGT_REF": 3,
+        "EKF2_MAG_TYPE": 6,
+        "EKF2_EV_CTRL": 7,
+        "EKF2_EV_DELAY": 0.0
+      },
+      "marker": true,
+      "rate": {
+        "pre_handoff": {
+          "n": 466,
+          "span_s": 15.355999999999998,
+          "effective_source_hz": 30.30500521376434
+        },
+        "request_sim_s": 37.1,
+        "candidate_switch_logged": true,
+        "outbound_accepted": {
+          "n": 167,
+          "span_s": 33.464000000000006,
+          "effective_source_hz": 5.000602482226775
+        },
+        "post_handoff_node_counters": {
+          "points": 74,
+          "wall_hz": 3.4249186334568904,
+          "processed_pairs": 750
+        }
+      },
+      "ulog_position_confirmed": true,
+      "position_to_finish": {
+        "total_cpu_cores": 10.911369725830767,
+        "bootstrap_cpu_cores": 1.0909173980445632,
+        "main_vio_cores": 6.4514304491239045,
+        "bootstrap_pss_mib": {
+          "p50": 683.734375,
+          "p95": 725.91416015625,
+          "max": 728.3232421875
+        },
+        "total_pss_mib": {
+          "p50": 6528.966796875,
+          "p95": 6699.90283203125,
+          "max": 6719.6474609375
+        },
+        "wall_s": 223.3349659989999
+      },
+      "excite_to_position": {
+        "total_cpu_cores": 13.011854784499715,
+        "bootstrap_cpu_cores": 4.521871636616443,
+        "main_vio_cores": 5.009183791511503,
+        "bootstrap_pss_mib": {
+          "p50": 541.828125,
+          "p95": 545.56640625,
+          "max": 545.56640625
+        },
+        "total_pss_mib": {
+          "p50": 6132.3046875,
+          "p95": 6146.3501953125,
+          "max": 6146.673828125
+        },
+        "wall_s": 23.88612695800009
+      },
+      "outbound_to_board_hover": {
+        "total_cpu_cores": 11.257221905677545,
+        "bootstrap_cpu_cores": 1.45069983837346,
+        "main_vio_cores": 6.525234710464783,
+        "bootstrap_pss_mib": {
+          "p50": 586.296875,
+          "p95": 646.0568359375,
+          "max": 646.4912109375
+        },
+        "total_pss_mib": {
+          "p50": 6238.673828125,
+          "p95": 6368.526953125,
+          "max": 6377.951171875
+        },
+        "wall_s": 53.18122878299994
+      },
+      "turn_hpad_to_return_route": {
+        "total_cpu_cores": 10.742384466499514,
+        "bootstrap_cpu_cores": 0.9229814377259374,
+        "main_vio_cores": 6.1550257624030005,
+        "bootstrap_pss_mib": {
+          "p50": 687.58203125,
+          "p95": 689.6640625,
+          "max": 689.6640625
+        },
+        "total_pss_mib": {
+          "p50": 6544.248046875,
+          "p95": 6555.3765625,
+          "max": 6556.0693359375
+        },
+        "wall_s": 27.530347807
+      },
+      "return_route_to_tag_acquire": {
+        "total_cpu_cores": 10.785982844370611,
+        "bootstrap_cpu_cores": 0.9965199924534363,
+        "main_vio_cores": 6.377657289054064,
+        "bootstrap_pss_mib": {
+          "p50": 702.4140625,
+          "p95": 715.208984375,
+          "max": 715.68359375
+        },
+        "total_pss_mib": {
+          "p50": 6614.16064453125,
+          "p95": 6660.5,
+          "max": 6665.0927734375
+        },
+        "wall_s": 56.606992762000004
+      }
+    }
+  ],
+  "cpu_reduction_percent": {
+    "position_to_finish": {
+      "total_cpu_cores": 22.931922001604534,
+      "bootstrap_cpu_cores": 78.37117769371011,
+      "main_vio_cores": -15.42046249081066
+    },
+    "outbound_to_board_hover": {
+      "total_cpu_cores": 22.11385350035372,
+      "bootstrap_cpu_cores": 72.46651431178164,
+      "main_vio_cores": -14.39004961206145
+    },
+    "turn_hpad_to_return_route": {
+      "total_cpu_cores": 22.977086780043532,
+      "bootstrap_cpu_cores": 80.89109522607656,
+      "main_vio_cores": -14.171849526037338
+    },
+    "return_route_to_tag_acquire": {
+      "total_cpu_cores": 23.940928570497977,
+      "bootstrap_cpu_cores": 80.14678159129325,
+      "main_vio_cores": -14.079424949712793
+    },
+    "excite_to_position": {
+      "total_cpu_cores": 2.3988519043940837,
+      "bootstrap_cpu_cores": 2.0368549800553803,
+      "main_vio_cores": 4.488476176988899
+    }
+  }
+}

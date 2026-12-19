@@ -1,0 +1,432 @@
+[
+  {
+    "run": "direct_f04_continuous_live_bootstrap0_ab01",
+    "verdict": "PASS",
+    "pad_error_m": 0.002852481930502271,
+    "matched_odom": 4559,
+    "total_ulog_odom": 4560,
+    "exact_rx_wire_rows": 0,
+    "exact_rx_kind": null,
+    "exact_rx_ulog_sample_crosscheck": 0,
+    "px4_odom_timestamp_appears_clamped": 1897,
+    "ground_z_m": 1.95380616,
+    "lift_sensitivity_sim_us": {
+      "2": [
+        17404552,
+        17396000,
+        17408000
+      ],
+      "5": [
+        17539642,
+        17536000,
+        17556000
+      ],
+      "10": [
+        17684168,
+        17672000,
+        17692000
+      ]
+    },
+    "ba2_compute_ms": 216.367226,
+    "ba2_motion_s": 10.495997428894043,
+    "ba2_acc_bias": 0.010180072858929634,
+    "ground_active_map_reset_s": [
+      15.676
+    ],
+    "milestones": {
+      "lift": {
+        "sim_s": 17.539642,
+        "relative_sim_s": 0.0,
+        "relative_wall_proxy_s": 0.0
+      },
+      "shift": {
+        "sim_s": 19.66,
+        "relative_sim_s": 2.120358,
+        "relative_wall_proxy_s": 2.939205
+      },
+      "excite": {
+        "sim_s": 21.308,
+        "relative_sim_s": 3.768358,
+        "relative_wall_proxy_s": 5.329358
+      },
+      "last_imu_anchor": {
+        "sim_s": 22.112,
+        "relative_sim_s": 4.572358,
+        "relative_wall_proxy_s": 6.485015
+      },
+      "first_credited_motion_kf_after_anchor": {
+        "sim_s": 25.048,
+        "relative_sim_s": 7.508358,
+        "relative_wall_proxy_s": 10.675869
+      },
+      "trigger_kf": {
+        "sim_s": 33.792,
+        "relative_sim_s": 16.252358,
+        "relative_wall_proxy_s": 23.339218
+      },
+      "ba_start": {
+        "sim_s": 33.931901,
+        "relative_sim_s": 16.392259,
+        "relative_wall_proxy_s": 23.562003
+      },
+      "ba_end": {
+        "sim_s": 34.06508,
+        "relative_sim_s": 16.525438,
+        "relative_wall_proxy_s": 23.778371
+      },
+      "controller_observed_ba2": {
+        "sim_s": 34.128,
+        "relative_sim_s": 16.588358,
+        "relative_wall_proxy_s": 23.872222
+      },
+      "first_all_ev_flags": {
+        "sim_s": 34.916,
+        "relative_sim_s": 17.376358,
+        "relative_wall_proxy_s": 25.037579
+      },
+      "fusion_qualified": {
+        "sim_s": 34.956,
+        "relative_sim_s": 17.416358,
+        "relative_wall_proxy_s": 25.101634
+      },
+      "hpad_registered": {
+        "sim_s": 35.924,
+        "relative_sim_s": 18.384358,
+        "relative_wall_proxy_s": 26.583931
+      },
+      "position_request": {
+        "sim_s": 37.652,
+        "relative_sim_s": 20.112358,
+        "relative_wall_proxy_s": 29.089991
+      },
+      "position_control_confirmed": {
+        "sim_s": 37.668,
+        "relative_sim_s": 20.128358,
+        "relative_wall_proxy_s": 29.118944
+      },
+      "hpad_hold": {
+        "sim_s": 37.684,
+        "relative_sim_s": 20.144358,
+        "relative_wall_proxy_s": 29.138553
+      }
+    },
+    "active_position_to_finish": {
+      "native_complete_pairs": 4493,
+      "gate_source_keys": 4493,
+      "native_without_gate_reasons": {},
+      "native_pairs_without_gate_key": 0,
+      "gate_without_publish_reasons": {},
+      "bridge_publish_wall": {
+        "n": 4492,
+        "p50": 49.712,
+        "p95": 63.233,
+        "max": 114.518,
+        "samples": 4493,
+        "hz": 19.778
+      },
+      "px4_exact_rx_host": {
+        "n": 0,
+        "samples": 0,
+        "hz": null
+      },
+      "px4_odom_sim": {
+        "n": 4490,
+        "p50": 32.0,
+        "p95": 40.024,
+        "max": 73.418,
+        "samples": 4491,
+        "hz": 30.29
+      },
+      "px4_odom_wall_proxy": {
+        "n": 4490,
+        "p50": 49.832,
+        "p95": 66.236,
+        "max": 115.846,
+        "samples": 4491,
+        "hz": 19.769
+      },
+      "px4_fused_pos_wall_proxy": {
+        "n": 4481,
+        "p50": 48.86,
+        "p95": 73.725,
+        "max": 147.39,
+        "samples": 4482,
+        "hz": 19.73
+      },
+      "source_to_native_cb_ms": {
+        "n": 4493,
+        "p50": 29.296,
+        "p95": 37.905,
+        "max": 65.0
+      },
+      "callback_to_queue_ms": {
+        "n": 4493,
+        "p50": 1.193,
+        "p95": 2.193,
+        "max": 5.058
+      },
+      "queue_to_pair_ms": {
+        "n": 4493,
+        "p50": 1.002,
+        "p95": 1.886,
+        "max": 23.595
+      },
+      "grayscale_ms": {
+        "n": 4493,
+        "p50": 1.228,
+        "p95": 2.25,
+        "max": 12.313
+      },
+      "imu_coverage_wait_ms": {
+        "n": 4493,
+        "p50": 0.001,
+        "p95": 0.003,
+        "max": 0.151
+      },
+      "queue_to_tracking_start_ms": {
+        "n": 4493,
+        "p50": 2.3,
+        "p95": 3.565,
+        "max": 26.678
+      },
+      "tracking_ms": {
+        "n": 4493,
+        "p50": 33.057,
+        "p95": 43.573,
+        "max": 74.627
+      },
+      "queue_to_submit_ms": {
+        "n": 4493,
+        "p50": 35.33,
+        "p95": 46.447,
+        "max": 76.814
+      },
+      "source_to_px4_rx_host_ms": {
+        "n": 0
+      },
+      "publish_to_px4_rx_host_ms": {
+        "n": 0
+      },
+      "px4_rx_to_fusion_log_sim_ms": {
+        "n": 0
+      },
+      "submit_to_bridge_ms": {
+        "n": 4493,
+        "p50": 0.223,
+        "p95": 0.521,
+        "max": 8.283
+      },
+      "source_to_bridge_ms": {
+        "n": 4493,
+        "p50": 66.2,
+        "p95": 83.427,
+        "max": 125.787
+      },
+      "source_to_px4_odom_sim_ms": {
+        "n": 4491,
+        "p50": 48.0,
+        "p95": 52.069,
+        "max": 75.877
+      },
+      "source_to_px4_odom_wall_proxy_ms": {
+        "n": 4491,
+        "p50": 82.19,
+        "p95": 102.667,
+        "max": 152.419
+      },
+      "px4_odom_to_pos_fusion_log_sim_ms": {
+        "n": 4483,
+        "p50": 92.0,
+        "p95": 104.716,
+        "max": 132.0
+      },
+      "fusion_counts": {
+        "fused": 4483,
+        "not_seen_by_aid_pos": 8,
+        "not_logged": 2
+      },
+      "relay_counts": {
+        "unlogged": 2759,
+        "PASS": 1734
+      }
+    },
+    "turn_and_return": {
+      "native_complete_pairs": 1705,
+      "gate_source_keys": 1705,
+      "native_without_gate_reasons": {},
+      "native_pairs_without_gate_key": 0,
+      "gate_without_publish_reasons": {},
+      "bridge_publish_wall": {
+        "n": 1704,
+        "p50": 50.325,
+        "p95": 64.563,
+        "max": 97.034,
+        "samples": 1705,
+        "hz": 19.552
+      },
+      "px4_exact_rx_host": {
+        "n": 0,
+        "samples": 0,
+        "hz": null
+      },
+      "px4_odom_sim": {
+        "n": 1703,
+        "p50": 32.0,
+        "p95": 40.0,
+        "max": 72.0,
+        "samples": 1704,
+        "hz": 30.287
+      },
+      "px4_odom_wall_proxy": {
+        "n": 1703,
+        "p50": 50.542,
+        "p95": 65.632,
+        "max": 115.846,
+        "samples": 1704,
+        "hz": 19.542
+      },
+      "px4_fused_pos_wall_proxy": {
+        "n": 1699,
+        "p50": 49.361,
+        "p95": 74.835,
+        "max": 135.235,
+        "samples": 1700,
+        "hz": 19.498
+      },
+      "source_to_native_cb_ms": {
+        "n": 1705,
+        "p50": 29.912,
+        "p95": 38.524,
+        "max": 65.0
+      },
+      "callback_to_queue_ms": {
+        "n": 1705,
+        "p50": 1.431,
+        "p95": 2.294,
+        "max": 5.058
+      },
+      "queue_to_pair_ms": {
+        "n": 1705,
+        "p50": 0.982,
+        "p95": 1.878,
+        "max": 20.934
+      },
+      "grayscale_ms": {
+        "n": 1705,
+        "p50": 1.254,
+        "p95": 2.298,
+        "max": 8.78
+      },
+      "imu_coverage_wait_ms": {
+        "n": 1705,
+        "p50": 0.001,
+        "p95": 0.003,
+        "max": 0.151
+      },
+      "queue_to_tracking_start_ms": {
+        "n": 1705,
+        "p50": 2.321,
+        "p95": 3.614,
+        "max": 21.748
+      },
+      "tracking_ms": {
+        "n": 1705,
+        "p50": 35.059,
+        "p95": 45.719,
+        "max": 74.12
+      },
+      "queue_to_submit_ms": {
+        "n": 1705,
+        "p50": 37.414,
+        "p95": 48.796,
+        "max": 76.814
+      },
+      "source_to_px4_rx_host_ms": {
+        "n": 0
+      },
+      "publish_to_px4_rx_host_ms": {
+        "n": 0
+      },
+      "px4_rx_to_fusion_log_sim_ms": {
+        "n": 0
+      },
+      "submit_to_bridge_ms": {
+        "n": 1705,
+        "p50": 0.246,
+        "p95": 0.557,
+        "max": 8.283
+      },
+      "source_to_bridge_ms": {
+        "n": 1705,
+        "p50": 69.266,
+        "p95": 86.93,
+        "max": 119.331
+      },
+      "source_to_px4_odom_sim_ms": {
+        "n": 1704,
+        "p50": 48.0,
+        "p95": 54.775,
+        "max": 72.0
+      },
+      "source_to_px4_odom_wall_proxy_ms": {
+        "n": 1704,
+        "p50": 84.817,
+        "p95": 104.495,
+        "max": 142.088
+      },
+      "px4_odom_to_pos_fusion_log_sim_ms": {
+        "n": 1701,
+        "p50": 92.0,
+        "p95": 104.0,
+        "max": 112.911
+      },
+      "fusion_counts": {
+        "fused": 1701,
+        "not_seen_by_aid_pos": 3,
+        "not_logged": 1
+      },
+      "relay_counts": {
+        "unlogged": 562,
+        "PASS": 1143
+      }
+    },
+    "turn_motion": {
+      "bridge_adjacent_position_minus_integrated_velocity_m": {
+        "n": 563,
+        "p50": 0.0,
+        "p95": 0.001,
+        "max": 0.004
+      },
+      "absolute_speed_norm_error_vs_truth_m_s": {
+        "n": 564,
+        "p50": 0.001,
+        "p95": 0.002,
+        "max": 0.003
+      },
+      "relay_actions": {
+        "unlogged": 562,
+        "PASS": 2
+      }
+    },
+    "return_motion": {
+      "bridge_adjacent_position_minus_integrated_velocity_m": {
+        "n": 1140,
+        "p50": 0.006,
+        "p95": 0.014,
+        "max": 0.025
+      },
+      "absolute_speed_norm_error_vs_truth_m_s": {
+        "n": 1141,
+        "p50": 0.002,
+        "p95": 0.007,
+        "max": 0.009
+      },
+      "relay_actions": {
+        "PASS": 1141
+      }
+    },
+    "turn_to_return_route_sim_s": 18.612,
+    "cutover_odom_status": "ULog timestamp may be time sync converted or clamped; wall proxy uses truth receipt",
+    "flight_audit": null
+  }
+]

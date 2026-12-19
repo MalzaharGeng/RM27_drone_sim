@@ -1,0 +1,23 @@
+--- stage2/continuous.py
++++ stage2/continuous.py
+@@ -396,6 +396,20 @@
+             self.dwell=None
+         return None
+ 
++    def move(self,phase,**data):
++        super().move(phase,**data)
++        # Flight enters HPAD_HOLD only when the handoff sees new PX4
++        # multicopter position control feedback and a locked reference.
++        if phase=="HPAD_HOLD" and os.getenv("RM27_BOOTSTRAP_POST_HZ")=="5":
++            marker=self.directory/"bootstrap_stereo_position_ready"
++            try:
++                with marker.open("x") as out:
++                    out.write(f"{self.clock[0]:.6f}\n")
++            except OSError as exc:
++                self.emit("bootstrap_stereo_rate_marker_error",error=str(exc))
++            else:
++                self.emit("bootstrap_stereo_rate_requested",target_hz=5)
++
+     def step_position(self,now,sim,dt,status,land,armed):
+         p=self.recent("local_position",now,.20)
+         action,why,_,_,_=self.locked_feedback(now,p)
